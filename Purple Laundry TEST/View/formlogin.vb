@@ -17,7 +17,8 @@
             KasirAktif = sesiKasir
             MsgBox($"Selamat Datang kasir : {sesiKasir.Nama}")
             Me.Hide()
-            MenuUtama.Show()
+            'MenuUtama.Show()
+            MenuAdmin.Show()
         End If
 
     End Sub

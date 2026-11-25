@@ -35,10 +35,11 @@ Partial Class customer
         Label15 = New Label()
         txtCari = New TextBox()
         DataGridView1 = New DataGridView()
+        ContextMenuStrip1 = New ContextMenuStrip(components)
         colomnNama = New DataGridViewTextBoxColumn()
         colomnNoHp = New DataGridViewTextBoxColumn()
+        Column1 = New DataGridViewTextBoxColumn()
         colomnAksi = New DataGridViewButtonColumn()
-        ContextMenuStrip1 = New ContextMenuStrip(components)
         Panel3.SuspendLayout()
         Panel4.SuspendLayout()
         CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
@@ -155,7 +156,7 @@ Partial Class customer
         DataGridViewCellStyle1.WrapMode = DataGridViewTriState.True
         DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridView1.Columns.AddRange(New DataGridViewColumn() {colomnNama, colomnNoHp, colomnAksi})
+        DataGridView1.Columns.AddRange(New DataGridViewColumn() {colomnNama, colomnNoHp, Column1, colomnAksi})
         DataGridView1.Dock = DockStyle.Bottom
         DataGridView1.EnableHeadersVisualStyles = False
         DataGridView1.Location = New Point(0, 102)
@@ -165,29 +166,35 @@ Partial Class customer
         DataGridView1.Size = New Size(1278, 477)
         DataGridView1.TabIndex = 0
         ' 
+        ' ContextMenuStrip1
+        ' 
+        ContextMenuStrip1.Name = "ContextMenuStrip1"
+        ContextMenuStrip1.Size = New Size(61, 4)
+        ' 
         ' colomnNama
         ' 
         colomnNama.HeaderText = "Nama Pelanggan"
         colomnNama.Name = "colomnNama"
-        colomnNama.Width = 510
+        colomnNama.Width = 270
         ' 
         ' colomnNoHp
         ' 
         colomnNoHp.HeaderText = "Nomor HP"
         colomnNoHp.Name = "colomnNoHp"
-        colomnNoHp.Width = 370
+        colomnNoHp.Width = 165
+        ' 
+        ' Column1
+        ' 
+        Column1.HeaderText = "Alamat"
+        Column1.Name = "Column1"
+        Column1.Width = 700
         ' 
         ' colomnAksi
         ' 
         colomnAksi.HeaderText = "Aksi"
         colomnAksi.Name = "colomnAksi"
         colomnAksi.Text = "EDIT"
-        colomnAksi.Width = 395
-        ' 
-        ' ContextMenuStrip1
-        ' 
-        ContextMenuStrip1.Name = "ContextMenuStrip1"
-        ContextMenuStrip1.Size = New Size(61, 4)
+        colomnAksi.Width = 140
         ' 
         ' customer
         ' 
@@ -222,5 +229,6 @@ Partial Class customer
     Friend WithEvents Btn_Cari As Button
     Friend WithEvents colomnNama As DataGridViewTextBoxColumn
     Friend WithEvents colomnNoHp As DataGridViewTextBoxColumn
+    Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents colomnAksi As DataGridViewButtonColumn
 End Class
