@@ -85,5 +85,15 @@ Public Module UiHelper
                                                         TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter)
                               End Sub
     End Sub
+    ' Di dalam class/module UiHelper milikmu:
+    Public Sub TerapkanTombolBulat(ctrl As Control, radius As Integer)
+        If ctrl Is Nothing OrElse ctrl.Width <= 2 OrElse ctrl.Height <= 2 Then Return
+        Dim rect As New Rectangle(0, 0, ctrl.Width, ctrl.Height)
+        Using path As GraphicsPath = BuatRoundedPath(rect, radius)
+            Dim lama As Region = ctrl.Region
+            ctrl.Region = New Region(path)
+            If lama IsNot Nothing Then lama.Dispose()
+        End Using
+    End Sub
 
 End Module
