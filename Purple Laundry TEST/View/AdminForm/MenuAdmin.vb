@@ -6,18 +6,19 @@ Public Class MenuAdmin
 
     Private _btnAktif As Button = Nothing
     Private _ikonAsli As New Dictionary(Of Button, Image)()
+    Private ReadOnly _warnaToscaGelap As Color = Color.FromArgb(13, 115, 119)
+    Private ReadOnly _warnaSubMenu As Color = Color.FromArgb(10, 92, 96)
 
     Private Sub MenuAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        ' Ambil data user dari sesi KasirAktif
         lblUserName99.Text = KasirAktif.Namalengkap & " "
         lblUserRole99.Text = KasirAktif.Role.ToUpper()
         lblCurrentDate99.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy", New Globalization.CultureInfo("id-ID"))
 
-        InisialisasiGayaTombolSidebar()
+        pnlSubPengaturan99.Visible = False
 
-        ' Buka Dashboard sebagai halaman awal
+        InisialisasiGayaTombolSidebar()
         SetMenuAktif(btnNavDashboard99)
-        TampilkanForm(Dashboard)
+        TampilkanForm(DashboardAdmin)
     End Sub
 
     ' --- Helper Muat Form Anak ke Panel Utama ---
@@ -33,42 +34,65 @@ Public Class MenuAdmin
         End With
     End Sub
 
+    ' --- Kumpulkan Semua Tombol Navigasi (Main, Sub-menu, dan Keluar) ---
+    Private Function AmbilSemuaTombolSidebar() As IEnumerable(Of Button)
+        Dim daftar As New List(Of Button)()
+
+        For Each ctrl As Control In pnlNavContainer99.Controls
+            If TypeOf ctrl Is Button Then
+                daftar.Add(DirectCast(ctrl, Button))
+            End If
+        Next
+
+        For Each ctrl As Control In pnlSubPengaturan99.Controls
+            If TypeOf ctrl Is Button Then
+                daftar.Add(DirectCast(ctrl, Button))
+            End If
+        Next
+
+        If btnNavKeluar99 IsNot Nothing Then
+            daftar.Add(btnNavKeluar99)
+        End If
+
+        Return daftar
+    End Function
+
     ' --- Pengaturan Gaya Kapsul Putih Bulat pada Tombol Aktif ---
     Private Sub InisialisasiGayaTombolSidebar()
-        For Each ctrl As Control In pnlSidebar99.Controls
-            If TypeOf ctrl Is Button Then
-                Dim btn As Button = DirectCast(ctrl, Button)
-                If btn.Image IsNot Nothing Then
-                    _ikonAsli(btn) = btn.Image
-                End If
-
-                btn.FlatStyle = FlatStyle.Flat
-                btn.FlatAppearance.BorderSize = 0
-                btn.FlatAppearance.MouseOverBackColor = Color.Transparent
-                btn.FlatAppearance.MouseDownBackColor = Color.Transparent
-
-                AddHandler btn.Paint, AddressOf SidebarButton_Paint
+        For Each btn As Button In AmbilSemuaTombolSidebar()
+            If btn.Image IsNot Nothing AndAlso Not _ikonAsli.ContainsKey(btn) Then
+                _ikonAsli(btn) = btn.Image
             End If
+
+            btn.FlatStyle = FlatStyle.Flat
+            btn.FlatAppearance.BorderSize = 0
+            btn.FlatAppearance.MouseOverBackColor = Color.Transparent
+            btn.FlatAppearance.MouseDownBackColor = Color.Transparent
+
+            RemoveHandler btn.Paint, AddressOf SidebarButton_Paint
+            AddHandler btn.Paint, AddressOf SidebarButton_Paint
         Next
     End Sub
 
     Private Sub SetMenuAktif(btnTarget As Button)
         _btnAktif = btnTarget
-        Dim warnaToscaGelap As Color = Color.FromArgb(13, 115, 119)
 
-        For Each ctrl As Control In pnlSidebar99.Controls
-            If TypeOf ctrl Is Button Then
-                Dim btn As Button = DirectCast(ctrl, Button)
-                Dim isSelected As Boolean = (btn Is _btnAktif)
+        For Each btn As Button In AmbilSemuaTombolSidebar()
+            Dim isSelected As Boolean = (btn Is _btnAktif)
 
-                btn.ForeColor = If(isSelected, warnaToscaGelap, Color.White)
-
-                If _ikonAsli.ContainsKey(btn) Then
-                    btn.Image = If(isSelected, UbahWarnaIkon(_ikonAsli(btn), warnaToscaGelap), _ikonAsli(btn))
-                End If
-
-                btn.Invalidate()
+            If isSelected Then
+                btn.ForeColor = _warnaToscaGelap
+            ElseIf btn.Parent Is pnlSubPengaturan99 Then
+                btn.ForeColor = Color.FromArgb(235, 248, 248)
+            Else
+                btn.ForeColor = Color.White
             End If
+
+            If _ikonAsli.ContainsKey(btn) Then
+                btn.Image = If(isSelected, UbahWarnaIkon(_ikonAsli(btn), _warnaToscaGelap), _ikonAsli(btn))
+            End If
+
+            btn.Invalidate()
         Next
     End Sub
 
@@ -77,13 +101,15 @@ Public Class MenuAdmin
         Dim g As Graphics = e.Graphics
         g.SmoothingMode = SmoothingMode.AntiAlias
 
-        g.Clear(pnlSidebar99.BackColor)
+        ' Gunakan warna latar parent (pnlSubPengaturan99 atau pnlSidebar99/pnlNavContainer99)
+        Dim bgColor As Color = If(btn.Parent Is pnlSubPengaturan99, _warnaSubMenu, _warnaToscaGelap)
+        g.Clear(bgColor)
 
         If btn Is _btnAktif Then
             Dim marginX As Integer = 4
-            Dim marginY As Integer = 6
+            Dim marginY As Integer = 4
             Dim rect As New Rectangle(marginX, marginY, btn.Width - (marginX * 2), btn.Height - (marginY * 2))
-            Dim radius As Integer = 18
+            Dim radius As Integer = 16
 
             Using path As GraphicsPath = BuatRoundedRect(rect, radius)
                 Using brushPutih As New SolidBrush(Color.White)
@@ -145,24 +171,9 @@ Public Class MenuAdmin
         TampilkanForm(DashboardAdmin)
     End Sub
 
-    Private Sub btnNavPelanggan99_Click(sender As Object, e As EventArgs) Handles btnNavPelanggan99.Click
-        SetMenuAktif(btnNavPelanggan99)
-        TampilkanForm(PelangganAdmin)
-    End Sub
-
-    Private Sub btnNavTransaksi99_Click(sender As Object, e As EventArgs) Handles btnNavTransaksi99.Click
-        SetMenuAktif(btnNavTransaksi99)
-        TampilkanForm(Transaksi)
-    End Sub
-
-    Private Sub btnNavLaporan99_Click(sender As Object, e As EventArgs) Handles btnNavLaporan99.Click
-        SetMenuAktif(btnNavLaporan99)
-        TampilkanForm(Laporan)
-    End Sub
-
-    Private Sub btnNavPengeluaran99_Click(sender As Object, e As EventArgs) Handles btnNavPengeluaran99.Click
-        SetMenuAktif(btnNavPengeluaran99)
-        TampilkanForm(Pengeluaran)
+    Private Sub btnNavLayanan99_Click(sender As Object, e As EventArgs) Handles btnNavLayanan99.Click
+        SetMenuAktif(btnNavLayanan99)
+        TampilkanForm(LayananAdmin)
     End Sub
 
     Private Sub btnNavStok99_Click(sender As Object, e As EventArgs) Handles btnNavStok99.Click
@@ -170,14 +181,41 @@ Public Class MenuAdmin
         TampilkanForm(Stok)
     End Sub
 
-    Private Sub btnNavLayanan99_Click(sender As Object, e As EventArgs) Handles btnNavLayanan99.Click
-        SetMenuAktif(btnNavLayanan99)
-        ' TampilkanForm(Layanan) ' Aktifkan setelah Form Layanan dibuat
+    Private Sub btnNavPelanggan99_Click(sender As Object, e As EventArgs) Handles btnNavPelanggan99.Click
+        SetMenuAktif(btnNavPelanggan99)
+        TampilkanForm(PelangganAdmin)
     End Sub
 
-    Private Sub btnNavKelolaUser99_Click(sender As Object, e As EventArgs) Handles btnNavKelolaUser99.Click
-        SetMenuAktif(btnNavKelolaUser99)
-        ' TampilkanForm(KelolaUser) ' Aktifkan setelah Form KelolaUser dibuat
+    Private Sub btnNavPengeluaran99_Click(sender As Object, e As EventArgs) Handles btnNavPengeluaran99.Click
+        SetMenuAktif(btnNavPengeluaran99)
+        TampilkanForm(Pengeluaran)
+    End Sub
+
+    Private Sub btnNavLaporan99_Click(sender As Object, e As EventArgs) Handles btnNavLaporan99.Click
+        SetMenuAktif(btnNavLaporan99)
+        TampilkanForm(Laporan)
+    End Sub
+
+    Private Sub btnNavPengaturan99_Click(sender As Object, e As EventArgs) Handles btnNavPengaturan99.Click
+        Dim willOpen As Boolean = Not pnlSubPengaturan99.Visible
+        pnlSubPengaturan99.Visible = willOpen
+        btnNavPengaturan99.Text = If(willOpen, "  Pengaturan  ▴", "  Pengaturan  ▾")
+        btnNavPengaturan99.Invalidate()
+    End Sub
+
+    Private Sub btnSubKelolaUser99_Click(sender As Object, e As EventArgs) Handles btnSubKelolaUser99.Click
+        SetMenuAktif(btnSubKelolaUser99)
+        ' TampilkanForm(KelolaUser)
+    End Sub
+
+    Private Sub btnSubPengaturanToko99_Click(sender As Object, e As EventArgs) Handles btnSubPengaturanToko99.Click
+        SetMenuAktif(btnSubPengaturanToko99)
+        ' TampilkanForm(PengaturanToko)
+    End Sub
+
+    Private Sub btnSubLogAktivitas99_Click(sender As Object, e As EventArgs) Handles btnSubLogAktivitas99.Click
+        SetMenuAktif(btnSubLogAktivitas99)
+        ' TampilkanForm(LogAktivitas)
     End Sub
 
     Private Sub btnNavKeluar99_Click(sender As Object, e As EventArgs) Handles btnNavKeluar99.Click

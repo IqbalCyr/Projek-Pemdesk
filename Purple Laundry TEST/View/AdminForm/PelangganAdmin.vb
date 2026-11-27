@@ -261,8 +261,13 @@ Public Class PelangganAdmin
     End Sub
 
     Private Sub btnTambahPelanggan99_Click(sender As Object, e As EventArgs) Handles btnTambahPelanggan99.Click
-        MessageBox.Show("Buka form tambah pelanggan baru.", "Pelanggan",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Dim parentForm As Form = Me.FindForm()
+        Using dlg As New TambahPelangganDialog()
+            If dlg.ShowDialog(parentForm) = DialogResult.OK Then
+                MuatRingkasanKpi()
+                MuatDaftarPelanggan()
+            End If
+        End Using
     End Sub
 
     Private Sub btnEksporPelanggan99_Click(sender As Object, e As EventArgs) Handles btnEksporPelanggan99.Click
@@ -504,6 +509,5 @@ Public Class PelangganAdmin
         TextRenderer.DrawText(g, "Detail", Tema.FontSedang, rectBtn, Tema.TeksUtama,
                               TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter)
     End Sub
-
 
 End Class

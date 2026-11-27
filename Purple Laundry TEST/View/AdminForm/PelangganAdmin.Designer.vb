@@ -78,7 +78,7 @@ Partial Class PelangganAdmin
         ' 
         tlpRootPlg99.BackColor = Color.FromArgb(CByte(244), CByte(245), CByte(248))
         tlpRootPlg99.ColumnCount = 1
-        tlpRootPlg99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        tlpRootPlg99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
         tlpRootPlg99.Controls.Add(pnlHeaderPlg99, 0, 0)
         tlpRootPlg99.Controls.Add(tlpKpiTop99, 0, 1)
         tlpRootPlg99.Controls.Add(pnlTabelCard99, 0, 2)
@@ -87,9 +87,9 @@ Partial Class PelangganAdmin
         tlpRootPlg99.Name = "tlpRootPlg99"
         tlpRootPlg99.Padding = New Padding(24, 16, 24, 16)
         tlpRootPlg99.RowCount = 3
-        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 66.0F))
-        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 118.0F))
-        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 66F))
+        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 118F))
+        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
         tlpRootPlg99.Size = New Size(1326, 720)
         tlpRootPlg99.TabIndex = 0
         ' 
@@ -111,7 +111,7 @@ Partial Class PelangganAdmin
         btnTambahPelanggan99.BackColor = Color.FromArgb(CByte(108), CByte(60), CByte(233))
         btnTambahPelanggan99.FlatAppearance.BorderSize = 0
         btnTambahPelanggan99.FlatStyle = FlatStyle.Flat
-        btnTambahPelanggan99.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnTambahPelanggan99.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnTambahPelanggan99.ForeColor = Color.White
         btnTambahPelanggan99.Location = New Point(1108, 8)
         btnTambahPelanggan99.Name = "btnTambahPelanggan99"
@@ -123,7 +123,7 @@ Partial Class PelangganAdmin
         ' lblSubJudulPlg99
         ' 
         lblSubJudulPlg99.AutoSize = True
-        lblSubJudulPlg99.Font = New Font("Segoe UI", 9.0F)
+        lblSubJudulPlg99.Font = New Font("Segoe UI", 9F)
         lblSubJudulPlg99.ForeColor = Color.FromArgb(CByte(120), CByte(125), CByte(140))
         lblSubJudulPlg99.Location = New Point(2, 36)
         lblSubJudulPlg99.Name = "lblSubJudulPlg99"
@@ -134,7 +134,7 @@ Partial Class PelangganAdmin
         ' lblJudulPlg99
         ' 
         lblJudulPlg99.AutoSize = True
-        lblJudulPlg99.Font = New Font("Segoe UI", 16.0F, FontStyle.Bold)
+        lblJudulPlg99.Font = New Font("Segoe UI", 16F, FontStyle.Bold)
         lblJudulPlg99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
         lblJudulPlg99.Location = New Point(0, 0)
         lblJudulPlg99.Name = "lblJudulPlg99"
@@ -145,10 +145,10 @@ Partial Class PelangganAdmin
         ' tlpKpiTop99
         ' 
         tlpKpiTop99.ColumnCount = 4
-        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
+        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiTop99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
         tlpKpiTop99.Controls.Add(pnlKpiTotal99, 0, 0)
         tlpKpiTop99.Controls.Add(pnlKpiBaru99, 1, 0)
         tlpKpiTop99.Controls.Add(pnlKpiAktif99, 2, 0)
@@ -158,7 +158,7 @@ Partial Class PelangganAdmin
         tlpKpiTop99.Margin = New Padding(0, 0, 0, 12)
         tlpKpiTop99.Name = "tlpKpiTop99"
         tlpKpiTop99.RowCount = 1
-        tlpKpiTop99.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpKpiTop99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
         tlpKpiTop99.Size = New Size(1278, 106)
         tlpKpiTop99.TabIndex = 1
         ' 
@@ -179,7 +179,7 @@ Partial Class PelangganAdmin
         ' lblKetTotal99
         ' 
         lblKetTotal99.AutoSize = True
-        lblKetTotal99.Font = New Font("Segoe UI", 8.0F)
+        lblKetTotal99.Font = New Font("Segoe UI", 8F)
         lblKetTotal99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetTotal99.Location = New Point(16, 76)
         lblKetTotal99.Name = "lblKetTotal99"
@@ -227,7 +227,7 @@ Partial Class PelangganAdmin
         ' lblKetBaru99
         ' 
         lblKetBaru99.AutoSize = True
-        lblKetBaru99.Font = New Font("Segoe UI", 8.0F)
+        lblKetBaru99.Font = New Font("Segoe UI", 8F)
         lblKetBaru99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetBaru99.Location = New Point(16, 76)
         lblKetBaru99.Name = "lblKetBaru99"
@@ -275,7 +275,7 @@ Partial Class PelangganAdmin
         ' lblKetAktif99
         ' 
         lblKetAktif99.AutoSize = True
-        lblKetAktif99.Font = New Font("Segoe UI", 8.0F)
+        lblKetAktif99.Font = New Font("Segoe UI", 8F)
         lblKetAktif99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetAktif99.Location = New Point(16, 76)
         lblKetAktif99.Name = "lblKetAktif99"
@@ -323,7 +323,7 @@ Partial Class PelangganAdmin
         ' lblKetRataOrder99
         ' 
         lblKetRataOrder99.AutoSize = True
-        lblKetRataOrder99.Font = New Font("Segoe UI", 8.0F)
+        lblKetRataOrder99.Font = New Font("Segoe UI", 8F)
         lblKetRataOrder99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetRataOrder99.Location = New Point(16, 76)
         lblKetRataOrder99.Name = "lblKetRataOrder99"
@@ -384,49 +384,49 @@ Partial Class PelangganAdmin
         ' 
         ' colPelanggan99
         ' 
-        colPelanggan99.FillWeight = 115.0F
+        colPelanggan99.FillWeight = 115F
         colPelanggan99.HeaderText = "Pelanggan"
         colPelanggan99.MinimumWidth = 6
         colPelanggan99.Name = "colPelanggan99"
         ' 
         ' colTelepon99
         ' 
-        colTelepon99.FillWeight = 95.0F
+        colTelepon99.FillWeight = 95F
         colTelepon99.HeaderText = "Telepon"
         colTelepon99.MinimumWidth = 6
         colTelepon99.Name = "colTelepon99"
         ' 
         ' colAlamat99
         ' 
-        colAlamat99.FillWeight = 145.0F
+        colAlamat99.FillWeight = 145F
         colAlamat99.HeaderText = "Alamat"
         colAlamat99.MinimumWidth = 6
         colAlamat99.Name = "colAlamat99"
         ' 
         ' colTotalPesanan99
         ' 
-        colTotalPesanan99.FillWeight = 70.0F
+        colTotalPesanan99.FillWeight = 70F
         colTotalPesanan99.HeaderText = "Total pesanan"
         colTotalPesanan99.MinimumWidth = 6
         colTotalPesanan99.Name = "colTotalPesanan99"
         ' 
         ' colTerakhirOrder99
         ' 
-        colTerakhirOrder99.FillWeight = 85.0F
+        colTerakhirOrder99.FillWeight = 85F
         colTerakhirOrder99.HeaderText = "Terakhir order"
         colTerakhirOrder99.MinimumWidth = 6
         colTerakhirOrder99.Name = "colTerakhirOrder99"
         ' 
         ' colStatus99
         ' 
-        colStatus99.FillWeight = 75.0F
+        colStatus99.FillWeight = 75F
         colStatus99.HeaderText = "Status"
         colStatus99.MinimumWidth = 6
         colStatus99.Name = "colStatus99"
         ' 
         ' colAksi99
         ' 
-        colAksi99.FillWeight = 65.0F
+        colAksi99.FillWeight = 65F
         colAksi99.HeaderText = "Aksi"
         colAksi99.MinimumWidth = 6
         colAksi99.Name = "colAksi99"
@@ -579,7 +579,7 @@ Partial Class PelangganAdmin
         ' 
         txtCariPelanggan99.BorderStyle = BorderStyle.None
         txtCariPelanggan99.Dock = DockStyle.Fill
-        txtCariPelanggan99.Font = New Font("Segoe UI", 9.0F)
+        txtCariPelanggan99.Font = New Font("Segoe UI", 9F)
         txtCariPelanggan99.ForeColor = Color.FromArgb(CByte(45), CByte(50), CByte(65))
         txtCariPelanggan99.Location = New Point(12, 7)
         txtCariPelanggan99.Name = "txtCariPelanggan99"
@@ -589,7 +589,7 @@ Partial Class PelangganAdmin
         ' 
         ' PelangganAdmin
         ' 
-        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
+        AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(244), CByte(245), CByte(248))
         ClientSize = New Size(1326, 720)

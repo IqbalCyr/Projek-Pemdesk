@@ -158,18 +158,27 @@ Public Class PelangganDAO
     Public Shared Function TambahPelanggan(nama As String, telepon As String, alamat As String, catatan As String) As Boolean
         Using conn As New MySqlConnection(ConnectionString)
             conn.Open()
+            Try
 
-            Dim query As String =
-                "INSERT INTO customers (name, phone, address, notes, is_active, created_at) " &
-                "VALUES (@nama, @telepon, @alamat, @catatan, 1, NOW())"
 
-            Using cmd As New MySqlCommand(query, conn)
-                cmd.Parameters.AddWithValue("@nama", nama.Trim())
-                cmd.Parameters.AddWithValue("@telepon", telepon.Trim())
-                cmd.Parameters.AddWithValue("@alamat", alamat.Trim())
-                cmd.Parameters.AddWithValue("@catatan", If(String.IsNullOrWhiteSpace(catatan), DBNull.Value, CObj(catatan.Trim())))
-                Return cmd.ExecuteNonQuery() > 0
-            End Using
+                Dim query As String =
+                "INSERT INTO customers (nama, hp, alamat, is_active, created_at) " &
+                "VALUES (@nama, @telepon, @alamat, 1, NOW())"
+
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@nama", nama.Trim())
+                    cmd.Parameters.AddWithValue("@telepon", telepon.Trim())
+                    cmd.Parameters.AddWithValue("@alamat", alamat.Trim())
+                    Return cmd.ExecuteNonQuery() > 0
+                End Using
+            Catch ex As Exception
+                Dim detailPesan As String = ex.Message
+                If ex.InnerException IsNot Nothing Then
+                    detailPesan &= Environment.NewLine & ex.InnerException.Message
+                End If
+                MessageBox.Show($"Gagal menyimpan pelanggan: {detailPesan}", "Database Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
         End Using
     End Function
 
