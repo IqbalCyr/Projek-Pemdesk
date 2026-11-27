@@ -18,10 +18,10 @@ Public Class DashboardAdmin
     Private Const RADIUS_PROGRESS As Integer = 4
 
     ' Grafik batang
-    Private Const CHART_MARGIN_KIRI As Integer = 48
-    Private Const CHART_MARGIN_KANAN As Integer = 15
-    Private Const CHART_MARGIN_ATAS As Integer = 15
-    Private Const CHART_MARGIN_BAWAH As Integer = 30
+    Private Const CHART_MARGIN_KIRI As Integer = 52
+    Private Const CHART_MARGIN_KANAN As Integer = 16
+    Private Const CHART_MARGIN_ATAS As Integer = 16
+    Private Const CHART_MARGIN_BAWAH As Integer = 32
     Private Const CHART_JUMLAH_GARIS As Integer = 4
     Private Const CHART_NILAI_MAKS_DEFAULT As Integer = 1000
     Private Const CHART_PEMBULATAN As Integer = 500
@@ -33,23 +33,19 @@ Public Class DashboardAdmin
     ' Progress bar status & badge tabel
     Private Const PROGRESS_LEBAR_MIN As Integer = 12
     Private Const KOLOM_STATUS As Integer = 5
-    Private Const BADGE_LEBAR As Integer = 92
+    Private Const BADGE_LEBAR As Integer = 96
     Private Const BADGE_TINGGI As Integer = 24
 
     ' Legenda berbentuk titik berwarna
     Private Const LEGEND_DIAMETER_DOT As Integer = 8
     Private Const LEGEND_JARAK_DOT_TEKS As Single = 6.0F
-    Private Const LEGEND_JARAK_ANTAR_ITEM As Single = 12.0F
-    Private Const LEGEND_TAMBAHAN_LEBAR As Integer = 24
-    Private Const LEGEND_TINGGI_MIN As Integer = 20
+    Private Const LEGEND_JARAK_ANTAR_ITEM As Single = 14.0F
+    Private Const LEGEND_PADDING_KANAN As Integer = 12
+    Private Const LEGEND_TINGGI_MIN As Integer = 22
 
     Private Shared ReadOnly CultureID As New CultureInfo("id-ID")
     Private Shared ReadOnly PolaJudulGrafik As New Regex("\b(dan|vs)\b", RegexOptions.IgnoreCase)
 
-    ''' <summary>
-    ''' Warna, kuas, pena, dan font yang dipakai berulang. Dibuat sekali (hidup selama
-    ''' aplikasi berjalan), sehingga event Paint tidak perlu membuat/membuang objek GDI+ lagi.
-    ''' </summary>
     Private NotInheritable Class Tema
         Public Shared ReadOnly Ungu As Color = Color.FromArgb(108, 60, 233)
         Public Shared ReadOnly UnguMuda As Color = Color.FromArgb(237, 233, 254)
@@ -109,7 +105,6 @@ Public Class DashboardAdmin
         New ItemLegend("Total pesanan", Tema.BrushBiru)
     }
 
-    ''' <summary>Membungkus 3 kontrol (nama, nilai, progress) milik satu baris stok menipis.</summary>
     Private NotInheritable Class SlotStok
         Private ReadOnly _nama As Label
         Private ReadOnly _nilai As Label
@@ -139,7 +134,6 @@ Public Class DashboardAdmin
         End Sub
     End Class
 
-    ' State grafik & status
     Private _hariLabels As String() = Array.Empty(Of String)()
     Private _dataPemasukan As Integer() = Array.Empty(Of Integer)()
     Private _dataPengeluaran As Integer() = Array.Empty(Of Integer)()
@@ -147,7 +141,6 @@ Public Class DashboardAdmin
     Private _jumlahProses As Integer
     Private _jumlahDiambil As Integer
 
-    ' Diisi saat Load (kontrol baru tersedia setelah InitializeComponent)
     Private _periodePerTombol As Dictionary(Of Button, String)
     Private _slotStok As SlotStok()
 
@@ -253,12 +246,11 @@ Public Class DashboardAdmin
         lblValDiambil99.Text = _jumlahDiambil.ToString()
     End Sub
 
-    ''' <summary>Nilai maksimum sumbu Y, dibulatkan ke atas kelipatan CHART_PEMBULATAN.</summary>
     Private Shared Function HitungNilaiMaksChart(pemasukan As Integer(), pengeluaran As Integer()) As Integer
         Dim maksData As Integer = pemasukan.Concat(pengeluaran).DefaultIfEmpty(0).Max()
         If maksData <= 0 Then Return CHART_NILAI_MAKS_DEFAULT
 
-        Return CInt(Math.Ceiling(maksData / CHART_PEMBULATAN) * CHART_PEMBULATAN)
+        Return CInt(Math.Ceiling(CDbl(maksData) / CHART_PEMBULATAN) * CHART_PEMBULATAN)
     End Function
 
     Private Sub MuatTabelPesananTerdekat()
@@ -308,7 +300,7 @@ Public Class DashboardAdmin
     ' 4. HELPER FORMAT & PESAN ERROR
     ' =========================================================================
     Private Shared Function Rupiah(nilai As Decimal) As String
-        Return "Rp " & nilai.ToString("N0")
+        Return "Rp " & nilai.ToString("N0", CultureID)
     End Function
 
     Private Shared Function FormatEstimasi(waktu As DateTime, hariIni As DateTime) As String
@@ -339,7 +331,6 @@ Public Class DashboardAdmin
         End Using
     End Sub
 
-    ' ---- Grafik batang ------------------------------------------------------
     Private Sub picChartCanvas99_Paint(sender As Object, e As PaintEventArgs) Handles picChartCanvas99.Paint
         Dim g As Graphics = e.Graphics
         g.SmoothingMode = SmoothingMode.AntiAlias
@@ -356,7 +347,8 @@ Public Class DashboardAdmin
     End Sub
 
     Private Function HitungTinggi(nilai As Integer, tinggiArea As Integer) As Integer
-        Return CInt(nilai / _nilaiMaksChart * tinggiArea)
+        If _nilaiMaksChart <= 0 Then Return 0
+        Return CInt(Math.Round((CDbl(nilai) / CDbl(_nilaiMaksChart)) * CDbl(tinggiArea)))
     End Function
 
     Private Sub GambarGarisBantu(g As Graphics, area As Rectangle)
@@ -367,7 +359,7 @@ Public Class DashboardAdmin
             Dim y As Integer = area.Bottom - HitungTinggi(nilai, area.Height)
 
             g.DrawLine(Tema.PenGrid, area.Left, y, area.Right, y)
-            g.DrawString(nilai.ToString("N0"), Tema.FontKecil, Tema.BrushTeksRedup, 2, y - 7)
+            g.DrawString(nilai.ToString("N0", CultureID), Tema.FontKecil, Tema.BrushTeksRedup, 2, y - 7)
         Next
     End Sub
 
@@ -403,20 +395,22 @@ Public Class DashboardAdmin
         Return If(indeks < data.Length, data(indeks), 0)
     End Function
 
-    ' ---- Progress bar status (diproses vs diambil) --------------------------
     Private Sub pnlProgressStatus99_Paint(sender As Object, e As PaintEventArgs) Handles pnlProgressStatus99.Paint
         Dim g As Graphics = e.Graphics
         g.SmoothingMode = SmoothingMode.AntiAlias
 
         Dim lebar As Integer = pnlProgressStatus99.Width - 1
         Dim tinggi As Integer = pnlProgressStatus99.Height - 1
+        If lebar <= 0 OrElse tinggi <= 0 Then Return
 
         IsiRounded(g, New Rectangle(0, 0, lebar, tinggi), RADIUS_PROGRESS, Tema.BrushTrack)
 
         Dim total As Integer = _jumlahProses + _jumlahDiambil
         If total <= 0 OrElse _jumlahProses <= 0 Then Return
 
-        Dim lebarUngu As Integer = Math.Max(PROGRESS_LEBAR_MIN, CInt(_jumlahProses / total * lebar))
+        Dim rasio As Double = CDbl(_jumlahProses) / CDbl(total)
+        Dim lebarUngu As Integer = Math.Max(PROGRESS_LEBAR_MIN, CInt(Math.Round(rasio * lebar)))
+        lebarUngu = Math.Min(lebar, lebarUngu)
         IsiRounded(g, New Rectangle(0, 0, lebarUngu, tinggi), RADIUS_PROGRESS, Tema.BrushUngu)
     End Sub
 
@@ -453,6 +447,14 @@ Public Class DashboardAdmin
                 .SelectionForeColor = Tema.TeksUtama
             End With
 
+            ' Perlebar porsi kolom ID agar no_nota tidak mudah terpotong
+            colIdTrx99.FillWeight = 135.0F
+            colPelanggan99.FillWeight = 105.0F
+            colLayanan99.FillWeight = 130.0F
+            colEstimasi99.FillWeight = 100.0F
+            colTotal99.FillWeight = 85.0F
+            colStatus99.FillWeight = 95.0F
+
             For Each col As DataGridViewColumn In .Columns
                 col.SortMode = DataGridViewColumnSortMode.NotSortable
             Next
@@ -466,7 +468,9 @@ Public Class DashboardAdmin
 
         e.PaintBackground(e.CellBounds, True)
 
-        Dim badgeRect As New Rectangle(e.CellBounds.X + 4, e.CellBounds.Y + 8, BADGE_LEBAR, BADGE_TINGGI)
+        Dim badgeX As Integer = e.CellBounds.X + Math.Max(4, (e.CellBounds.Width - BADGE_LEBAR) \ 2)
+        Dim badgeY As Integer = e.CellBounds.Y + Math.Max(4, (e.CellBounds.Height - BADGE_TINGGI) \ 2)
+        Dim badgeRect As New Rectangle(badgeX, badgeY, BADGE_LEBAR, BADGE_TINGGI)
 
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias
         IsiRounded(e.Graphics, badgeRect, BADGE_TINGGI \ 2, Tema.BrushUnguMuda)
@@ -477,7 +481,7 @@ Public Class DashboardAdmin
     End Sub
 
     ' =========================================================================
-    ' 7. LEGENDA TITIK BERWARNA (Pemasukan, Pengeluaran, Laba bersih, Total pesanan)
+    ' 7. LEGENDA TITIK BERWARNA
     ' =========================================================================
     Private Sub TerapkanLegendRekursif(induk As Control)
         For Each ctrl As Control In induk.Controls
@@ -487,18 +491,10 @@ Public Class DashboardAdmin
             If ctrl.HasChildren Then TerapkanLegendRekursif(ctrl)
         Next
     End Sub
-    Private Shared Function PerluLegend(lbl As Label) As Boolean
 
+    Private Shared Function PerluLegend(lbl As Label) As Boolean
         If lbl.Name = "lblKetLaba99" Then Return False
         Return Not PolaJudulGrafik.IsMatch(lbl.Text) AndAlso CariItemLegend(lbl.Text).Any()
-    End Function
-
-    ''' <summary>
-    ''' Label perlu legenda jika memuat nama item legenda, kecuali judul grafik
-    ''' (mis. "Pemasukan dan pengeluaran").
-    ''' </summary>
-    Private Shared Function PerluLegend(teks As String) As Boolean
-        Return Not PolaJudulGrafik.IsMatch(teks) AndAlso CariItemLegend(teks).Any()
     End Function
 
     Private Shared Function CariItemLegend(teks As String) As IEnumerable(Of ItemLegend)
@@ -506,10 +502,28 @@ Public Class DashboardAdmin
     End Function
 
     Private Sub JadikanLabelLegend(lbl As Label)
-        lbl.BackColor = Color.White
+        Dim items As List(Of ItemLegend) = CariItemLegend(lbl.Text).ToList()
+        If items.Count = 0 Then Return
+
+        Dim lebarButuh As Single = 4.0F
+        Using g As Graphics = lbl.CreateGraphics()
+            For Each item As ItemLegend In items
+                lebarButuh += LEGEND_DIAMETER_DOT + LEGEND_JARAK_DOT_TEKS + g.MeasureString(item.Teks, lbl.Font).Width
+            Next
+        End Using
+        lebarButuh += Math.Max(0, items.Count - 1) * LEGEND_JARAK_ANTAR_ITEM + LEGEND_PADDING_KANAN
+
+        Dim kananSemula As Integer = lbl.Right
         lbl.AutoSize = False
-        lbl.Width += LEGEND_TAMBAHAN_LEBAR
+        lbl.BackColor = Color.White
+        lbl.Width = Math.Max(lbl.Width, CInt(Math.Ceiling(lebarButuh)))
         lbl.Height = Math.Max(lbl.Height, LEGEND_TINGGI_MIN)
+
+        ' Jika label di-anchor ke kanan, jaga posisi tepi kanannya tetap rapi
+        If (lbl.Anchor And AnchorStyles.Right) = AnchorStyles.Right AndAlso lbl.Parent IsNot Nothing Then
+            lbl.Left = Math.Max(lbl.Parent.Padding.Left, kananSemula - lbl.Width)
+        End If
+
         AddHandler lbl.Paint, AddressOf IndikatorTitik_Paint
         lbl.Invalidate()
     End Sub
@@ -538,6 +552,5 @@ Public Class DashboardAdmin
         g.DrawString(item.Teks, fontTeks, Tema.BrushTeksLegend, posX, yTeks)
         posX += g.MeasureString(item.Teks, fontTeks).Width
     End Sub
-
 
 End Class

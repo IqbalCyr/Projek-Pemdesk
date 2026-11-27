@@ -1,3 +1,0 @@
-﻿Module PelanggaDAO
-
-End Module

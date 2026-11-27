@@ -150,7 +150,7 @@ Public Module DashboardDAO
             JOIN customers c ON t.id_cust = c.id_cust
             JOIN layanan l ON t.id_layanan = l.id_layanan
             WHERE t.status IN ('proses', 'selesai')
-            ORDER BY t.tanggal_estimasi_selesai ASC
+            ORDER BY t.tanggal_estimasi_selesai DESC
             LIMIT 5"
 
         Using conn As MySqlConnection = GetKoneksi()
