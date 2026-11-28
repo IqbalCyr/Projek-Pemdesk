@@ -78,6 +78,15 @@ Public Class StokAdmin
     Private _btnDetailEditMaster As Button
     Private _lnkSemuaRiwayat As LinkLabel
     Private _dialogPembelian As DialogBeliStok
+    Private Enum ModePanel
+        Detail
+        Koreksi
+        MasterBaru
+        MasterEdit
+    End Enum
+
+    Private _modePanel As ModePanel = ModePanel.Detail
+    Private _idKoreksiAwal As Integer = 0
 
     Private Sub StokAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ' Tombol utama teal (tanpa border)
@@ -129,8 +138,9 @@ Public Class StokAdmin
     End Sub
 
     Private Sub pnlDetailKonten_SizeChanged(sender As Object, e As EventArgs) _
-        Handles pnlDetailKonten.SizeChanged
-        If IsHandleCreated AndAlso _idStokTerpilih <> 0 Then
+    Handles pnlDetailKonten.SizeChanged
+        ' Hanya render ulang saat mode Detail, supaya isian form tidak hilang
+        If IsHandleCreated AndAlso _idStokTerpilih <> 0 AndAlso _modePanel = ModePanel.Detail Then
             RenderPanelDetail()
         End If
     End Sub
@@ -377,6 +387,7 @@ Public Class StokAdmin
         If item Is Nothing Then Return
 
         _idStokTerpilih = item.IdStok
+        _modePanel = ModePanel.Detail 
         RenderPanelDetail()
         dgvStok.InvalidateRow(e.RowIndex)
 
@@ -397,6 +408,23 @@ Public Class StokAdmin
     ' PANEL DETAIL BAHAN (KANAN)
     ' =====================================================================
     Private Sub RenderPanelDetail()
+        pnlDetailKonten.SuspendLayout()
+        Try
+            Select Case _modePanel
+                Case ModePanel.Koreksi
+                    RenderFormKoreksi()
+                Case ModePanel.MasterBaru
+                    RenderFormMaster(Nothing)
+                Case ModePanel.MasterEdit
+                    RenderFormMaster(_daftarStok.FirstOrDefault(Function(s) s.IdStok = _idStokTerpilih))
+                Case Else
+                    RenderDetailBahan()
+            End Select
+        Finally
+            pnlDetailKonten.ResumeLayout()
+        End Try
+    End Sub
+    Private Sub RenderDetailBahan()
         pnlDetailKonten.Controls.Clear()
 
         Dim item As StokModel.BarangStokItem = _daftarStok.FirstOrDefault(Function(s) s.IdStok = _idStokTerpilih)
@@ -738,25 +766,25 @@ Public Class StokAdmin
     End Sub
 
     Private Sub BukaDialogKoreksi(idStokAwal As Integer?)
-        'Using dlg As New FormKoreksiStok(_daftarStok, _idUserAktif, idStokAwal)
-        '    If dlg.ShowDialog(Me) = DialogResult.OK Then
-        '        MuatSemuaData(dlg.IdStokDiproses)
-        '    End If
-        'End Using
+        _idKoreksiAwal = If(idStokAwal.HasValue, idStokAwal.Value, 0)
+        _modePanel = ModePanel.Koreksi
+        RenderPanelDetail()
     End Sub
 
     Private Sub BukaDialogRiwayat(idStokFilter As Integer?)
-        'Using dlg As New FormRiwayatStokLog(_daftarStok, _daftarLog, idStokFilter)
-        '    dlg.ShowDialog(Me)
-        'End Using
+        Using dlg As New FormRiwayatStokLog(_daftarStok, _daftarLog, idStokFilter)
+            dlg.ShowDialog(Me)
+        End Using
     End Sub
 
     Private Sub BukaDialogMasterBahan(itemEdit As StokModel.BarangStokItem)
-        'Using dlg As New FormMasterBahanStok(_idUserAktif, itemEdit)
-        '    If dlg.ShowDialog(Me) = DialogResult.OK Then
-        '        MuatSemuaData(dlg.IdStokTersimpan)
-        '    End If
-        'End Using
+        If itemEdit Is Nothing Then
+            _modePanel = ModePanel.MasterBaru
+        Else
+            _idStokTerpilih = itemEdit.IdStok
+            _modePanel = ModePanel.MasterEdit
+        End If
+        RenderPanelDetail()
     End Sub
 
     ' =====================================================================
@@ -960,5 +988,549 @@ Public Class StokAdmin
         If String.IsNullOrWhiteSpace(teks) Then Return ""
         Return Char.ToUpper(teks(0), CultureID) & teks.Substring(1).ToLowerInvariant()
     End Function
+    ' =====================================================================
+    ' FORM INLINE DI PANEL DETAIL
+    ' =====================================================================
+    Private Function TambahTombolKembali() As Integer
+        Dim btn As New Button() With {
+            .Text = "←  Kembali",
+            .Font = TemaStok.FontAksi,
+            .ForeColor = TemaStok.TeksSedang,
+            .BackColor = Color.White,
+            .FlatStyle = FlatStyle.Flat,
+            .Size = New Size(100, 30),
+            .Location = New Point(0, 0),
+            .Cursor = Cursors.Hand
+        }
+        btn.FlatAppearance.BorderSize = 0
+        btn.FlatAppearance.MouseOverBackColor = TemaStok.AbuSoft
+        UiHelper.TerapkanTombolBulat(btn, RADIUS_TOMBOL, TemaStok.BorderAbu)
+        AddHandler btn.Click,
+            Sub()
+                _modePanel = ModePanel.Detail
+                RenderPanelDetail()
+            End Sub
+        pnlDetailKonten.Controls.Add(btn)
+        Return 44
+    End Function
 
+    Private Function BuatLabelField(teks As String, y As Integer) As Label
+        Dim lbl As New Label() With {
+            .Text = teks,
+            .Font = TemaStok.FontPanelKecilTebal,
+            .ForeColor = TemaStok.TeksSedang,
+            .Location = New Point(0, y),
+            .AutoSize = True
+        }
+        pnlDetailKonten.Controls.Add(lbl)
+        Return lbl
+    End Function
+
+    Private Function BuatInput(y As Integer, w As Integer, Optional teks As String = "") As TextBox
+        Dim t As New TextBox() With {
+            .Font = New Font("Segoe UI", 10.0F),
+            .ForeColor = TemaStok.TeksUtama,
+            .BorderStyle = BorderStyle.FixedSingle,
+            .Location = New Point(0, y),
+            .Width = w,
+            .Text = teks
+        }
+        pnlDetailKonten.Controls.Add(t)
+        Return t
+    End Function
+
+    Private Function BuatCombo(y As Integer, w As Integer, style As ComboBoxStyle) As ComboBox
+        Dim c As New ComboBox() With {
+            .Font = New Font("Segoe UI", 10.0F),
+            .ForeColor = TemaStok.TeksUtama,
+            .DropDownStyle = style,
+            .FlatStyle = FlatStyle.Flat,
+            .Location = New Point(0, y),
+            .Width = w
+        }
+        pnlDetailKonten.Controls.Add(c)
+        Return c
+    End Function
+
+    Private Function BuatTombolSimpan(teks As String, y As Integer, w As Integer) As Button
+        Dim b As New Button() With {
+            .Text = teks,
+            .Font = TemaStok.FontAksi,
+            .BackColor = TemaStok.BrandTeal,
+            .ForeColor = Color.White,
+            .FlatStyle = FlatStyle.Flat,
+            .Size = New Size(w, 38),
+            .Location = New Point(0, y),
+            .Cursor = Cursors.Hand
+        }
+        b.FlatAppearance.BorderSize = 0
+        UiHelper.TerapkanTombolBulat(b, RADIUS_TOMBOL)
+        pnlDetailKonten.Controls.Add(b)
+        Return b
+    End Function
+
+    ' Terima "8,5" maupun "8.5"
+    Private Shared Function ParseDesimal(teks As String, ByRef hasil As Decimal) As Boolean
+        Dim bersih As String = If(teks, "").Trim().Replace(".", ",")
+        Return Decimal.TryParse(bersih, NumberStyles.Number, CultureID, hasil)
+    End Function
+
+    ' ---------------------------------------------------------------------
+    ' FORM KOREKSI STOK
+    ' ---------------------------------------------------------------------
+    Private Sub RenderFormKoreksi()
+        pnlDetailKonten.Controls.Clear()
+
+        Dim w As Integer = Math.Max(220, pnlDetailKonten.ClientSize.Width - pnlDetailKonten.Padding.Horizontal)
+        Dim y As Integer = TambahTombolKembali()
+        y += 4
+
+        ' Header kecil di panel detail
+        pnlDetailKonten.Controls.Add(New Label() With {
+        .Text = "KOREKSI STOK",
+        .Font = New Font("Segoe UI", 7.5F, FontStyle.Bold),
+        .ForeColor = TemaStok.TeksRedup,
+        .Location = New Point(0, y),
+        .AutoSize = True
+    })
+        y += 16
+
+        pnlDetailKonten.Controls.Add(New Label() With {
+        .Text = "Sesuaikan saldo sistem dengan hasil hitung fisik.",
+        .Font = New Font("Segoe UI", 8.25F),
+        .ForeColor = TemaStok.TeksSedang,
+        .Location = New Point(0, y),
+        .Size = New Size(w, 18)
+    })
+        y += 24
+
+        ' Garis pemisah tipis
+        pnlDetailKonten.Controls.Add(New Panel() With {
+        .BackColor = Color.FromArgb(241, 245, 249),
+        .Location = New Point(0, y),
+        .Size = New Size(w, 1)
+    })
+        y += 12
+
+        ' 1. Pilih Bahan
+        BuatLabelField("Bahan", y)
+        y += 18
+        Dim cmbBahan = BuatCombo(y, w, ComboBoxStyle.DropDownList)
+        cmbBahan.DisplayMember = "NamaBarang"
+        cmbBahan.ValueMember = "IdStok"
+        cmbBahan.DataSource = _daftarStok.ToList()
+
+        Dim idAwal As Integer = If(_idKoreksiAwal > 0, _idKoreksiAwal, _idStokTerpilih)
+        If _daftarStok.Any(Function(s) s.IdStok = idAwal) Then
+            cmbBahan.SelectedValue = idAwal
+        End If
+        y += 34
+
+        ' 2. Kartu Ringkasan: Saldo Sistem & Selisih Penyesuaian
+        Dim pnlInfo As New Panel() With {
+        .Location = New Point(0, y),
+        .Size = New Size(w, 54),
+        .BackColor = Color.FromArgb(248, 250, 252)
+    }
+        AddHandler pnlInfo.Paint,
+        Sub(s, ev)
+            Dim g = ev.Graphics
+            g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
+            Using path = UiHelper.BuatRoundedPath(New Rectangle(0, 0, pnlInfo.Width - 1, pnlInfo.Height - 1), 8),
+                  pen = New Pen(Color.FromArgb(226, 232, 240), 1.0F)
+                g.FillPath(Brushes.White, path)
+                Using bg = New SolidBrush(Color.FromArgb(248, 250, 252))
+                    g.FillPath(bg, path)
+                End Using
+                g.DrawPath(pen, path)
+            End Using
+            Dim midX As Integer = pnlInfo.Width \ 2
+            Using garisTengah = New Pen(Color.FromArgb(226, 232, 240), 1.0F)
+                g.DrawLine(garisTengah, midX, 10, midX, pnlInfo.Height - 10)
+            End Using
+        End Sub
+
+        Dim halfW As Integer = w \ 2
+        Dim lblJdlSistem As New Label() With {
+        .Text = "Saldo sistem",
+        .Font = New Font("Segoe UI", 7.5F),
+        .ForeColor = TemaStok.TeksSedang,
+        .BackColor = Color.Transparent,
+        .Location = New Point(10, 8),
+        .Size = New Size(halfW - 14, 14)
+    }
+        Dim lblSistem As New Label() With {
+        .Text = "-",
+        .Font = New Font("Segoe UI", 9.5F, FontStyle.Bold),
+        .ForeColor = TemaStok.TeksUtama,
+        .BackColor = Color.Transparent,
+        .Location = New Point(10, 24),
+        .Size = New Size(halfW - 14, 22)
+    }
+
+        Dim lblJdlSelisih As New Label() With {
+        .Text = "Selisih",
+        .Font = New Font("Segoe UI", 7.5F),
+        .ForeColor = TemaStok.TeksSedang,
+        .BackColor = Color.Transparent,
+        .Location = New Point(halfW + 10, 8),
+        .Size = New Size(halfW - 16, 14)
+    }
+        Dim lblSelisih As New Label() With {
+        .Text = "0 (Sesuai)",
+        .Font = New Font("Segoe UI", 9.0F, FontStyle.Bold),
+        .ForeColor = TemaStok.TeksRedup,
+        .BackColor = Color.Transparent,
+        .Location = New Point(halfW + 10, 25),
+        .Size = New Size(halfW - 16, 20)
+    }
+
+        pnlInfo.Controls.AddRange({lblJdlSistem, lblSistem, lblJdlSelisih, lblSelisih})
+        pnlDetailKonten.Controls.Add(pnlInfo)
+        y += 64
+
+        ' 3. Saldo Fisik + Satuan Menyatu
+        BuatLabelField("Saldo fisik (hasil hitung)", y)
+        y += 18
+
+        Dim satuanW As Integer = 48
+        Dim pnlFisikBox As New Panel() With {
+        .Location = New Point(0, y),
+        .Size = New Size(w, 28),
+        .BackColor = Color.White
+    }
+        AddHandler pnlFisikBox.Paint,
+        Sub(s, ev)
+            Dim g = ev.Graphics
+            g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
+            Using path = UiHelper.BuatRoundedPath(New Rectangle(0, 0, pnlFisikBox.Width - 1, pnlFisikBox.Height - 1), 7),
+                  pen = New Pen(Color.FromArgb(203, 213, 225), 1.0F)
+                g.FillPath(Brushes.White, path)
+                g.DrawPath(pen, path)
+            End Using
+            Dim splitX As Integer = pnlFisikBox.Width - satuanW
+            Using penSplit = New Pen(Color.FromArgb(226, 232, 240), 1.0F)
+                g.DrawLine(penSplit, splitX, 5, splitX, pnlFisikBox.Height - 5)
+            End Using
+        End Sub
+
+        Dim txtFisik As New TextBox() With {
+        .BorderStyle = BorderStyle.None,
+        .Font = New Font("Segoe UI", 9.0F),
+        .ForeColor = TemaStok.TeksUtama,
+        .Location = New Point(8, 6),
+        .Size = New Size(Math.Max(60, w - satuanW - 14), 16),
+        .TextAlign = HorizontalAlignment.Right
+    }
+        Dim lblSatuanFisik As New Label() With {
+        .Text = "",
+        .Font = New Font("Segoe UI", 8.0F),
+        .ForeColor = TemaStok.TeksSedang,
+        .BackColor = Color.Transparent,
+        .Location = New Point(w - satuanW + 2, 2),
+        .Size = New Size(satuanW - 4, 24),
+        .TextAlign = ContentAlignment.MiddleCenter
+    }
+
+        pnlFisikBox.Controls.AddRange({txtFisik, lblSatuanFisik})
+        pnlDetailKonten.Controls.Add(pnlFisikBox)
+        y += 38
+
+        ' 4. Alasan
+        BuatLabelField("Alasan", y)
+        y += 18
+        Dim cmbAlasan = BuatCombo(y, w, ComboBoxStyle.DropDownList)
+        cmbAlasan.Items.AddRange({"Stok opname", "Tumpah / rusak", "Hilang", "Salah catat", "Lainnya"})
+        cmbAlasan.SelectedIndex = 0
+        y += 34
+
+        ' 5. Catatan (opsional)
+        BuatLabelField("Catatan (opsional)", y)
+        y += 18
+        Dim txtCatatan = BuatInput(y, w)
+        y += 40
+
+        ' 6. Tombol Simpan Koreksi
+        Dim btnSimpan = BuatTombolSimpan("Simpan koreksi", y, w)
+
+        ' Sinkronisasi saldo awal saat bahan dipilih
+        Dim isSinkron As Boolean = False
+        Dim muatSaldoBahan As Action =
+        Sub()
+            Dim it = TryCast(cmbBahan.SelectedItem, StokModel.BarangStokItem)
+            If it Is Nothing Then Return
+            lblSistem.Text = $"{FormatAngka(it.Qty)} {it.Satuan}"
+            lblSatuanFisik.Text = it.Satuan
+            isSinkron = True
+            txtFisik.Text = FormatAngka(it.Qty)
+            isSinkron = False
+        End Sub
+
+        Dim hitungSelisih As Action =
+        Sub()
+            Dim it = TryCast(cmbBahan.SelectedItem, StokModel.BarangStokItem)
+            If it Is Nothing Then Return
+            Dim fisik As Decimal
+            If ParseDesimal(txtFisik.Text, fisik) AndAlso fisik >= 0D Then
+                Dim d As Decimal = fisik - it.Qty
+                If Math.Abs(d) < 0.0001D Then
+                    lblSelisih.Text = "0 (Sesuai)"
+                    lblSelisih.ForeColor = TemaStok.TeksRedup
+                ElseIf d > 0D Then
+                    lblSelisih.Text = $"+{FormatAngka(d)} {it.Satuan}"
+                    lblSelisih.ForeColor = TemaStok.HijauTeks
+                Else
+                    lblSelisih.Text = $"{FormatAngka(d)} {it.Satuan}"
+                    lblSelisih.ForeColor = TemaStok.KuningTeks
+                End If
+            Else
+                lblSelisih.Text = "Tidak valid"
+                lblSelisih.ForeColor = TemaStok.KuningTeks
+            End If
+        End Sub
+
+        AddHandler cmbBahan.SelectedIndexChanged,
+        Sub()
+            muatSaldoBahan()
+            hitungSelisih()
+        End Sub
+
+        AddHandler txtFisik.TextChanged,
+        Sub()
+            If isSinkron Then Return
+            hitungSelisih()
+        End Sub
+
+        muatSaldoBahan()
+        hitungSelisih()
+
+        AddHandler btnSimpan.Click,
+        Sub()
+            Dim it = TryCast(cmbBahan.SelectedItem, StokModel.BarangStokItem)
+            If it Is Nothing Then Return
+
+            Dim fisik As Decimal
+            If Not ParseDesimal(txtFisik.Text, fisik) OrElse fisik < 0D Then
+                MessageBox.Show("Isi saldo fisik dengan angka yang valid (0 atau lebih).", "Koreksi Stok",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information)
+                txtFisik.Focus()
+                Return
+            End If
+
+            If Math.Abs(fisik - it.Qty) < 0.0001D Then
+                MessageBox.Show("Saldo fisik sama dengan saldo sistem, tidak ada perubahan disimpan.", "Koreksi Stok",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Return
+            End If
+
+            Dim ket As String = cmbAlasan.Text
+            If Not String.IsNullOrWhiteSpace(txtCatatan.Text) Then
+                ket &= " - " & txtCatatan.Text.Trim()
+            End If
+
+            Try
+                btnSimpan.Enabled = False
+                Dim sukses As Boolean = StokDAO.KoreksiSaldoStok(it.IdStok, fisik, ket, _idUserAktif)
+                If sukses Then
+                    _idStokTerpilih = it.IdStok
+                    _modePanel = ModePanel.Detail
+                    MuatSemuaData(it.IdStok)
+                End If
+            Catch ex As Exception
+                MessageBox.Show($"Gagal menyimpan koreksi: {ex.Message}", "Database Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Finally
+                btnSimpan.Enabled = True
+            End Try
+        End Sub
+    End Sub
+
+    ' ---------------------------------------------------------------------
+    ' FORM MASTER BAHAN (BARU / EDIT)
+    ' ---------------------------------------------------------------------
+    Private Sub RenderFormMaster(itemEdit As StokModel.BarangStokItem)
+        pnlDetailKonten.Controls.Clear()
+
+        Dim modeEdit As Boolean = (itemEdit IsNot Nothing)
+        Dim w As Integer = Math.Max(220, pnlDetailKonten.ClientSize.Width - pnlDetailKonten.Padding.Horizontal)
+        Dim y As Integer = TambahTombolKembali()
+        y += 4
+
+        ' Header ringkas di panel detail
+        pnlDetailKonten.Controls.Add(New Label() With {
+            .Text = If(modeEdit, "EDIT MASTER BAHAN", "BAHAN BARU"),
+            .Font = New Font("Segoe UI", 7.5F, FontStyle.Bold),
+            .ForeColor = TemaStok.TeksRedup,
+            .Location = New Point(0, y),
+            .AutoSize = True
+        })
+        y += 16
+
+        pnlDetailKonten.Controls.Add(New Label() With {
+            .Text = If(modeEdit, "Ubah data dasar bahan. Saldo diubah lewat Koreksi.",
+                       "Daftarkan bahan baru ke master stok."),
+            .Font = New Font("Segoe UI", 8.25F),
+            .ForeColor = TemaStok.TeksSedang,
+            .Location = New Point(0, y),
+            .Size = New Size(w, 18)
+        })
+        y += 24
+
+        ' Garis pemisah halus
+        pnlDetailKonten.Controls.Add(New Panel() With {
+            .BackColor = Color.FromArgb(241, 245, 249),
+            .Location = New Point(0, y),
+            .Size = New Size(w, 1)
+        })
+        y += 12
+
+        ' 1. Nama bahan
+        BuatLabelField("Nama bahan", y)
+        y += 18
+        Dim txtNama = BuatInput(y, w, If(modeEdit, itemEdit.NamaBarang, ""))
+        y += 34
+
+        ' 2. Satuan
+        BuatLabelField("Satuan", y)
+        y += 18
+        Dim cmbSatuan = BuatCombo(y, w, ComboBoxStyle.DropDown)
+        cmbSatuan.Items.AddRange({"liter", "ml", "kg", "gram", "pcs", "pak", "botol"})
+        cmbSatuan.Text = If(modeEdit, itemEdit.Satuan, "liter")
+        y += 34
+
+        ' Helper pembuat input angka dengan badge satuan di kanan
+        Dim satuanW As Integer = 48
+        Dim buatInputBersatuan =
+            Function(posY As Integer, nilaiAwal As String, ByRef outBox As TextBox, ByRef outSatuan As Label) As Panel
+                Dim wrap As New Panel() With {
+                    .Location = New Point(0, posY),
+                    .Size = New Size(w, 28),
+                    .BackColor = Color.White
+                }
+                AddHandler wrap.Paint,
+                    Sub(s, ev)
+                        Dim g = ev.Graphics
+                        g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias
+                        Using path = UiHelper.BuatRoundedPath(New Rectangle(0, 0, wrap.Width - 1, wrap.Height - 1), 7),
+                              pen = New Pen(Color.FromArgb(203, 213, 225), 1.0F)
+                            g.FillPath(Brushes.White, path)
+                            g.DrawPath(pen, path)
+                        End Using
+                        Dim splitX As Integer = wrap.Width - satuanW
+                        Using penSplit = New Pen(Color.FromArgb(226, 232, 240), 1.0F)
+                            g.DrawLine(penSplit, splitX, 5, splitX, wrap.Height - 5)
+                        End Using
+                    End Sub
+
+                outBox = New TextBox() With {
+                    .BorderStyle = BorderStyle.None,
+                    .Font = New Font("Segoe UI", 9.0F),
+                    .ForeColor = TemaStok.TeksUtama,
+                    .Location = New Point(8, 6),
+                    .Size = New Size(Math.Max(60, w - satuanW - 14), 16),
+                    .Text = nilaiAwal,
+                    .TextAlign = HorizontalAlignment.Right
+                }
+                outSatuan = New Label() With {
+                    .Text = If(String.IsNullOrWhiteSpace(cmbSatuan.Text), "liter", cmbSatuan.Text.Trim()),
+                    .Font = New Font("Segoe UI", 8.0F),
+                    .ForeColor = TemaStok.TeksSedang,
+                    .BackColor = Color.Transparent,
+                    .Location = New Point(w - satuanW + 2, 2),
+                    .Size = New Size(satuanW - 4, 24),
+                    .TextAlign = ContentAlignment.MiddleCenter
+                }
+
+                wrap.Controls.AddRange({outBox, outSatuan})
+                Return wrap
+            End Function
+
+        ' 3. Batas minimum stok
+        BuatLabelField("Batas minimum stok", y)
+        y += 18
+        Dim txtMin As TextBox = Nothing
+        Dim lblSatMin As Label = Nothing
+        pnlDetailKonten.Controls.Add(buatInputBersatuan(y, If(modeEdit, FormatAngka(itemEdit.MinStok), "0"), txtMin, lblSatMin))
+        y += 36
+
+        ' 4. Saldo awal (hanya saat tambah bahan baru)
+        Dim txtAwal As TextBox = Nothing
+        Dim lblSatAwal As Label = Nothing
+        If Not modeEdit Then
+            BuatLabelField("Saldo awal", y)
+            y += 18
+            pnlDetailKonten.Controls.Add(buatInputBersatuan(y, "0", txtAwal, lblSatAwal))
+            y += 36
+        End If
+
+        ' Sinkronkan label satuan saat satuan diubah
+        AddHandler cmbSatuan.TextChanged,
+            Sub()
+                Dim s As String = If(String.IsNullOrWhiteSpace(cmbSatuan.Text), "-", cmbSatuan.Text.Trim())
+                If lblSatMin IsNot Nothing Then lblSatMin.Text = s
+                If lblSatAwal IsNot Nothing Then lblSatAwal.Text = s
+            End Sub
+
+        y += 6
+        Dim btnSimpan = BuatTombolSimpan(If(modeEdit, "Simpan perubahan", "Simpan bahan"), y, w)
+
+        AddHandler btnSimpan.Click,
+            Sub()
+                Dim nama As String = txtNama.Text.Trim()
+                Dim satuan As String = cmbSatuan.Text.Trim()
+                Dim minStok As Decimal
+                Dim saldoAwal As Decimal = 0D
+
+                If String.IsNullOrWhiteSpace(nama) OrElse String.IsNullOrWhiteSpace(satuan) Then
+                    MessageBox.Show("Nama bahan dan satuan wajib diisi.", "Master Bahan",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    txtNama.Focus()
+                    Return
+                End If
+
+                If Not ParseDesimal(txtMin.Text, minStok) OrElse minStok < 0D Then
+                    MessageBox.Show("Batas minimum harus berupa angka (0 atau lebih).", "Master Bahan",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    txtMin.Focus()
+                    Return
+                End If
+
+                If txtAwal IsNot Nothing Then
+                    If Not ParseDesimal(txtAwal.Text, saldoAwal) OrElse saldoAwal < 0D Then
+                        MessageBox.Show("Saldo awal harus berupa angka (0 atau lebih).", "Master Bahan",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        txtAwal.Focus()
+                        Return
+                    End If
+                End If
+
+                Try
+                    btnSimpan.Enabled = False
+                    Dim idEdit As Integer? = If(modeEdit, CType(itemEdit.IdStok, Integer?), Nothing)
+                    Dim idHasil As Integer = StokDAO.SimpanMasterBahan(
+                        nama,
+                        satuan,
+                        minStok,
+                        saldoAwal,
+                        _idUserAktif,
+                        idEdit
+                    )
+
+                    If idHasil <= 0 Then
+                        MessageBox.Show("Data bahan tidak tersimpan.", "Master Bahan",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        Return
+                    End If
+
+                    _idStokTerpilih = idHasil
+                    _modePanel = ModePanel.Detail
+                    MuatSemuaData(idHasil)
+                Catch ex As Exception
+                    MessageBox.Show($"Gagal menyimpan bahan: {ex.Message}", "Database Error",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Finally
+                    btnSimpan.Enabled = True
+                End Try
+            End Sub
+    End Sub
 End Class
