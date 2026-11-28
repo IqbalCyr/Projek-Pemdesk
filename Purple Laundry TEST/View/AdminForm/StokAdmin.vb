@@ -1,6 +1,7 @@
 ﻿Imports System.Drawing
 Imports System.Drawing.Drawing2D
 Imports System.Globalization
+Imports Google.Protobuf.WellKnownTypes
 
 Public Class StokAdmin
 
@@ -76,6 +77,7 @@ Public Class StokAdmin
     Private _btnDetailKoreksi As Button
     Private _btnDetailEditMaster As Button
     Private _lnkSemuaRiwayat As LinkLabel
+    Private _dialogPembelian As DialogBeliStok
 
     Private Sub StokAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ' Tombol utama teal (tanpa border)
@@ -101,9 +103,10 @@ Public Class StokAdmin
         TerapkanRegionBulat(pnlTabelCard, RADIUS_KARTU)
         TerapkanRegionBulat(pnlDetailCard, RADIUS_KARTU)
         TerapkanRegionBulat(pnlBannerMenipis, RADIUS_KARTU)
-
+        pnlBannerMenipis.Visible = False
         SetupTabelStok()
         MuatSemuaData()
+
     End Sub
 
     Private Sub TerapkanRegionBulat(ctrl As Control, radius As Integer)
@@ -215,30 +218,61 @@ Public Class StokAdmin
         End Try
     End Sub
 
-    Private Sub PerbaruiKpiDanBanner()
+    Public Sub PerbaruiKpiDanBanner()
+
         Dim totalAktif As Integer = _daftarStok.Count
-        Dim daftarMenipis = _daftarStok.Where(Function(s) s.IsMenipis).ToList()
+
+        Dim daftarMenipis = _daftarStok.
+        Where(Function(s) s.IsMenipis).
+        ToList()
+
         Dim jmlMenipis As Integer = daftarMenipis.Count
         Dim jmlAman As Integer = totalAktif - jmlMenipis
 
+        ' KPI
         lblKpi1Val.Text = totalAktif.ToString(CultureID)
+
         lblKpi2Val.Text = jmlMenipis.ToString(CultureID)
-        lblKpi2Val.ForeColor = If(jmlMenipis > 0, TemaStok.KuningTeks, TemaStok.HijauTeks)
+
+        lblKpi2Val.ForeColor =
+        If(jmlMenipis > 0,
+           TemaStok.KuningTeks,
+           TemaStok.HijauTeks)
 
         lblKpi3Val.Text = FormatRupiah(_totalPembelianBulanIni)
         lblKpi3Sub.Text = $"{_jumlahTransaksiBulanIni} transaksi"
 
+        ' Filter
         btnFilterSemua.Text = $"Semua {totalAktif}"
         btnFilterMenipis.Text = $"Menipis {jmlMenipis}"
         btnFilterAman.Text = $"Aman {jmlAman}"
 
+        ' =================================================
+        ' KONTROL VISIBILITAS BANNER STOK MENIPIS
+        ' =================================================
+
         If jmlMenipis > 0 Then
+
+            ' Tampilkan banner jika ada bahan menipis
             pnlBannerMenipis.Visible = True
-            Dim daftarNama As String = String.Join(", ", daftarMenipis.Select(Function(x) x.NamaBarang))
-            lblBannerTeks.Text = $"!  {jmlMenipis} dari {totalAktif} bahan di bawah batas minimum: {daftarNama}."
+
+            Dim daftarNama As String =
+            String.Join(", ", daftarMenipis.Select(
+                Function(x) x.NamaBarang))
+
+            lblBannerTeks.Text =
+            $"! {jmlMenipis} dari {totalAktif} bahan di bawah batas minimum: {daftarNama}."
+
         Else
-            pnlBannerMenipis.Visible = False
+
+            ' Sembunyikan banner jika seluruh bahan aman
+            pnlBannerMenipis.Size = Size.Empty
+
+            ' Bersihkan teks lama
+            lblBannerTeks.Text = String.Empty
+
         End If
+
     End Sub
 
     Private Sub PerbaruiTampilanFilterPill()
@@ -664,11 +698,43 @@ Public Class StokAdmin
     End Sub
 
     Private Sub BukaDialogPembelian(idStokAwal As Integer?)
-        'Using dlg As New FormPembelianStok(_daftarStok, _idUserAktif, idStokAwal)
-        '    If dlg.ShowDialog(Me) = DialogResult.OK Then
-        '        MuatSemuaData(idStokAwal)
-        '    End If
-        'End Using
+        If _dialogPembelian IsNot Nothing Then Return
+
+        _dialogPembelian = New DialogBeliStok(_daftarStok, _idUserAktif, idStokAwal) With {
+            .TopLevel = False,
+            .FormBorderStyle = FormBorderStyle.None,
+            .Dock = DockStyle.Fill,
+            .ShowInTaskbar = False
+        }
+
+        For Each ctrl As Control In pnlUtama.Controls
+            ctrl.Visible = False
+        Next
+
+        AddHandler _dialogPembelian.SelesaiPembelian, AddressOf DialogPembelian_Selesai
+        pnlUtama.Controls.Add(_dialogPembelian)
+        _dialogPembelian.BringToFront()
+        _dialogPembelian.Show()
+    End Sub
+
+    Private Sub DialogPembelian_Selesai(tersimpan As Boolean)
+        Dim dlg As DialogBeliStok = _dialogPembelian
+        If dlg Is Nothing Then Return
+
+        RemoveHandler dlg.SelesaiPembelian, AddressOf DialogPembelian_Selesai
+        pnlUtama.Controls.Remove(dlg)
+        dlg.Hide()
+        dlg.Dispose()
+
+        For Each ctrl As Control In pnlUtama.Controls
+            ctrl.Visible = True
+        Next
+
+        _dialogPembelian = Nothing
+
+        If tersimpan Then
+            MuatSemuaData(_idStokTerpilih)
+        End If
     End Sub
 
     Private Sub BukaDialogKoreksi(idStokAwal As Integer?)

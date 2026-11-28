@@ -345,4 +345,90 @@ Public NotInheritable Class StokDAO
         End Using
     End Function
 
+    Public Function CatatPembelianStok(
+    idStok As Integer,
+    qtyBeli As Decimal,
+    hargaSatuan As Decimal,
+    tanggalTransaksi As DateTime,
+    keterangan As String,
+    Optional idUser As Integer? = Nothing
+) As Boolean
+        If idStok <= 0 OrElse qtyBeli <= 0D OrElse hargaSatuan < 0D Then
+            Throw New ArgumentException("Data pembelian stok tidak valid.")
+        End If
+
+        Dim subtotal As Decimal = Math.Round(qtyBeli * hargaSatuan, 2)
+        Dim ketFinal As String = If(String.IsNullOrWhiteSpace(keterangan), "Pembelian stok bahan", keterangan.Trim())
+
+        Using conn As MySqlConnection = getconn()
+            conn.Open()
+            Using trx As MySqlTransaction = conn.BeginTransaction()
+                Try
+                    ' 1. Insert header expense
+                    Dim sqlExpense As String = "
+                    INSERT INTO expense (tanggal, total, keterangan)
+                    VALUES (@tanggal, @total, @keterangan);
+                    SELECT LAST_INSERT_ID();"
+
+                    Dim idExpense As Integer
+                    Using cmdExp As New MySqlCommand(sqlExpense, conn, trx)
+                        cmdExp.Parameters.AddWithValue("@tanggal", tanggalTransaksi)
+                        cmdExp.Parameters.AddWithValue("@total", subtotal)
+                        cmdExp.Parameters.AddWithValue("@keterangan", ketFinal)
+                        idExpense = Convert.ToInt32(cmdExp.ExecuteScalar())
+                    End Using
+
+                    ' 2. Insert detail expense_detail
+                    Dim sqlDetail As String = "
+                    INSERT INTO expense_detail (id_expense, id_stok, qty, harga_satuan, subtotal)
+                    VALUES (@id_expense, @id_stok, @qty, @harga_satuan, @subtotal);"
+
+                    Using cmdDet As New MySqlCommand(sqlDetail, conn, trx)
+                        cmdDet.Parameters.AddWithValue("@id_expense", idExpense)
+                        cmdDet.Parameters.AddWithValue("@id_stok", idStok)
+                        cmdDet.Parameters.AddWithValue("@qty", qtyBeli)
+                        cmdDet.Parameters.AddWithValue("@harga_satuan", hargaSatuan)
+                        cmdDet.Parameters.AddWithValue("@subtotal", subtotal)
+                        cmdDet.ExecuteNonQuery()
+                    End Using
+
+                    ' 3. Tambah qty di tabel stok
+                    Dim sqlStok As String = "
+                    UPDATE stok
+                    SET qty = qty + @qty
+                    WHERE id_stok = @id_stok AND is_active = 1;"
+
+                    Using cmdStok As New MySqlCommand(sqlStok, conn, trx)
+                        cmdStok.Parameters.AddWithValue("@qty", qtyBeli)
+                        cmdStok.Parameters.AddWithValue("@id_stok", idStok)
+                        Dim rowsAffected As Integer = cmdStok.ExecuteNonQuery()
+                        If rowsAffected = 0 Then
+                            Throw New InvalidOperationException("Bahan stok tidak ditemukan atau tidak aktif.")
+                        End If
+                    End Using
+
+                    ' 4. Catat mutasi masuk di stok_log
+                    Dim sqlLog As String = "
+                    INSERT INTO stok_log (id_stok, tipe, qty, ref_tipe, ref_id, keterangan, id_user, created_at)
+                    VALUES (@id_stok, 'masuk', @qty, 'expense', @ref_id, @keterangan, @id_user, @created_at);"
+
+                    Using cmdLog As New MySqlCommand(sqlLog, conn, trx)
+                        cmdLog.Parameters.AddWithValue("@id_stok", idStok)
+                        cmdLog.Parameters.AddWithValue("@qty", qtyBeli)
+                        cmdLog.Parameters.AddWithValue("@ref_id", idExpense)
+                        cmdLog.Parameters.AddWithValue("@keterangan", ketFinal)
+                        cmdLog.Parameters.AddWithValue("@id_user", If(idUser.HasValue, CObj(idUser.Value), DBNull.Value))
+                        cmdLog.Parameters.AddWithValue("@created_at", tanggalTransaksi)
+                        cmdLog.ExecuteNonQuery()
+                    End Using
+
+                    trx.Commit()
+                    Return True
+                Catch
+                    trx.Rollback()
+                    Throw
+                End Try
+            End Using
+        End Using
+    End Function
 End Class
