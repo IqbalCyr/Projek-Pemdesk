@@ -1,6 +1,58 @@
 ﻿Public Class customer
+    Private _daftarCustomerAsli As New List(Of Customermdl)()
 
+
+
+
+
+    ' 1. Hubungkan kolom manual di Designer dengan properti CustomerModel
+    Private Sub SetupDataGridView()
+        DataGridView1.AutoGenerateColumns = False
+
+        ' Sesuaikan urutan index kolom (0, 1, 2, dst.) dengan desain tabelmu
+        DataGridView1.Columns(0).DataPropertyName = "Nama"
+        DataGridView1.Columns(1).DataPropertyName = "No_hp"
+        DataGridView1.Columns(2).DataPropertyName = "Alamat"
+    End Sub
+
+    ' 2. Muat data dari DAO ke DataGridView
+    Public Sub LoadDataCustomer()
+        Try
+            _daftarCustomerAsli = CustomerDAO.getAllCustomer()
+            DataGridView1.DataSource = Nothing
+            DataGridView1.DataSource = _daftarCustomerAsli
+        Catch ex As Exception
+            MessageBox.Show("Gagal memuat data pelanggan: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    ' 3. Filter pencarian berdasarkan Nama atau No HP
+    Private Sub CariCustomer()
+        Dim keyword As String = txtCari.Text.Trim().ToLower()
+
+        If String.IsNullOrEmpty(keyword) Then
+            DataGridView1.DataSource = Nothing
+            DataGridView1.DataSource = _daftarCustomerAsli
+        Else
+            Dim hasil = _daftarCustomerAsli.Where(Function(c) _
+                (c.Nama IsNot Nothing AndAlso c.Nama.ToLower().Contains(keyword)) OrElse
+                (c.No_hp IsNot Nothing AndAlso c.No_hp.ToLower().Contains(keyword))
+            ).ToList()
+
+            DataGridView1.DataSource = Nothing
+            DataGridView1.DataSource = hasil
+        End If
+    End Sub
+
+
+
+
+    Private Sub txtCari_TextChanged(sender As Object, e As EventArgs) Handles txtCari.TextChanged
+        CariCustomer()
+    End Sub
     Private Sub customer_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        SetupDataGridView()
+        LoadDataCustomer()
 
     End Sub
 
