@@ -234,7 +234,7 @@ Partial Class MenuUtama
         ' Label2
         ' 
         Label2.AutoSize = True
-        Label2.Font = New Font("Georgia", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label2.Font = New Font("Georgia", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label2.ForeColor = Color.White
         Label2.Location = New Point(121, 85)
         Label2.Name = "Label2"
@@ -245,7 +245,7 @@ Partial Class MenuUtama
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Font = New Font("Georgia", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label1.Font = New Font("Georgia", 9.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label1.ForeColor = Color.White
         Label1.Location = New Point(121, 52)
         Label1.Name = "Label1"
@@ -281,7 +281,7 @@ Partial Class MenuUtama
         ' 
         Label4.AutoSize = True
         Label4.Dock = DockStyle.Bottom
-        Label4.Font = New Font("Calibri", 15F)
+        Label4.Font = New Font("Calibri", 15.0F)
         Label4.ForeColor = Color.White
         Label4.ImageAlign = ContentAlignment.MiddleLeft
         Label4.Location = New Point(0, 14)
@@ -296,7 +296,7 @@ Partial Class MenuUtama
         ' 
         Label3.AutoSize = True
         Label3.Dock = DockStyle.Right
-        Label3.Font = New Font("Calibri", 20F, FontStyle.Bold)
+        Label3.Font = New Font("Calibri", 20.0F, FontStyle.Bold)
         Label3.ForeColor = Color.White
         Label3.ImageAlign = ContentAlignment.MiddleRight
         Label3.Location = New Point(1189, 0)
