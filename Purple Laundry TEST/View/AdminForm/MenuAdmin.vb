@@ -186,11 +186,6 @@ Public Class MenuAdmin
         TampilkanForm(PelangganAdmin)
     End Sub
 
-    Private Sub btnNavPengeluaran99_Click(sender As Object, e As EventArgs) Handles btnNavPengeluaran99.Click
-        SetMenuAktif(btnNavPengeluaran99)
-        TampilkanForm(Pengeluaran)
-    End Sub
-
     Private Sub btnNavLaporan99_Click(sender As Object, e As EventArgs) Handles btnNavLaporan99.Click
         SetMenuAktif(btnNavLaporan99)
         TampilkanForm(Laporan)

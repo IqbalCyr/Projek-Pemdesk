@@ -84,13 +84,14 @@ Partial Class PelangganAdmin
         tlpRootPlg99.Controls.Add(pnlTabelCard99, 0, 2)
         tlpRootPlg99.Dock = DockStyle.Fill
         tlpRootPlg99.Location = New Point(0, 0)
+        tlpRootPlg99.Margin = New Padding(3, 2, 3, 2)
         tlpRootPlg99.Name = "tlpRootPlg99"
-        tlpRootPlg99.Padding = New Padding(24, 16, 24, 16)
+        tlpRootPlg99.Padding = New Padding(21, 12, 21, 12)
         tlpRootPlg99.RowCount = 3
-        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 66F))
-        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 118F))
+        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 50F))
+        tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Absolute, 88F))
         tlpRootPlg99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-        tlpRootPlg99.Size = New Size(1326, 720)
+        tlpRootPlg99.Size = New Size(1160, 540)
         tlpRootPlg99.TabIndex = 0
         ' 
         ' pnlHeaderPlg99
@@ -99,10 +100,10 @@ Partial Class PelangganAdmin
         pnlHeaderPlg99.Controls.Add(lblSubJudulPlg99)
         pnlHeaderPlg99.Controls.Add(lblJudulPlg99)
         pnlHeaderPlg99.Dock = DockStyle.Fill
-        pnlHeaderPlg99.Location = New Point(24, 16)
+        pnlHeaderPlg99.Location = New Point(21, 12)
         pnlHeaderPlg99.Margin = New Padding(0)
         pnlHeaderPlg99.Name = "pnlHeaderPlg99"
-        pnlHeaderPlg99.Size = New Size(1278, 66)
+        pnlHeaderPlg99.Size = New Size(1118, 50)
         pnlHeaderPlg99.TabIndex = 0
         ' 
         ' btnTambahPelanggan99
@@ -113,9 +114,10 @@ Partial Class PelangganAdmin
         btnTambahPelanggan99.FlatStyle = FlatStyle.Flat
         btnTambahPelanggan99.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnTambahPelanggan99.ForeColor = Color.White
-        btnTambahPelanggan99.Location = New Point(1108, 8)
+        btnTambahPelanggan99.Location = New Point(970, 6)
+        btnTambahPelanggan99.Margin = New Padding(3, 2, 3, 2)
         btnTambahPelanggan99.Name = "btnTambahPelanggan99"
-        btnTambahPelanggan99.Size = New Size(170, 40)
+        btnTambahPelanggan99.Size = New Size(149, 30)
         btnTambahPelanggan99.TabIndex = 2
         btnTambahPelanggan99.Text = "+ Tambah pelanggan"
         btnTambahPelanggan99.UseVisualStyleBackColor = False
@@ -125,9 +127,9 @@ Partial Class PelangganAdmin
         lblSubJudulPlg99.AutoSize = True
         lblSubJudulPlg99.Font = New Font("Segoe UI", 9F)
         lblSubJudulPlg99.ForeColor = Color.FromArgb(CByte(120), CByte(125), CByte(140))
-        lblSubJudulPlg99.Location = New Point(2, 36)
+        lblSubJudulPlg99.Location = New Point(2, 27)
         lblSubJudulPlg99.Name = "lblSubJudulPlg99"
-        lblSubJudulPlg99.Size = New Size(262, 20)
+        lblSubJudulPlg99.Size = New Size(207, 15)
         lblSubJudulPlg99.TabIndex = 1
         lblSubJudulPlg99.Text = "Kelola data pelanggan Purple Laundry"
         ' 
@@ -138,7 +140,7 @@ Partial Class PelangganAdmin
         lblJudulPlg99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
         lblJudulPlg99.Location = New Point(0, 0)
         lblJudulPlg99.Name = "lblJudulPlg99"
-        lblJudulPlg99.Size = New Size(152, 37)
+        lblJudulPlg99.Size = New Size(122, 30)
         lblJudulPlg99.TabIndex = 0
         lblJudulPlg99.Text = "Pelanggan"
         ' 
@@ -154,12 +156,12 @@ Partial Class PelangganAdmin
         tlpKpiTop99.Controls.Add(pnlKpiAktif99, 2, 0)
         tlpKpiTop99.Controls.Add(pnlKpiRataOrder99, 3, 0)
         tlpKpiTop99.Dock = DockStyle.Fill
-        tlpKpiTop99.Location = New Point(24, 82)
-        tlpKpiTop99.Margin = New Padding(0, 0, 0, 12)
+        tlpKpiTop99.Location = New Point(21, 62)
+        tlpKpiTop99.Margin = New Padding(0, 0, 0, 9)
         tlpKpiTop99.Name = "tlpKpiTop99"
         tlpKpiTop99.RowCount = 1
         tlpKpiTop99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-        tlpKpiTop99.Size = New Size(1278, 106)
+        tlpKpiTop99.Size = New Size(1118, 79)
         tlpKpiTop99.TabIndex = 1
         ' 
         ' pnlKpiTotal99
@@ -170,10 +172,10 @@ Partial Class PelangganAdmin
         pnlKpiTotal99.Controls.Add(lblTitTotal99)
         pnlKpiTotal99.Dock = DockStyle.Fill
         pnlKpiTotal99.Location = New Point(0, 0)
-        pnlKpiTotal99.Margin = New Padding(0, 0, 8, 0)
+        pnlKpiTotal99.Margin = New Padding(0, 0, 7, 0)
         pnlKpiTotal99.Name = "pnlKpiTotal99"
-        pnlKpiTotal99.Padding = New Padding(16, 12, 16, 10)
-        pnlKpiTotal99.Size = New Size(311, 106)
+        pnlKpiTotal99.Padding = New Padding(14, 9, 14, 8)
+        pnlKpiTotal99.Size = New Size(272, 79)
         pnlKpiTotal99.TabIndex = 0
         ' 
         ' lblKetTotal99
@@ -181,9 +183,9 @@ Partial Class PelangganAdmin
         lblKetTotal99.AutoSize = True
         lblKetTotal99.Font = New Font("Segoe UI", 8F)
         lblKetTotal99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
-        lblKetTotal99.Location = New Point(16, 76)
+        lblKetTotal99.Location = New Point(14, 57)
         lblKetTotal99.Name = "lblKetTotal99"
-        lblKetTotal99.Size = New Size(63, 19)
+        lblKetTotal99.Size = New Size(52, 13)
         lblKetTotal99.TabIndex = 2
         lblKetTotal99.Text = "Terdaftar"
         ' 
@@ -192,9 +194,9 @@ Partial Class PelangganAdmin
         lblValTotalPelanggan99.AutoSize = True
         lblValTotalPelanggan99.Font = New Font("Segoe UI", 15.5F, FontStyle.Bold)
         lblValTotalPelanggan99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
-        lblValTotalPelanggan99.Location = New Point(16, 36)
+        lblValTotalPelanggan99.Location = New Point(14, 27)
         lblValTotalPelanggan99.Name = "lblValTotalPelanggan99"
-        lblValTotalPelanggan99.Size = New Size(45, 36)
+        lblValTotalPelanggan99.Size = New Size(37, 30)
         lblValTotalPelanggan99.TabIndex = 1
         lblValTotalPelanggan99.Text = "24"
         ' 
@@ -203,10 +205,10 @@ Partial Class PelangganAdmin
         lblTitTotal99.AutoSize = True
         lblTitTotal99.Font = New Font("Segoe UI", 8.5F)
         lblTitTotal99.ForeColor = Color.FromArgb(CByte(110), CByte(115), CByte(130))
-        lblTitTotal99.Location = New Point(16, 12)
+        lblTitTotal99.Location = New Point(14, 9)
         lblTitTotal99.Name = "lblTitTotal99"
-        lblTitTotal99.Padding = New Padding(14, 0, 2, 0)
-        lblTitTotal99.Size = New Size(133, 20)
+        lblTitTotal99.Padding = New Padding(12, 0, 2, 0)
+        lblTitTotal99.Size = New Size(106, 15)
         lblTitTotal99.TabIndex = 0
         lblTitTotal99.Text = "Total pelanggan"
         ' 
@@ -217,11 +219,11 @@ Partial Class PelangganAdmin
         pnlKpiBaru99.Controls.Add(lblValPelangganBaru99)
         pnlKpiBaru99.Controls.Add(lblTitBaru99)
         pnlKpiBaru99.Dock = DockStyle.Fill
-        pnlKpiBaru99.Location = New Point(323, 0)
+        pnlKpiBaru99.Location = New Point(283, 0)
         pnlKpiBaru99.Margin = New Padding(4, 0, 4, 0)
         pnlKpiBaru99.Name = "pnlKpiBaru99"
-        pnlKpiBaru99.Padding = New Padding(16, 12, 16, 10)
-        pnlKpiBaru99.Size = New Size(311, 106)
+        pnlKpiBaru99.Padding = New Padding(14, 9, 14, 8)
+        pnlKpiBaru99.Size = New Size(271, 79)
         pnlKpiBaru99.TabIndex = 1
         ' 
         ' lblKetBaru99
@@ -229,9 +231,9 @@ Partial Class PelangganAdmin
         lblKetBaru99.AutoSize = True
         lblKetBaru99.Font = New Font("Segoe UI", 8F)
         lblKetBaru99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
-        lblKetBaru99.Location = New Point(16, 76)
+        lblKetBaru99.Location = New Point(14, 57)
         lblKetBaru99.Name = "lblKetBaru99"
-        lblKetBaru99.Size = New Size(95, 19)
+        lblKetBaru99.Size = New Size(79, 13)
         lblKetBaru99.TabIndex = 2
         lblKetBaru99.Text = "7 hari terakhir"
         ' 
@@ -240,9 +242,9 @@ Partial Class PelangganAdmin
         lblValPelangganBaru99.AutoSize = True
         lblValPelangganBaru99.Font = New Font("Segoe UI", 15.5F, FontStyle.Bold)
         lblValPelangganBaru99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
-        lblValPelangganBaru99.Location = New Point(16, 36)
+        lblValPelangganBaru99.Location = New Point(14, 27)
         lblValPelangganBaru99.Name = "lblValPelangganBaru99"
-        lblValPelangganBaru99.Size = New Size(30, 36)
+        lblValPelangganBaru99.Size = New Size(25, 30)
         lblValPelangganBaru99.TabIndex = 1
         lblValPelangganBaru99.Text = "5"
         ' 
@@ -251,10 +253,10 @@ Partial Class PelangganAdmin
         lblTitBaru99.AutoSize = True
         lblTitBaru99.Font = New Font("Segoe UI", 8.5F)
         lblTitBaru99.ForeColor = Color.FromArgb(CByte(110), CByte(115), CByte(130))
-        lblTitBaru99.Location = New Point(16, 12)
+        lblTitBaru99.Location = New Point(14, 9)
         lblTitBaru99.Name = "lblTitBaru99"
-        lblTitBaru99.Padding = New Padding(14, 0, 2, 0)
-        lblTitBaru99.Size = New Size(128, 20)
+        lblTitBaru99.Padding = New Padding(12, 0, 2, 0)
+        lblTitBaru99.Size = New Size(104, 15)
         lblTitBaru99.TabIndex = 0
         lblTitBaru99.Text = "Pelanggan baru"
         ' 
@@ -265,11 +267,11 @@ Partial Class PelangganAdmin
         pnlKpiAktif99.Controls.Add(lblValPelangganAktif99)
         pnlKpiAktif99.Controls.Add(lblTitAktif99)
         pnlKpiAktif99.Dock = DockStyle.Fill
-        pnlKpiAktif99.Location = New Point(642, 0)
+        pnlKpiAktif99.Location = New Point(562, 0)
         pnlKpiAktif99.Margin = New Padding(4, 0, 4, 0)
         pnlKpiAktif99.Name = "pnlKpiAktif99"
-        pnlKpiAktif99.Padding = New Padding(16, 12, 16, 10)
-        pnlKpiAktif99.Size = New Size(311, 106)
+        pnlKpiAktif99.Padding = New Padding(14, 9, 14, 8)
+        pnlKpiAktif99.Size = New Size(271, 79)
         pnlKpiAktif99.TabIndex = 2
         ' 
         ' lblKetAktif99
@@ -277,9 +279,9 @@ Partial Class PelangganAdmin
         lblKetAktif99.AutoSize = True
         lblKetAktif99.Font = New Font("Segoe UI", 8F)
         lblKetAktif99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
-        lblKetAktif99.Location = New Point(16, 76)
+        lblKetAktif99.Location = New Point(14, 57)
         lblKetAktif99.Name = "lblKetAktif99"
-        lblKetAktif99.Size = New Size(133, 19)
+        lblKetAktif99.Size = New Size(109, 13)
         lblKetAktif99.TabIndex = 2
         lblKetAktif99.Text = "Order dalam 30 hari"
         ' 
@@ -288,9 +290,9 @@ Partial Class PelangganAdmin
         lblValPelangganAktif99.AutoSize = True
         lblValPelangganAktif99.Font = New Font("Segoe UI", 15.5F, FontStyle.Bold)
         lblValPelangganAktif99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
-        lblValPelangganAktif99.Location = New Point(16, 36)
+        lblValPelangganAktif99.Location = New Point(14, 27)
         lblValPelangganAktif99.Name = "lblValPelangganAktif99"
-        lblValPelangganAktif99.Size = New Size(45, 36)
+        lblValPelangganAktif99.Size = New Size(37, 30)
         lblValPelangganAktif99.TabIndex = 1
         lblValPelangganAktif99.Text = "19"
         ' 
@@ -299,10 +301,10 @@ Partial Class PelangganAdmin
         lblTitAktif99.AutoSize = True
         lblTitAktif99.Font = New Font("Segoe UI", 8.5F)
         lblTitAktif99.ForeColor = Color.FromArgb(CByte(110), CByte(115), CByte(130))
-        lblTitAktif99.Location = New Point(16, 12)
+        lblTitAktif99.Location = New Point(14, 9)
         lblTitAktif99.Name = "lblTitAktif99"
-        lblTitAktif99.Padding = New Padding(14, 0, 2, 0)
-        lblTitAktif99.Size = New Size(127, 20)
+        lblTitAktif99.Padding = New Padding(12, 0, 2, 0)
+        lblTitAktif99.Size = New Size(103, 15)
         lblTitAktif99.TabIndex = 0
         lblTitAktif99.Text = "Pelanggan aktif"
         ' 
@@ -313,11 +315,11 @@ Partial Class PelangganAdmin
         pnlKpiRataOrder99.Controls.Add(lblValRataOrder99)
         pnlKpiRataOrder99.Controls.Add(lblTitRataOrder99)
         pnlKpiRataOrder99.Dock = DockStyle.Fill
-        pnlKpiRataOrder99.Location = New Point(965, 0)
-        pnlKpiRataOrder99.Margin = New Padding(8, 0, 0, 0)
+        pnlKpiRataOrder99.Location = New Point(844, 0)
+        pnlKpiRataOrder99.Margin = New Padding(7, 0, 0, 0)
         pnlKpiRataOrder99.Name = "pnlKpiRataOrder99"
-        pnlKpiRataOrder99.Padding = New Padding(16, 12, 16, 10)
-        pnlKpiRataOrder99.Size = New Size(313, 106)
+        pnlKpiRataOrder99.Padding = New Padding(14, 9, 14, 8)
+        pnlKpiRataOrder99.Size = New Size(274, 79)
         pnlKpiRataOrder99.TabIndex = 3
         ' 
         ' lblKetRataOrder99
@@ -325,9 +327,9 @@ Partial Class PelangganAdmin
         lblKetRataOrder99.AutoSize = True
         lblKetRataOrder99.Font = New Font("Segoe UI", 8F)
         lblKetRataOrder99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
-        lblKetRataOrder99.Location = New Point(16, 76)
+        lblKetRataOrder99.Location = New Point(14, 57)
         lblKetRataOrder99.Name = "lblKetRataOrder99"
-        lblKetRataOrder99.Size = New Size(138, 19)
+        lblKetRataOrder99.Size = New Size(117, 13)
         lblKetRataOrder99.TabIndex = 2
         lblKetRataOrder99.Text = "Per pelanggan, 7 hari"
         ' 
@@ -336,9 +338,9 @@ Partial Class PelangganAdmin
         lblValRataOrder99.AutoSize = True
         lblValRataOrder99.Font = New Font("Segoe UI", 15.5F, FontStyle.Bold)
         lblValRataOrder99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
-        lblValRataOrder99.Location = New Point(16, 36)
+        lblValRataOrder99.Location = New Point(14, 27)
         lblValRataOrder99.Name = "lblValRataOrder99"
-        lblValRataOrder99.Size = New Size(66, 36)
+        lblValRataOrder99.Size = New Size(55, 30)
         lblValRataOrder99.TabIndex = 1
         lblValRataOrder99.Text = "1,6x"
         ' 
@@ -347,10 +349,10 @@ Partial Class PelangganAdmin
         lblTitRataOrder99.AutoSize = True
         lblTitRataOrder99.Font = New Font("Segoe UI", 8.5F)
         lblTitRataOrder99.ForeColor = Color.FromArgb(CByte(110), CByte(115), CByte(130))
-        lblTitRataOrder99.Location = New Point(16, 12)
+        lblTitRataOrder99.Location = New Point(14, 9)
         lblTitRataOrder99.Name = "lblTitRataOrder99"
-        lblTitRataOrder99.Padding = New Padding(14, 0, 2, 0)
-        lblTitRataOrder99.Size = New Size(127, 20)
+        lblTitRataOrder99.Padding = New Padding(12, 0, 2, 0)
+        lblTitRataOrder99.Size = New Size(100, 15)
         lblTitRataOrder99.TabIndex = 0
         lblTitRataOrder99.Text = "Rata-rata order"
         ' 
@@ -361,11 +363,11 @@ Partial Class PelangganAdmin
         pnlTabelCard99.Controls.Add(pnlPagination99)
         pnlTabelCard99.Controls.Add(pnlToolbarPlg99)
         pnlTabelCard99.Dock = DockStyle.Fill
-        pnlTabelCard99.Location = New Point(24, 200)
+        pnlTabelCard99.Location = New Point(21, 150)
         pnlTabelCard99.Margin = New Padding(0)
         pnlTabelCard99.Name = "pnlTabelCard99"
-        pnlTabelCard99.Padding = New Padding(18, 14, 18, 12)
-        pnlTabelCard99.Size = New Size(1278, 504)
+        pnlTabelCard99.Padding = New Padding(16, 10, 16, 9)
+        pnlTabelCard99.Size = New Size(1118, 378)
         pnlTabelCard99.TabIndex = 2
         ' 
         ' dgvPelanggan99
@@ -375,11 +377,12 @@ Partial Class PelangganAdmin
         dgvPelanggan99.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         dgvPelanggan99.Columns.AddRange(New DataGridViewColumn() {colPelanggan99, colTelepon99, colAlamat99, colTotalPesanan99, colTerakhirOrder99, colStatus99, colAksi99})
         dgvPelanggan99.Dock = DockStyle.Fill
-        dgvPelanggan99.Location = New Point(18, 62)
+        dgvPelanggan99.Location = New Point(16, 46)
+        dgvPelanggan99.Margin = New Padding(3, 2, 3, 2)
         dgvPelanggan99.Name = "dgvPelanggan99"
         dgvPelanggan99.RowHeadersWidth = 51
         dgvPelanggan99.ScrollBars = ScrollBars.None
-        dgvPelanggan99.Size = New Size(1242, 390)
+        dgvPelanggan99.Size = New Size(1086, 293)
         dgvPelanggan99.TabIndex = 1
         ' 
         ' colPelanggan99
@@ -440,9 +443,10 @@ Partial Class PelangganAdmin
         pnlPagination99.Controls.Add(btnPrevPage99)
         pnlPagination99.Controls.Add(lblInfoPagination99)
         pnlPagination99.Dock = DockStyle.Bottom
-        pnlPagination99.Location = New Point(18, 452)
+        pnlPagination99.Location = New Point(16, 339)
+        pnlPagination99.Margin = New Padding(3, 2, 3, 2)
         pnlPagination99.Name = "pnlPagination99"
-        pnlPagination99.Size = New Size(1242, 40)
+        pnlPagination99.Size = New Size(1086, 30)
         pnlPagination99.TabIndex = 2
         ' 
         ' btnNextPage99
@@ -451,9 +455,10 @@ Partial Class PelangganAdmin
         btnNextPage99.BackColor = Color.White
         btnNextPage99.FlatAppearance.BorderColor = Color.FromArgb(CByte(222), CByte(225), CByte(234))
         btnNextPage99.FlatStyle = FlatStyle.Flat
-        btnNextPage99.Location = New Point(1206, 4)
+        btnNextPage99.Location = New Point(1054, 3)
+        btnNextPage99.Margin = New Padding(3, 2, 3, 2)
         btnNextPage99.Name = "btnNextPage99"
-        btnNextPage99.Size = New Size(32, 32)
+        btnNextPage99.Size = New Size(28, 24)
         btnNextPage99.TabIndex = 5
         btnNextPage99.Text = ">"
         btnNextPage99.UseVisualStyleBackColor = False
@@ -464,9 +469,10 @@ Partial Class PelangganAdmin
         btnPage399.BackColor = Color.White
         btnPage399.FlatAppearance.BorderColor = Color.FromArgb(CByte(222), CByte(225), CByte(234))
         btnPage399.FlatStyle = FlatStyle.Flat
-        btnPage399.Location = New Point(1168, 4)
+        btnPage399.Location = New Point(1021, 3)
+        btnPage399.Margin = New Padding(3, 2, 3, 2)
         btnPage399.Name = "btnPage399"
-        btnPage399.Size = New Size(32, 32)
+        btnPage399.Size = New Size(28, 24)
         btnPage399.TabIndex = 4
         btnPage399.Text = "3"
         btnPage399.UseVisualStyleBackColor = False
@@ -477,9 +483,10 @@ Partial Class PelangganAdmin
         btnPage299.BackColor = Color.White
         btnPage299.FlatAppearance.BorderColor = Color.FromArgb(CByte(222), CByte(225), CByte(234))
         btnPage299.FlatStyle = FlatStyle.Flat
-        btnPage299.Location = New Point(1130, 4)
+        btnPage299.Location = New Point(988, 3)
+        btnPage299.Margin = New Padding(3, 2, 3, 2)
         btnPage299.Name = "btnPage299"
-        btnPage299.Size = New Size(32, 32)
+        btnPage299.Size = New Size(28, 24)
         btnPage299.TabIndex = 3
         btnPage299.Text = "2"
         btnPage299.UseVisualStyleBackColor = False
@@ -492,9 +499,10 @@ Partial Class PelangganAdmin
         btnPage199.FlatStyle = FlatStyle.Flat
         btnPage199.Font = New Font("Segoe UI", 8.5F, FontStyle.Bold)
         btnPage199.ForeColor = Color.White
-        btnPage199.Location = New Point(1092, 4)
+        btnPage199.Location = New Point(955, 3)
+        btnPage199.Margin = New Padding(3, 2, 3, 2)
         btnPage199.Name = "btnPage199"
-        btnPage199.Size = New Size(32, 32)
+        btnPage199.Size = New Size(28, 24)
         btnPage199.TabIndex = 2
         btnPage199.Text = "1"
         btnPage199.UseVisualStyleBackColor = False
@@ -505,9 +513,10 @@ Partial Class PelangganAdmin
         btnPrevPage99.BackColor = Color.White
         btnPrevPage99.FlatAppearance.BorderColor = Color.FromArgb(CByte(222), CByte(225), CByte(234))
         btnPrevPage99.FlatStyle = FlatStyle.Flat
-        btnPrevPage99.Location = New Point(1054, 4)
+        btnPrevPage99.Location = New Point(921, 3)
+        btnPrevPage99.Margin = New Padding(3, 2, 3, 2)
         btnPrevPage99.Name = "btnPrevPage99"
-        btnPrevPage99.Size = New Size(32, 32)
+        btnPrevPage99.Size = New Size(28, 24)
         btnPrevPage99.TabIndex = 1
         btnPrevPage99.Text = "<"
         btnPrevPage99.UseVisualStyleBackColor = False
@@ -517,9 +526,9 @@ Partial Class PelangganAdmin
         lblInfoPagination99.AutoSize = True
         lblInfoPagination99.Font = New Font("Segoe UI", 8.5F)
         lblInfoPagination99.ForeColor = Color.FromArgb(CByte(140), CByte(145), CByte(160))
-        lblInfoPagination99.Location = New Point(2, 10)
+        lblInfoPagination99.Location = New Point(2, 8)
         lblInfoPagination99.Name = "lblInfoPagination99"
-        lblInfoPagination99.Size = New Size(236, 20)
+        lblInfoPagination99.Size = New Size(186, 15)
         lblInfoPagination99.TabIndex = 0
         lblInfoPagination99.Text = "Menampilkan 6 dari 24 pelanggan"
         ' 
@@ -529,9 +538,10 @@ Partial Class PelangganAdmin
         pnlToolbarPlg99.Controls.Add(btnFilterStatus99)
         pnlToolbarPlg99.Controls.Add(pnlCariWrap99)
         pnlToolbarPlg99.Dock = DockStyle.Top
-        pnlToolbarPlg99.Location = New Point(18, 14)
+        pnlToolbarPlg99.Location = New Point(16, 10)
+        pnlToolbarPlg99.Margin = New Padding(3, 2, 3, 2)
         pnlToolbarPlg99.Name = "pnlToolbarPlg99"
-        pnlToolbarPlg99.Size = New Size(1242, 48)
+        pnlToolbarPlg99.Size = New Size(1086, 36)
         pnlToolbarPlg99.TabIndex = 0
         ' 
         ' btnEksporPelanggan99
@@ -542,9 +552,10 @@ Partial Class PelangganAdmin
         btnEksporPelanggan99.FlatStyle = FlatStyle.Flat
         btnEksporPelanggan99.Font = New Font("Segoe UI", 8.5F)
         btnEksporPelanggan99.ForeColor = Color.FromArgb(CByte(70), CByte(75), CByte(90))
-        btnEksporPelanggan99.Location = New Point(1152, 2)
+        btnEksporPelanggan99.Location = New Point(1007, 2)
+        btnEksporPelanggan99.Margin = New Padding(3, 2, 3, 2)
         btnEksporPelanggan99.Name = "btnEksporPelanggan99"
-        btnEksporPelanggan99.Size = New Size(88, 36)
+        btnEksporPelanggan99.Size = New Size(77, 27)
         btnEksporPelanggan99.TabIndex = 2
         btnEksporPelanggan99.Text = "Ekspor"
         btnEksporPelanggan99.UseVisualStyleBackColor = False
@@ -557,9 +568,10 @@ Partial Class PelangganAdmin
         btnFilterStatus99.FlatStyle = FlatStyle.Flat
         btnFilterStatus99.Font = New Font("Segoe UI", 8.5F)
         btnFilterStatus99.ForeColor = Color.FromArgb(CByte(70), CByte(75), CByte(90))
-        btnFilterStatus99.Location = New Point(1028, 2)
+        btnFilterStatus99.Location = New Point(899, 2)
+        btnFilterStatus99.Margin = New Padding(3, 2, 3, 2)
         btnFilterStatus99.Name = "btnFilterStatus99"
-        btnFilterStatus99.Size = New Size(116, 36)
+        btnFilterStatus99.Size = New Size(102, 27)
         btnFilterStatus99.TabIndex = 1
         btnFilterStatus99.Text = "Semua status"
         btnFilterStatus99.UseVisualStyleBackColor = False
@@ -570,9 +582,10 @@ Partial Class PelangganAdmin
         pnlCariWrap99.BackColor = Color.White
         pnlCariWrap99.Controls.Add(txtCariPelanggan99)
         pnlCariWrap99.Location = New Point(0, 2)
+        pnlCariWrap99.Margin = New Padding(3, 2, 3, 2)
         pnlCariWrap99.Name = "pnlCariWrap99"
-        pnlCariWrap99.Padding = New Padding(12, 7, 12, 7)
-        pnlCariWrap99.Size = New Size(1018, 36)
+        pnlCariWrap99.Padding = New Padding(10, 5, 10, 5)
+        pnlCariWrap99.Size = New Size(890, 27)
         pnlCariWrap99.TabIndex = 0
         ' 
         ' txtCariPelanggan99
@@ -581,20 +594,22 @@ Partial Class PelangganAdmin
         txtCariPelanggan99.Dock = DockStyle.Fill
         txtCariPelanggan99.Font = New Font("Segoe UI", 9F)
         txtCariPelanggan99.ForeColor = Color.FromArgb(CByte(45), CByte(50), CByte(65))
-        txtCariPelanggan99.Location = New Point(12, 7)
+        txtCariPelanggan99.Location = New Point(10, 5)
+        txtCariPelanggan99.Margin = New Padding(3, 2, 3, 2)
         txtCariPelanggan99.Name = "txtCariPelanggan99"
         txtCariPelanggan99.PlaceholderText = "Cari nama atau nomor telepon"
-        txtCariPelanggan99.Size = New Size(994, 20)
+        txtCariPelanggan99.Size = New Size(870, 16)
         txtCariPelanggan99.TabIndex = 0
         ' 
         ' PelangganAdmin
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(244), CByte(245), CByte(248))
-        ClientSize = New Size(1326, 720)
+        ClientSize = New Size(1160, 540)
         Controls.Add(tlpRootPlg99)
         FormBorderStyle = FormBorderStyle.None
+        Margin = New Padding(3, 2, 3, 2)
         Name = "PelangganAdmin"
         Text = "PelangganAdmin"
         tlpRootPlg99.ResumeLayout(False)
