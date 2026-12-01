@@ -510,4 +510,7 @@ Public Class PelangganAdmin
                               TextFormatFlags.HorizontalCenter Or TextFormatFlags.VerticalCenter)
     End Sub
 
+    Private Sub lblJudulPlg99_Click(sender As Object, e As EventArgs) Handles lblJudulPlg99.Click
+
+    End Sub
 End Class
