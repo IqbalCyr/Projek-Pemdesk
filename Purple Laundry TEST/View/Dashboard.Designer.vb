@@ -325,7 +325,7 @@ Partial Class Dashboard
         Label2.AutoSize = True
         Label2.Dock = DockStyle.Right
         Label2.Font = New Font("Calibri", 17F)
-        Label2.Location = New Point(691, 0)
+        Label2.Location = New Point(689, 0)
         Label2.Name = "Label2"
         Label2.Padding = New Padding(0, 5, 10, 0)
         Label2.Size = New Size(156, 33)
@@ -365,7 +365,7 @@ Partial Class Dashboard
         Panel7.Dock = DockStyle.Top
         Panel7.Location = New Point(0, 258)
         Panel7.Name = "Panel7"
-        Panel7.Size = New Size(281, 100)
+        Panel7.Size = New Size(279, 100)
         Panel7.TabIndex = 4
         ' 
         ' Button3
@@ -421,7 +421,7 @@ Partial Class Dashboard
         Panel6.Dock = DockStyle.Top
         Panel6.Location = New Point(0, 158)
         Panel6.Name = "Panel6"
-        Panel6.Size = New Size(281, 100)
+        Panel6.Size = New Size(279, 100)
         Panel6.TabIndex = 3
         ' 
         ' Button2
@@ -477,7 +477,7 @@ Partial Class Dashboard
         Panel5.Dock = DockStyle.Top
         Panel5.Location = New Point(0, 58)
         Panel5.Name = "Panel5"
-        Panel5.Size = New Size(281, 100)
+        Panel5.Size = New Size(279, 100)
         Panel5.TabIndex = 2
         ' 
         ' Button1

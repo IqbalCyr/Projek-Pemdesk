@@ -82,10 +82,10 @@ Partial Class StokAdmin
         pnlUtama.Controls.Add(pnlHeader)
         pnlUtama.Dock = DockStyle.Fill
         pnlUtama.Location = New Point(0, 0)
-        pnlUtama.Margin = New Padding(4, 5, 4, 5)
+        pnlUtama.Margin = New Padding(4, 4, 4, 4)
         pnlUtama.Name = "pnlUtama"
-        pnlUtama.Padding = New Padding(32, 25, 32, 31)
-        pnlUtama.Size = New Size(1707, 1055)
+        pnlUtama.Padding = New Padding(28, 19, 28, 23)
+        pnlUtama.Size = New Size(1404, 661)
         pnlUtama.TabIndex = 0
         ' 
         ' tlpUtama
@@ -96,8 +96,8 @@ Partial Class StokAdmin
         tlpUtama.Controls.Add(pnlTabelCard, 0, 0)
         tlpUtama.Controls.Add(pnlDetailCard, 1, 0)
         tlpUtama.Dock = DockStyle.Fill
-        tlpUtama.Location = New Point(32, 376)
-        tlpUtama.Margin = New Padding(4, 5, 4, 5)
+        tlpUtama.Location = New Point(28, 283)
+        tlpUtama.Margin = New Padding(4, 4, 4, 4)
         tlpUtama.Name = "tlpUtama"
         tlpUtama.RowCount = 1
         tlpUtama.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
@@ -111,10 +111,10 @@ Partial Class StokAdmin
         pnlTabelCard.Controls.Add(pnlToolbarTabel)
         pnlTabelCard.Dock = DockStyle.Fill
         pnlTabelCard.Location = New Point(0, 0)
-        pnlTabelCard.Margin = New Padding(0, 0, 13, 0)
+        pnlTabelCard.Margin = New Padding(0, 0, 11, 0)
         pnlTabelCard.Name = "pnlTabelCard"
         pnlTabelCard.Padding = New Padding(1, 2, 1, 2)
-        pnlTabelCard.Size = New Size(1087, 648)
+        pnlTabelCard.Size = New Size(892, 355)
         pnlTabelCard.TabIndex = 0
         ' 
         ' dgvStok
@@ -124,11 +124,11 @@ Partial Class StokAdmin
         dgvStok.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvStok.Columns.AddRange(New DataGridViewColumn() {colBahan, colLevelStok, colSaldo, colMinStok, colStatus, colAksi})
         dgvStok.Dock = DockStyle.Fill
-        dgvStok.Location = New Point(1, 97)
-        dgvStok.Margin = New Padding(4, 5, 4, 5)
+        dgvStok.Location = New Point(1, 73)
+        dgvStok.Margin = New Padding(4, 4, 4, 4)
         dgvStok.Name = "dgvStok"
         dgvStok.RowHeadersWidth = 51
-        dgvStok.Size = New Size(1085, 549)
+        dgvStok.Size = New Size(890, 280)
         dgvStok.TabIndex = 1
         ' 
         ' colBahan
@@ -198,10 +198,10 @@ Partial Class StokAdmin
         pnlToolbarTabel.Controls.Add(pnlCariWrap)
         pnlToolbarTabel.Dock = DockStyle.Top
         pnlToolbarTabel.Location = New Point(1, 2)
-        pnlToolbarTabel.Margin = New Padding(4, 5, 4, 5)
+        pnlToolbarTabel.Margin = New Padding(4, 4, 4, 4)
         pnlToolbarTabel.Name = "pnlToolbarTabel"
-        pnlToolbarTabel.Padding = New Padding(21, 22, 21, 18)
-        pnlToolbarTabel.Size = New Size(1085, 95)
+        pnlToolbarTabel.Padding = New Padding(18, 16, 18, 14)
+        pnlToolbarTabel.Size = New Size(890, 71)
         pnlToolbarTabel.TabIndex = 0
         ' 
         ' lblUrutanInfo
@@ -213,7 +213,7 @@ Partial Class StokAdmin
         lblUrutanInfo.Location = New Point(873, 37)
         lblUrutanInfo.Margin = New Padding(4, 0, 4, 0)
         lblUrutanInfo.Name = "lblUrutanInfo"
-        lblUrutanInfo.Size = New Size(184, 17)
+        lblUrutanInfo.Size = New Size(168, 13)
         lblUrutanInfo.TabIndex = 4
         lblUrutanInfo.Text = "Diurutkan: paling menipis dulu"
         ' 
@@ -228,7 +228,7 @@ Partial Class StokAdmin
         btnFilterAman.Location = New Point(549, 25)
         btnFilterAman.Margin = New Padding(4, 5, 4, 5)
         btnFilterAman.Name = "btnFilterAman"
-        btnFilterAman.Size = New Size(101, 46)
+        btnFilterAman.Size = New Size(88, 34)
         btnFilterAman.TabIndex = 3
         btnFilterAman.Text = "Aman 0"
         btnFilterAman.UseVisualStyleBackColor = False
@@ -244,7 +244,7 @@ Partial Class StokAdmin
         btnFilterMenipis.Location = New Point(427, 25)
         btnFilterMenipis.Margin = New Padding(4, 5, 4, 5)
         btnFilterMenipis.Name = "btnFilterMenipis"
-        btnFilterMenipis.Size = New Size(115, 46)
+        btnFilterMenipis.Size = New Size(101, 34)
         btnFilterMenipis.TabIndex = 2
         btnFilterMenipis.Text = "Menipis 0"
         btnFilterMenipis.UseVisualStyleBackColor = False
@@ -257,10 +257,10 @@ Partial Class StokAdmin
         btnFilterSemua.FlatStyle = FlatStyle.Flat
         btnFilterSemua.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
         btnFilterSemua.ForeColor = Color.White
-        btnFilterSemua.Location = New Point(317, 25)
-        btnFilterSemua.Margin = New Padding(4, 5, 4, 5)
+        btnFilterSemua.Location = New Point(277, 19)
+        btnFilterSemua.Margin = New Padding(4, 4, 4, 4)
         btnFilterSemua.Name = "btnFilterSemua"
-        btnFilterSemua.Size = New Size(101, 46)
+        btnFilterSemua.Size = New Size(88, 34)
         btnFilterSemua.TabIndex = 1
         btnFilterSemua.Text = "Semua 0"
         btnFilterSemua.UseVisualStyleBackColor = False
@@ -269,11 +269,11 @@ Partial Class StokAdmin
         ' 
         pnlCariWrap.BackColor = Color.White
         pnlCariWrap.Controls.Add(txtCariBahan)
-        pnlCariWrap.Location = New Point(21, 22)
-        pnlCariWrap.Margin = New Padding(4, 5, 4, 5)
+        pnlCariWrap.Location = New Point(18, 16)
+        pnlCariWrap.Margin = New Padding(4, 4, 4, 4)
         pnlCariWrap.Name = "pnlCariWrap"
-        pnlCariWrap.Padding = New Padding(40, 11, 13, 11)
-        pnlCariWrap.Size = New Size(287, 52)
+        pnlCariWrap.Padding = New Padding(35, 8, 11, 8)
+        pnlCariWrap.Size = New Size(251, 39)
         pnlCariWrap.TabIndex = 0
         ' 
         ' txtCariBahan
@@ -285,7 +285,7 @@ Partial Class StokAdmin
         txtCariBahan.Location = New Point(40, 11)
         txtCariBahan.Margin = New Padding(4, 5, 4, 5)
         txtCariBahan.Name = "txtCariBahan"
-        txtCariBahan.Size = New Size(234, 20)
+        txtCariBahan.Size = New Size(205, 16)
         txtCariBahan.TabIndex = 0
         ' 
         ' pnlDetailCard
@@ -293,21 +293,21 @@ Partial Class StokAdmin
         pnlDetailCard.BackColor = Color.White
         pnlDetailCard.Controls.Add(pnlDetailKonten)
         pnlDetailCard.Dock = DockStyle.Fill
-        pnlDetailCard.Location = New Point(1113, 0)
-        pnlDetailCard.Margin = New Padding(13, 0, 0, 0)
+        pnlDetailCard.Location = New Point(914, 0)
+        pnlDetailCard.Margin = New Padding(11, 0, 0, 0)
         pnlDetailCard.Name = "pnlDetailCard"
-        pnlDetailCard.Padding = New Padding(27, 28, 27, 28)
-        pnlDetailCard.Size = New Size(530, 648)
+        pnlDetailCard.Padding = New Padding(24, 21, 24, 21)
+        pnlDetailCard.Size = New Size(434, 355)
         pnlDetailCard.TabIndex = 1
         ' 
         ' pnlDetailKonten
         ' 
         pnlDetailKonten.BackColor = Color.White
         pnlDetailKonten.Dock = DockStyle.Fill
-        pnlDetailKonten.Location = New Point(27, 28)
-        pnlDetailKonten.Margin = New Padding(4, 5, 4, 5)
+        pnlDetailKonten.Location = New Point(24, 21)
+        pnlDetailKonten.Margin = New Padding(4, 4, 4, 4)
         pnlDetailKonten.Name = "pnlDetailKonten"
-        pnlDetailKonten.Size = New Size(476, 592)
+        pnlDetailKonten.Size = New Size(386, 313)
         pnlDetailKonten.TabIndex = 0
         ' 
         ' tlpKpi
@@ -320,8 +320,8 @@ Partial Class StokAdmin
         tlpKpi.Controls.Add(pnlKpi2, 1, 0)
         tlpKpi.Controls.Add(pnlKpi3, 2, 0)
         tlpKpi.Dock = DockStyle.Top
-        tlpKpi.Location = New Point(32, 219)
-        tlpKpi.Margin = New Padding(4, 5, 4, 5)
+        tlpKpi.Location = New Point(28, 165)
+        tlpKpi.Margin = New Padding(4, 4, 4, 4)
         tlpKpi.Name = "tlpKpi"
         tlpKpi.RowCount = 1
         tlpKpi.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
@@ -334,11 +334,11 @@ Partial Class StokAdmin
         pnlKpi1.Controls.Add(lblKpi1Val)
         pnlKpi1.Controls.Add(lblKpi1Jdl)
         pnlKpi1.Dock = DockStyle.Fill
-        pnlKpi1.Location = New Point(0, 6)
-        pnlKpi1.Margin = New Padding(0, 6, 11, 18)
+        pnlKpi1.Location = New Point(0, 4)
+        pnlKpi1.Margin = New Padding(0, 4, 10, 14)
         pnlKpi1.Name = "pnlKpi1"
-        pnlKpi1.Padding = New Padding(24, 22, 24, 22)
-        pnlKpi1.Size = New Size(536, 133)
+        pnlKpi1.Padding = New Padding(21, 16, 21, 16)
+        pnlKpi1.Size = New Size(439, 100)
         pnlKpi1.TabIndex = 0
         ' 
         ' lblKpi1Val
@@ -349,7 +349,7 @@ Partial Class StokAdmin
         lblKpi1Val.Location = New Point(24, 55)
         lblKpi1Val.Margin = New Padding(4, 0, 4, 0)
         lblKpi1Val.Name = "lblKpi1Val"
-        lblKpi1Val.Size = New Size(35, 41)
+        lblKpi1Val.Size = New Size(28, 32)
         lblKpi1Val.TabIndex = 1
         lblKpi1Val.Text = "0"
         ' 
@@ -361,7 +361,7 @@ Partial Class StokAdmin
         lblKpi1Jdl.Location = New Point(24, 22)
         lblKpi1Jdl.Margin = New Padding(4, 0, 4, 0)
         lblKpi1Jdl.Name = "lblKpi1Jdl"
-        lblKpi1Jdl.Size = New Size(77, 19)
+        lblKpi1Jdl.Size = New Size(66, 13)
         lblKpi1Jdl.TabIndex = 0
         lblKpi1Jdl.Text = "Bahan aktif"
         ' 
@@ -371,11 +371,11 @@ Partial Class StokAdmin
         pnlKpi2.Controls.Add(lblKpi2Val)
         pnlKpi2.Controls.Add(lblKpi2Jdl)
         pnlKpi2.Dock = DockStyle.Fill
-        pnlKpi2.Location = New Point(552, 6)
-        pnlKpi2.Margin = New Padding(5, 6, 5, 18)
+        pnlKpi2.Location = New Point(453, 4)
+        pnlKpi2.Margin = New Padding(4, 4, 4, 14)
         pnlKpi2.Name = "pnlKpi2"
-        pnlKpi2.Padding = New Padding(24, 22, 24, 22)
-        pnlKpi2.Size = New Size(537, 133)
+        pnlKpi2.Padding = New Padding(21, 16, 21, 16)
+        pnlKpi2.Size = New Size(441, 100)
         pnlKpi2.TabIndex = 1
         ' 
         ' lblKpi2Val
@@ -386,7 +386,7 @@ Partial Class StokAdmin
         lblKpi2Val.Location = New Point(24, 55)
         lblKpi2Val.Margin = New Padding(4, 0, 4, 0)
         lblKpi2Val.Name = "lblKpi2Val"
-        lblKpi2Val.Size = New Size(35, 41)
+        lblKpi2Val.Size = New Size(28, 32)
         lblKpi2Val.TabIndex = 1
         lblKpi2Val.Text = "0"
         ' 
@@ -398,7 +398,7 @@ Partial Class StokAdmin
         lblKpi2Jdl.Location = New Point(24, 22)
         lblKpi2Jdl.Margin = New Padding(4, 0, 4, 0)
         lblKpi2Jdl.Name = "lblKpi2Jdl"
-        lblKpi2Jdl.Size = New Size(87, 19)
+        lblKpi2Jdl.Size = New Size(73, 13)
         lblKpi2Jdl.TabIndex = 0
         lblKpi2Jdl.Text = "Perlu restock"
         ' 
@@ -409,11 +409,11 @@ Partial Class StokAdmin
         pnlKpi3.Controls.Add(lblKpi3Val)
         pnlKpi3.Controls.Add(lblKpi3Jdl)
         pnlKpi3.Dock = DockStyle.Fill
-        pnlKpi3.Location = New Point(1105, 6)
-        pnlKpi3.Margin = New Padding(11, 6, 0, 18)
+        pnlKpi3.Location = New Point(908, 4)
+        pnlKpi3.Margin = New Padding(10, 4, 0, 14)
         pnlKpi3.Name = "pnlKpi3"
-        pnlKpi3.Padding = New Padding(24, 22, 24, 22)
-        pnlKpi3.Size = New Size(538, 133)
+        pnlKpi3.Padding = New Padding(21, 16, 21, 16)
+        pnlKpi3.Size = New Size(440, 100)
         pnlKpi3.TabIndex = 2
         ' 
         ' lblKpi3Sub
@@ -425,7 +425,7 @@ Partial Class StokAdmin
         lblKpi3Sub.Location = New Point(431, 23)
         lblKpi3Sub.Margin = New Padding(4, 0, 4, 0)
         lblKpi3Sub.Name = "lblKpi3Sub"
-        lblKpi3Sub.Size = New Size(70, 17)
+        lblKpi3Sub.Size = New Size(62, 13)
         lblKpi3Sub.TabIndex = 2
         lblKpi3Sub.Text = "0 transaksi"
         ' 
@@ -437,7 +437,7 @@ Partial Class StokAdmin
         lblKpi3Val.Location = New Point(24, 55)
         lblKpi3Val.Margin = New Padding(4, 0, 4, 0)
         lblKpi3Val.Name = "lblKpi3Val"
-        lblKpi3Val.Size = New Size(82, 41)
+        lblKpi3Val.Size = New Size(66, 32)
         lblKpi3Val.TabIndex = 1
         lblKpi3Val.Text = "Rp 0"
         ' 
@@ -449,7 +449,7 @@ Partial Class StokAdmin
         lblKpi3Jdl.Location = New Point(24, 22)
         lblKpi3Jdl.Margin = New Padding(4, 0, 4, 0)
         lblKpi3Jdl.Name = "lblKpi3Jdl"
-        lblKpi3Jdl.Size = New Size(173, 19)
+        lblKpi3Jdl.Size = New Size(143, 13)
         lblKpi3Jdl.TabIndex = 0
         lblKpi3Jdl.Text = "Total pembelian November"
         ' 
@@ -459,11 +459,11 @@ Partial Class StokAdmin
         pnlBannerMenipis.Controls.Add(btnBannerAksi)
         pnlBannerMenipis.Controls.Add(lblBannerTeks)
         pnlBannerMenipis.Dock = DockStyle.Top
-        pnlBannerMenipis.Location = New Point(32, 145)
-        pnlBannerMenipis.Margin = New Padding(0, 0, 0, 18)
+        pnlBannerMenipis.Location = New Point(28, 109)
+        pnlBannerMenipis.Margin = New Padding(0, 0, 0, 14)
         pnlBannerMenipis.Name = "pnlBannerMenipis"
-        pnlBannerMenipis.Padding = New Padding(21, 15, 21, 15)
-        pnlBannerMenipis.Size = New Size(1643, 74)
+        pnlBannerMenipis.Padding = New Padding(18, 11, 18, 11)
+        pnlBannerMenipis.Size = New Size(1348, 56)
         pnlBannerMenipis.TabIndex = 1
         ' 
         ' btnBannerAksi
@@ -478,7 +478,7 @@ Partial Class StokAdmin
         btnBannerAksi.Location = New Point(1389, 14)
         btnBannerAksi.Margin = New Padding(4, 5, 4, 5)
         btnBannerAksi.Name = "btnBannerAksi"
-        btnBannerAksi.Size = New Size(229, 43)
+        btnBannerAksi.Size = New Size(200, 32)
         btnBannerAksi.TabIndex = 1
         btnBannerAksi.Text = "Tampilkan yang menipis"
         btnBannerAksi.UseVisualStyleBackColor = False
@@ -491,7 +491,7 @@ Partial Class StokAdmin
         lblBannerTeks.Location = New Point(24, 23)
         lblBannerTeks.Margin = New Padding(4, 0, 4, 0)
         lblBannerTeks.Name = "lblBannerTeks"
-        lblBannerTeks.Size = New Size(341, 20)
+        lblBannerTeks.Size = New Size(265, 15)
         lblBannerTeks.TabIndex = 0
         lblBannerTeks.Text = "Bahan di bawah batas minimum sedang dicek..."
         ' 
@@ -506,10 +506,10 @@ Partial Class StokAdmin
         pnlHeader.Controls.Add(lblJudul)
         pnlHeader.Controls.Add(lblBreadcrumb)
         pnlHeader.Dock = DockStyle.Top
-        pnlHeader.Location = New Point(32, 25)
-        pnlHeader.Margin = New Padding(4, 5, 4, 5)
+        pnlHeader.Location = New Point(28, 19)
+        pnlHeader.Margin = New Padding(4, 4, 4, 4)
         pnlHeader.Name = "pnlHeader"
-        pnlHeader.Size = New Size(1643, 120)
+        pnlHeader.Size = New Size(1348, 90)
         pnlHeader.TabIndex = 0
         ' 
         ' btnCatatPembelian
@@ -521,10 +521,10 @@ Partial Class StokAdmin
         btnCatatPembelian.FlatStyle = FlatStyle.Flat
         btnCatatPembelian.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         btnCatatPembelian.ForeColor = Color.White
-        btnCatatPembelian.Location = New Point(1504, 40)
-        btnCatatPembelian.Margin = New Padding(4, 5, 4, 5)
+        btnCatatPembelian.Location = New Point(1226, 30)
+        btnCatatPembelian.Margin = New Padding(4, 4, 4, 4)
         btnCatatPembelian.Name = "btnCatatPembelian"
-        btnCatatPembelian.Size = New Size(139, 55)
+        btnCatatPembelian.Size = New Size(122, 41)
         btnCatatPembelian.TabIndex = 6
         btnCatatPembelian.Text = "+ Beli stok"
         btnCatatPembelian.UseVisualStyleBackColor = False
@@ -541,7 +541,7 @@ Partial Class StokAdmin
         btnKoreksiStok.Location = New Point(1344, 40)
         btnKoreksiStok.Margin = New Padding(4, 5, 4, 5)
         btnKoreksiStok.Name = "btnKoreksiStok"
-        btnKoreksiStok.Size = New Size(149, 55)
+        btnKoreksiStok.Size = New Size(130, 41)
         btnKoreksiStok.TabIndex = 5
         btnKoreksiStok.Text = "Koreksi stok"
         btnKoreksiStok.UseVisualStyleBackColor = False
@@ -558,7 +558,7 @@ Partial Class StokAdmin
         btnRiwayatStok.Location = New Point(1179, 40)
         btnRiwayatStok.Margin = New Padding(4, 5, 4, 5)
         btnRiwayatStok.Name = "btnRiwayatStok"
-        btnRiwayatStok.Size = New Size(155, 55)
+        btnRiwayatStok.Size = New Size(136, 41)
         btnRiwayatStok.TabIndex = 4
         btnRiwayatStok.Text = "Riwayat stok"
         btnRiwayatStok.UseVisualStyleBackColor = False
@@ -575,7 +575,7 @@ Partial Class StokAdmin
         btnMasterBahan.Location = New Point(1003, 40)
         btnMasterBahan.Margin = New Padding(4, 5, 4, 5)
         btnMasterBahan.Name = "btnMasterBahan"
-        btnMasterBahan.Size = New Size(165, 55)
+        btnMasterBahan.Size = New Size(144, 41)
         btnMasterBahan.TabIndex = 3
         btnMasterBahan.Text = "+ Master bahan"
         btnMasterBahan.UseVisualStyleBackColor = False
@@ -588,7 +588,7 @@ Partial Class StokAdmin
         lblSubjudul.Location = New Point(1, 80)
         lblSubjudul.Margin = New Padding(4, 0, 4, 0)
         lblSubjudul.Name = "lblSubjudul"
-        lblSubjudul.Size = New Size(413, 20)
+        lblSubjudul.Size = New Size(331, 15)
         lblSubjudul.TabIndex = 2
         lblSubjudul.Text = "Pantau saldo bahan, catat pembelian, dan koreksi selisih stok."
         ' 
@@ -600,7 +600,7 @@ Partial Class StokAdmin
         lblJudul.Location = New Point(0, 31)
         lblJudul.Margin = New Padding(4, 0, 4, 0)
         lblJudul.Name = "lblJudul"
-        lblJudul.Size = New Size(166, 38)
+        lblJudul.Size = New Size(128, 30)
         lblJudul.TabIndex = 1
         lblJudul.Text = "Stok Bahan"
         ' 
@@ -612,17 +612,17 @@ Partial Class StokAdmin
         lblBreadcrumb.Location = New Point(0, 0)
         lblBreadcrumb.Margin = New Padding(4, 0, 4, 0)
         lblBreadcrumb.Name = "lblBreadcrumb"
-        lblBreadcrumb.Size = New Size(107, 19)
+        lblBreadcrumb.Size = New Size(89, 13)
         lblBreadcrumb.TabIndex = 0
         lblBreadcrumb.Text = "Beranda  /  Stok"
         ' 
         ' StokAdmin
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1707, 1055)
+        ClientSize = New Size(1404, 661)
         Controls.Add(pnlUtama)
-        Margin = New Padding(4, 5, 4, 5)
+        Margin = New Padding(4, 4, 4, 4)
         Name = "StokAdmin"
         Text = "Stok Bahan — Laundry Admin"
         pnlUtama.ResumeLayout(False)
