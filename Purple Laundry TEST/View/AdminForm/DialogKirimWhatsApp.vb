@@ -1,6 +1,7 @@
 ﻿Imports System.Diagnostics
 Imports System.Drawing
 Imports System.Drawing.Drawing2D
+Imports System.Globalization
 Imports System.Runtime.InteropServices
 
 Public Class DialogKirimWhatsApp
@@ -26,8 +27,10 @@ Public Class DialogKirimWhatsApp
 
     Private ReadOnly _namaPelanggan As String
     Private ReadOnly _nomorWa As String
+    Private ReadOnly _nominalTagihan As Decimal
 
-    Public Sub New(pelanggan As PelangganModel.PelangganItemModel)
+    Public Sub New(pelanggan As PelangganModel.PelangganItemModel,
+                   Optional nominalTagihan As Decimal = 0D)
         InitializeComponent()
         Me.DoubleBuffered = True
 
@@ -35,6 +38,7 @@ Public Class DialogKirimWhatsApp
                             pelanggan.Nama.Trim(),
                             "Pelanggan")
         _nomorWa = NormalisasiNomorWa(If(pelanggan IsNot Nothing, pelanggan.Telepon, String.Empty))
+        _nominalTagihan = Math.Max(0D, nominalTagihan)
 
         If String.IsNullOrEmpty(_nomorWa) Then
             lblSubWa99.Text = $"{_namaPelanggan} • Nomor belum valid"
@@ -80,10 +84,12 @@ Public Class DialogKirimWhatsApp
         Select Case jenis
             Case "ambil"
                 txtPesanWa99.Text =
-                    $"Halo {_namaPelanggan}, pesanan laundry Anda sudah selesai diproses dan siap diambil. Terima kasih telah mempercayakan cucian Anda kepada kami."
+                    $"Halo {_namaPelanggan}  {Environment.NewLine} Cucianmu sudah selesai diproses dan siap diambil ya. ✨,  {Environment.NewLine} Catatan: Jangan lupa tunjukkan nota/sebutkan nama saat pengambilan ya.{Environment.NewLine}Terima kasih sudah mempercayakan cucianmu kepada kami! "
             Case "tagihan"
                 txtPesanWa99.Text =
-                    $"Halo {_namaPelanggan}, kami informasikan bahwa masih terdapat sisa tagihan/pembayaran laundry yang belum lunas. Mohon konfirmasinya saat pengambilan atau pembayaran. Terima kasih."
+                    $"Halo {_namaPelanggan} {Environment.NewLine}{Environment.NewLine}" &
+                    $"Kami ingin menginformasikan bahwa masih ada sisa pembayaran laundry sebesar {FormatNominal(_nominalTagihan)} yang belum terselesaikan. {Environment.NewLine}{Environment.NewLine}" &
+                    $"Pembayaran bisa dilakukan langsung saat pengambilan atau melalui transfer/QRIS.{Environment.NewLine}Terima kasih "
             Case "promo"
                 txtPesanWa99.Text =
                     $"Halo {_namaPelanggan}, nikmati layanan antar-jemput dan promo spesial dari laundry kami. Hubungi kami kapan saja bila membutuhkan layanan."
@@ -91,6 +97,10 @@ Public Class DialogKirimWhatsApp
 
         TandaiTemplateAktif(jenis)
     End Sub
+
+    Private Shared Function FormatNominal(nominal As Decimal) As String
+        Return $"Rp {nominal.ToString("N0", CultureInfo.GetCultureInfo("id-ID"))}"
+    End Function
 
     Private Sub TandaiTemplateAktif(jenisAktif As String)
         Dim daftarTombol As Tuple(Of String, Button)() = {

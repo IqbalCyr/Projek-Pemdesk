@@ -213,5 +213,62 @@ Public Module DashboardDAO
 
         Return daftar
     End Function
+    Public Function AmbilSemuaTransaksi() As List(Of transaksimodel.transaksimdl)
+        Dim daftar As New List(Of transaksimodel.transaksimdl)()
 
+        Dim sql As String = "
+            SELECT 
+                t.id_transaksi,
+                t.no_nota,
+                t.tanggal_trx,
+                COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) AS estimasi_selesai,
+                c.nama AS nama_pelanggan,
+                l.nama_layanan,
+                t.qty,
+                l.unit,
+                t.is_express,
+                t.total_harga,
+                COALESCE(vp.total_bayar, 0) AS total_bayar,
+                COALESCE(vp.sisa_bayar, t.total_harga) AS sisa_bayar,
+                t.status,
+                t.status_pembayaran,
+                COALESCE(u.nama_lengkap, '-') AS nama_kasir,
+                COALESCE(t.catatan, '') AS catatan
+            FROM transaksi t
+            JOIN customers c ON t.id_cust = c.id_cust
+            JOIN layanan l ON t.id_layanan = l.id_layanan
+            LEFT JOIN users u ON t.id_user = u.id_user
+            LEFT JOIN v_transaksi_pembayaran vp ON t.id_transaksi = vp.id_transaksi
+            ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC"
+
+        Using conn As MySqlConnection = GetKoneksi()
+            conn.Open()
+            Using cmd As New MySqlCommand(sql, conn)
+                Using rd As MySqlDataReader = cmd.ExecuteReader()
+                    While rd.Read()
+                        daftar.Add(New transaksimodel.transaksimdl With {
+                            .Id_transaksi = Convert.ToInt32(rd("id_transaksi")),
+                            .No_Nota = rd("no_nota").ToString(),
+                            .Tanggal_trx = Convert.ToDateTime(rd("tanggal_trx")),
+                            .Tanggal_estimasi_selesai = Convert.ToDateTime(rd("estimasi_selesai")),
+                            .Cust = rd("nama_pelanggan").ToString(),
+                            .Layanan = rd("nama_layanan").ToString(),
+                            .Qty = Convert.ToDecimal(rd("qty")),
+                            .Unit_layanan = rd("unit").ToString(),
+                            .Is_expres = Convert.ToInt32(rd("is_express")) = 1,
+                            .Total_Harga = Convert.ToDecimal(rd("total_harga")),
+                            .Total_bayar = Convert.ToDecimal(rd("total_bayar")),
+                            .Sisa_bayar = Convert.ToDecimal(rd("sisa_bayar")),
+                            .Status = rd("status").ToString(),
+                            .Status_pembayaran = rd("status_pembayaran").ToString(),
+                            .User = rd("nama_kasir").ToString(),
+                            .Catatan = rd("catatan").ToString()
+                        })
+                    End While
+                End Using
+            End Using
+        End Using
+
+        Return daftar
+    End Function
 End Module
