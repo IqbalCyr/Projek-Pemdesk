@@ -29,9 +29,10 @@ Partial Class StokAdmin
         colAksi = New DataGridViewButtonColumn()
         pnlToolbarTabel = New Panel()
         lblUrutanInfo = New Label()
-        btnFilterAman = New Button()
-        btnFilterMenipis = New Button()
+        flpFilter = New FlowLayoutPanel()
         btnFilterSemua = New Button()
+        btnFilterMenipis = New Button()
+        btnFilterAman = New Button()
         pnlCariWrap = New Panel()
         txtCariBahan = New TextBox()
         pnlDetailCard = New Panel()
@@ -51,10 +52,11 @@ Partial Class StokAdmin
         btnBannerAksi = New Button()
         lblBannerTeks = New Label()
         pnlHeader = New Panel()
-        btnCatatPembelian = New Button()
-        btnKoreksiStok = New Button()
-        btnRiwayatStok = New Button()
+        flpAksiHeader = New FlowLayoutPanel()
         btnMasterBahan = New Button()
+        btnRiwayatStok = New Button()
+        btnKoreksiStok = New Button()
+        btnCatatPembelian = New Button()
         lblSubjudul = New Label()
         lblJudul = New Label()
         lblBreadcrumb = New Label()
@@ -63,6 +65,7 @@ Partial Class StokAdmin
         pnlTabelCard.SuspendLayout()
         CType(dgvStok, ComponentModel.ISupportInitialize).BeginInit()
         pnlToolbarTabel.SuspendLayout()
+        flpFilter.SuspendLayout()
         pnlCariWrap.SuspendLayout()
         pnlDetailCard.SuspendLayout()
         tlpKpi.SuspendLayout()
@@ -71,6 +74,7 @@ Partial Class StokAdmin
         pnlKpi3.SuspendLayout()
         pnlBannerMenipis.SuspendLayout()
         pnlHeader.SuspendLayout()
+        flpAksiHeader.SuspendLayout()
         SuspendLayout()
         ' 
         ' pnlUtama
@@ -82,26 +86,26 @@ Partial Class StokAdmin
         pnlUtama.Controls.Add(pnlHeader)
         pnlUtama.Dock = DockStyle.Fill
         pnlUtama.Location = New Point(0, 0)
-        pnlUtama.Margin = New Padding(4, 4, 4, 4)
+        pnlUtama.Margin = New Padding(3, 4, 3, 4)
         pnlUtama.Name = "pnlUtama"
-        pnlUtama.Padding = New Padding(28, 19, 28, 23)
-        pnlUtama.Size = New Size(1404, 661)
+        pnlUtama.Padding = New Padding(32, 27, 32, 32)
+        pnlUtama.Size = New Size(1561, 1024)
         pnlUtama.TabIndex = 0
         ' 
         ' tlpUtama
         ' 
         tlpUtama.ColumnCount = 2
-        tlpUtama.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 67F))
-        tlpUtama.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 33F))
+        tlpUtama.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 67.0F))
+        tlpUtama.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 33.0F))
         tlpUtama.Controls.Add(pnlTabelCard, 0, 0)
         tlpUtama.Controls.Add(pnlDetailCard, 1, 0)
         tlpUtama.Dock = DockStyle.Fill
-        tlpUtama.Location = New Point(28, 283)
-        tlpUtama.Margin = New Padding(4, 4, 4, 4)
+        tlpUtama.Location = New Point(32, 409)
+        tlpUtama.Margin = New Padding(3, 4, 3, 4)
         tlpUtama.Name = "tlpUtama"
         tlpUtama.RowCount = 1
-        tlpUtama.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-        tlpUtama.Size = New Size(1643, 648)
+        tlpUtama.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpUtama.Size = New Size(1497, 583)
         tlpUtama.TabIndex = 3
         ' 
         ' pnlTabelCard
@@ -113,28 +117,39 @@ Partial Class StokAdmin
         pnlTabelCard.Location = New Point(0, 0)
         pnlTabelCard.Margin = New Padding(0, 0, 11, 0)
         pnlTabelCard.Name = "pnlTabelCard"
-        pnlTabelCard.Padding = New Padding(1, 2, 1, 2)
-        pnlTabelCard.Size = New Size(892, 355)
+        pnlTabelCard.Padding = New Padding(1)
+        pnlTabelCard.Size = New Size(991, 583)
         pnlTabelCard.TabIndex = 0
         ' 
         ' dgvStok
         ' 
+        dgvStok.AllowUserToAddRows = False
+        dgvStok.AllowUserToDeleteRows = False
         dgvStok.BackgroundColor = Color.White
         dgvStok.BorderStyle = BorderStyle.None
-        dgvStok.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        dgvStok.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
+        dgvStok.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
+        dgvStok.ColumnHeadersHeight = 40
+        dgvStok.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         dgvStok.Columns.AddRange(New DataGridViewColumn() {colBahan, colLevelStok, colSaldo, colMinStok, colStatus, colAksi})
         dgvStok.Dock = DockStyle.Fill
-        dgvStok.Location = New Point(1, 73)
-        dgvStok.Margin = New Padding(4, 4, 4, 4)
+        dgvStok.EnableHeadersVisualStyles = False
+        dgvStok.GridColor = Color.FromArgb(CByte(241), CByte(245), CByte(249))
+        dgvStok.Location = New Point(1, 92)
+        dgvStok.Margin = New Padding(3, 4, 3, 4)
         dgvStok.Name = "dgvStok"
+        dgvStok.ReadOnly = True
+        dgvStok.RowHeadersVisible = False
         dgvStok.RowHeadersWidth = 51
-        dgvStok.Size = New Size(890, 280)
-        dgvStok.TabIndex = 1
+        dgvStok.RowTemplate.Height = 48
+        dgvStok.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        dgvStok.Size = New Size(989, 490)
+        dgvStok.TabIndex = 0
         ' 
         ' colBahan
         ' 
         colBahan.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        colBahan.FillWeight = 26F
+        colBahan.FillWeight = 28.0F
         colBahan.HeaderText = "BAHAN"
         colBahan.MinimumWidth = 6
         colBahan.Name = "colBahan"
@@ -148,7 +163,7 @@ Partial Class StokAdmin
         colLevelStok.Name = "colLevelStok"
         colLevelStok.ReadOnly = True
         colLevelStok.SortMode = DataGridViewColumnSortMode.NotSortable
-        colLevelStok.Width = 190
+        colLevelStok.Width = 185
         ' 
         ' colSaldo
         ' 
@@ -157,7 +172,7 @@ Partial Class StokAdmin
         colSaldo.Name = "colSaldo"
         colSaldo.ReadOnly = True
         colSaldo.SortMode = DataGridViewColumnSortMode.NotSortable
-        colSaldo.Width = 95
+        colSaldo.Width = 90
         ' 
         ' colMinStok
         ' 
@@ -166,7 +181,7 @@ Partial Class StokAdmin
         colMinStok.Name = "colMinStok"
         colMinStok.ReadOnly = True
         colMinStok.SortMode = DataGridViewColumnSortMode.NotSortable
-        colMinStok.Width = 85
+        colMinStok.Width = 80
         ' 
         ' colStatus
         ' 
@@ -175,7 +190,7 @@ Partial Class StokAdmin
         colStatus.Name = "colStatus"
         colStatus.ReadOnly = True
         colStatus.SortMode = DataGridViewColumnSortMode.NotSortable
-        colStatus.Width = 105
+        colStatus.Width = 95
         ' 
         ' colAksi
         ' 
@@ -186,68 +201,47 @@ Partial Class StokAdmin
         colAksi.ReadOnly = True
         colAksi.Text = "Tambah stok"
         colAksi.UseColumnTextForButtonValue = True
-        colAksi.Width = 112
+        colAksi.Width = 108
         ' 
         ' pnlToolbarTabel
         ' 
         pnlToolbarTabel.BackColor = Color.White
         pnlToolbarTabel.Controls.Add(lblUrutanInfo)
-        pnlToolbarTabel.Controls.Add(btnFilterAman)
-        pnlToolbarTabel.Controls.Add(btnFilterMenipis)
-        pnlToolbarTabel.Controls.Add(btnFilterSemua)
+        pnlToolbarTabel.Controls.Add(flpFilter)
         pnlToolbarTabel.Controls.Add(pnlCariWrap)
         pnlToolbarTabel.Dock = DockStyle.Top
-        pnlToolbarTabel.Location = New Point(1, 2)
-        pnlToolbarTabel.Margin = New Padding(4, 4, 4, 4)
+        pnlToolbarTabel.Location = New Point(1, 1)
+        pnlToolbarTabel.Margin = New Padding(3, 4, 3, 4)
         pnlToolbarTabel.Name = "pnlToolbarTabel"
-        pnlToolbarTabel.Padding = New Padding(18, 16, 18, 14)
-        pnlToolbarTabel.Size = New Size(890, 71)
-        pnlToolbarTabel.TabIndex = 0
+        pnlToolbarTabel.Padding = New Padding(18, 19, 18, 16)
+        pnlToolbarTabel.Size = New Size(989, 91)
+        pnlToolbarTabel.TabIndex = 1
         ' 
         ' lblUrutanInfo
         ' 
-        lblUrutanInfo.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        lblUrutanInfo.Anchor = AnchorStyles.Right
         lblUrutanInfo.AutoSize = True
-        lblUrutanInfo.Font = New Font("Segoe UI", 7.75F)
+        lblUrutanInfo.Font = New Font("Segoe UI", 8.0F)
         lblUrutanInfo.ForeColor = Color.FromArgb(CByte(148), CByte(163), CByte(184))
-        lblUrutanInfo.Location = New Point(873, 37)
-        lblUrutanInfo.Margin = New Padding(4, 0, 4, 0)
+        lblUrutanInfo.Location = New Point(744, 35)
         lblUrutanInfo.Name = "lblUrutanInfo"
-        lblUrutanInfo.Size = New Size(168, 13)
-        lblUrutanInfo.TabIndex = 4
+        lblUrutanInfo.Size = New Size(196, 19)
+        lblUrutanInfo.TabIndex = 0
         lblUrutanInfo.Text = "Diurutkan: paling menipis dulu"
         ' 
-        ' btnFilterAman
+        ' flpFilter
         ' 
-        btnFilterAman.BackColor = Color.White
-        btnFilterAman.Cursor = Cursors.Hand
-        btnFilterAman.FlatAppearance.BorderColor = Color.FromArgb(CByte(226), CByte(232), CByte(240))
-        btnFilterAman.FlatStyle = FlatStyle.Flat
-        btnFilterAman.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
-        btnFilterAman.ForeColor = Color.FromArgb(CByte(71), CByte(85), CByte(105))
-        btnFilterAman.Location = New Point(549, 25)
-        btnFilterAman.Margin = New Padding(4, 5, 4, 5)
-        btnFilterAman.Name = "btnFilterAman"
-        btnFilterAman.Size = New Size(88, 34)
-        btnFilterAman.TabIndex = 3
-        btnFilterAman.Text = "Aman 0"
-        btnFilterAman.UseVisualStyleBackColor = False
-        ' 
-        ' btnFilterMenipis
-        ' 
-        btnFilterMenipis.BackColor = Color.White
-        btnFilterMenipis.Cursor = Cursors.Hand
-        btnFilterMenipis.FlatAppearance.BorderColor = Color.FromArgb(CByte(226), CByte(232), CByte(240))
-        btnFilterMenipis.FlatStyle = FlatStyle.Flat
-        btnFilterMenipis.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
-        btnFilterMenipis.ForeColor = Color.FromArgb(CByte(71), CByte(85), CByte(105))
-        btnFilterMenipis.Location = New Point(427, 25)
-        btnFilterMenipis.Margin = New Padding(4, 5, 4, 5)
-        btnFilterMenipis.Name = "btnFilterMenipis"
-        btnFilterMenipis.Size = New Size(101, 34)
-        btnFilterMenipis.TabIndex = 2
-        btnFilterMenipis.Text = "Menipis 0"
-        btnFilterMenipis.UseVisualStyleBackColor = False
+        flpFilter.AutoSize = True
+        flpFilter.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        flpFilter.Controls.Add(btnFilterSemua)
+        flpFilter.Controls.Add(btnFilterMenipis)
+        flpFilter.Controls.Add(btnFilterAman)
+        flpFilter.Location = New Point(293, 20)
+        flpFilter.Margin = New Padding(3, 4, 3, 4)
+        flpFilter.Name = "flpFilter"
+        flpFilter.Size = New Size(323, 48)
+        flpFilter.TabIndex = 1
+        flpFilter.WrapContents = False
         ' 
         ' btnFilterSemua
         ' 
@@ -255,37 +249,70 @@ Partial Class StokAdmin
         btnFilterSemua.Cursor = Cursors.Hand
         btnFilterSemua.FlatAppearance.BorderSize = 0
         btnFilterSemua.FlatStyle = FlatStyle.Flat
-        btnFilterSemua.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
+        btnFilterSemua.Font = New Font("Segoe UI", 8.25F, FontStyle.Bold)
         btnFilterSemua.ForeColor = Color.White
-        btnFilterSemua.Location = New Point(277, 19)
-        btnFilterSemua.Margin = New Padding(4, 4, 4, 4)
+        btnFilterSemua.Location = New Point(0, 0)
+        btnFilterSemua.Margin = New Padding(0, 0, 7, 0)
         btnFilterSemua.Name = "btnFilterSemua"
-        btnFilterSemua.Size = New Size(88, 34)
-        btnFilterSemua.TabIndex = 1
+        btnFilterSemua.Size = New Size(101, 48)
+        btnFilterSemua.TabIndex = 0
         btnFilterSemua.Text = "Semua 0"
         btnFilterSemua.UseVisualStyleBackColor = False
         ' 
+        ' btnFilterMenipis
+        ' 
+        btnFilterMenipis.BackColor = Color.White
+        btnFilterMenipis.Cursor = Cursors.Hand
+        btnFilterMenipis.FlatAppearance.BorderColor = Color.FromArgb(CByte(226), CByte(232), CByte(240))
+        btnFilterMenipis.FlatStyle = FlatStyle.Flat
+        btnFilterMenipis.Font = New Font("Segoe UI", 8.25F, FontStyle.Bold)
+        btnFilterMenipis.ForeColor = Color.FromArgb(CByte(71), CByte(85), CByte(105))
+        btnFilterMenipis.Location = New Point(108, 0)
+        btnFilterMenipis.Margin = New Padding(0, 0, 7, 0)
+        btnFilterMenipis.Name = "btnFilterMenipis"
+        btnFilterMenipis.Size = New Size(110, 48)
+        btnFilterMenipis.TabIndex = 1
+        btnFilterMenipis.Text = "Menipis 0"
+        btnFilterMenipis.UseVisualStyleBackColor = False
+        ' 
+        ' btnFilterAman
+        ' 
+        btnFilterAman.BackColor = Color.White
+        btnFilterAman.Cursor = Cursors.Hand
+        btnFilterAman.FlatAppearance.BorderColor = Color.FromArgb(CByte(226), CByte(232), CByte(240))
+        btnFilterAman.FlatStyle = FlatStyle.Flat
+        btnFilterAman.Font = New Font("Segoe UI", 8.25F, FontStyle.Bold)
+        btnFilterAman.ForeColor = Color.FromArgb(CByte(71), CByte(85), CByte(105))
+        btnFilterAman.Location = New Point(225, 0)
+        btnFilterAman.Margin = New Padding(0)
+        btnFilterAman.Name = "btnFilterAman"
+        btnFilterAman.Size = New Size(98, 48)
+        btnFilterAman.TabIndex = 2
+        btnFilterAman.Text = "Aman 0"
+        btnFilterAman.UseVisualStyleBackColor = False
+        ' 
         ' pnlCariWrap
         ' 
-        pnlCariWrap.BackColor = Color.White
+        pnlCariWrap.BackColor = Color.FromArgb(CByte(248), CByte(250), CByte(252))
         pnlCariWrap.Controls.Add(txtCariBahan)
-        pnlCariWrap.Location = New Point(18, 16)
-        pnlCariWrap.Margin = New Padding(4, 4, 4, 4)
+        pnlCariWrap.Location = New Point(18, 20)
+        pnlCariWrap.Margin = New Padding(3, 4, 3, 4)
         pnlCariWrap.Name = "pnlCariWrap"
-        pnlCariWrap.Padding = New Padding(35, 8, 11, 8)
-        pnlCariWrap.Size = New Size(251, 39)
-        pnlCariWrap.TabIndex = 0
+        pnlCariWrap.Padding = New Padding(14, 11, 14, 11)
+        pnlCariWrap.Size = New Size(263, 51)
+        pnlCariWrap.TabIndex = 2
         ' 
         ' txtCariBahan
         ' 
+        txtCariBahan.BackColor = Color.FromArgb(CByte(248), CByte(250), CByte(252))
         txtCariBahan.BorderStyle = BorderStyle.None
         txtCariBahan.Dock = DockStyle.Fill
-        txtCariBahan.Font = New Font("Segoe UI", 8.75F)
+        txtCariBahan.Font = New Font("Segoe UI", 9.0F)
         txtCariBahan.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        txtCariBahan.Location = New Point(40, 11)
-        txtCariBahan.Margin = New Padding(4, 5, 4, 5)
+        txtCariBahan.Location = New Point(14, 11)
+        txtCariBahan.Margin = New Padding(3, 4, 3, 4)
         txtCariBahan.Name = "txtCariBahan"
-        txtCariBahan.Size = New Size(205, 16)
+        txtCariBahan.Size = New Size(235, 20)
         txtCariBahan.TabIndex = 0
         ' 
         ' pnlDetailCard
@@ -293,21 +320,22 @@ Partial Class StokAdmin
         pnlDetailCard.BackColor = Color.White
         pnlDetailCard.Controls.Add(pnlDetailKonten)
         pnlDetailCard.Dock = DockStyle.Fill
-        pnlDetailCard.Location = New Point(914, 0)
+        pnlDetailCard.Location = New Point(1013, 0)
         pnlDetailCard.Margin = New Padding(11, 0, 0, 0)
         pnlDetailCard.Name = "pnlDetailCard"
-        pnlDetailCard.Padding = New Padding(24, 21, 24, 21)
-        pnlDetailCard.Size = New Size(434, 355)
+        pnlDetailCard.Padding = New Padding(23, 27, 23, 27)
+        pnlDetailCard.Size = New Size(484, 583)
         pnlDetailCard.TabIndex = 1
         ' 
         ' pnlDetailKonten
         ' 
+        pnlDetailKonten.AutoScroll = True
         pnlDetailKonten.BackColor = Color.White
         pnlDetailKonten.Dock = DockStyle.Fill
-        pnlDetailKonten.Location = New Point(24, 21)
-        pnlDetailKonten.Margin = New Padding(4, 4, 4, 4)
+        pnlDetailKonten.Location = New Point(23, 27)
+        pnlDetailKonten.Margin = New Padding(3, 4, 3, 4)
         pnlDetailKonten.Name = "pnlDetailKonten"
-        pnlDetailKonten.Size = New Size(386, 313)
+        pnlDetailKonten.Size = New Size(438, 529)
         pnlDetailKonten.TabIndex = 0
         ' 
         ' tlpKpi
@@ -320,12 +348,13 @@ Partial Class StokAdmin
         tlpKpi.Controls.Add(pnlKpi2, 1, 0)
         tlpKpi.Controls.Add(pnlKpi3, 2, 0)
         tlpKpi.Dock = DockStyle.Top
-        tlpKpi.Location = New Point(28, 165)
-        tlpKpi.Margin = New Padding(4, 4, 4, 4)
+        tlpKpi.Location = New Point(32, 238)
+        tlpKpi.Margin = New Padding(3, 4, 3, 4)
         tlpKpi.Name = "tlpKpi"
+        tlpKpi.Padding = New Padding(0, 8, 0, 19)
         tlpKpi.RowCount = 1
-        tlpKpi.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-        tlpKpi.Size = New Size(1643, 157)
+        tlpKpi.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpKpi.Size = New Size(1497, 171)
         tlpKpi.TabIndex = 2
         ' 
         ' pnlKpi1
@@ -334,35 +363,33 @@ Partial Class StokAdmin
         pnlKpi1.Controls.Add(lblKpi1Val)
         pnlKpi1.Controls.Add(lblKpi1Jdl)
         pnlKpi1.Dock = DockStyle.Fill
-        pnlKpi1.Location = New Point(0, 4)
-        pnlKpi1.Margin = New Padding(0, 4, 10, 14)
+        pnlKpi1.Location = New Point(0, 8)
+        pnlKpi1.Margin = New Padding(0, 0, 11, 0)
         pnlKpi1.Name = "pnlKpi1"
-        pnlKpi1.Padding = New Padding(21, 16, 21, 16)
-        pnlKpi1.Size = New Size(439, 100)
+        pnlKpi1.Padding = New Padding(23, 21, 23, 21)
+        pnlKpi1.Size = New Size(488, 144)
         pnlKpi1.TabIndex = 0
         ' 
         ' lblKpi1Val
         ' 
         lblKpi1Val.AutoSize = True
-        lblKpi1Val.Font = New Font("Segoe UI", 18F, FontStyle.Bold)
+        lblKpi1Val.Font = New Font("Segoe UI", 18.0F, FontStyle.Bold)
         lblKpi1Val.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblKpi1Val.Location = New Point(24, 55)
-        lblKpi1Val.Margin = New Padding(4, 0, 4, 0)
+        lblKpi1Val.Location = New Point(23, 61)
         lblKpi1Val.Name = "lblKpi1Val"
-        lblKpi1Val.Size = New Size(28, 32)
-        lblKpi1Val.TabIndex = 1
+        lblKpi1Val.Size = New Size(35, 41)
+        lblKpi1Val.TabIndex = 0
         lblKpi1Val.Text = "0"
         ' 
         ' lblKpi1Jdl
         ' 
         lblKpi1Jdl.AutoSize = True
-        lblKpi1Jdl.Font = New Font("Segoe UI", 8.25F)
+        lblKpi1Jdl.Font = New Font("Segoe UI", 8.5F)
         lblKpi1Jdl.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblKpi1Jdl.Location = New Point(24, 22)
-        lblKpi1Jdl.Margin = New Padding(4, 0, 4, 0)
+        lblKpi1Jdl.Location = New Point(23, 21)
         lblKpi1Jdl.Name = "lblKpi1Jdl"
-        lblKpi1Jdl.Size = New Size(66, 13)
-        lblKpi1Jdl.TabIndex = 0
+        lblKpi1Jdl.Size = New Size(83, 20)
+        lblKpi1Jdl.TabIndex = 1
         lblKpi1Jdl.Text = "Bahan aktif"
         ' 
         ' pnlKpi2
@@ -371,35 +398,33 @@ Partial Class StokAdmin
         pnlKpi2.Controls.Add(lblKpi2Val)
         pnlKpi2.Controls.Add(lblKpi2Jdl)
         pnlKpi2.Dock = DockStyle.Fill
-        pnlKpi2.Location = New Point(453, 4)
-        pnlKpi2.Margin = New Padding(4, 4, 4, 14)
+        pnlKpi2.Location = New Point(505, 8)
+        pnlKpi2.Margin = New Padding(6, 0, 6, 0)
         pnlKpi2.Name = "pnlKpi2"
-        pnlKpi2.Padding = New Padding(21, 16, 21, 16)
-        pnlKpi2.Size = New Size(441, 100)
+        pnlKpi2.Padding = New Padding(23, 21, 23, 21)
+        pnlKpi2.Size = New Size(487, 144)
         pnlKpi2.TabIndex = 1
         ' 
         ' lblKpi2Val
         ' 
         lblKpi2Val.AutoSize = True
-        lblKpi2Val.Font = New Font("Segoe UI", 18F, FontStyle.Bold)
+        lblKpi2Val.Font = New Font("Segoe UI", 18.0F, FontStyle.Bold)
         lblKpi2Val.ForeColor = Color.FromArgb(CByte(180), CByte(83), CByte(9))
-        lblKpi2Val.Location = New Point(24, 55)
-        lblKpi2Val.Margin = New Padding(4, 0, 4, 0)
+        lblKpi2Val.Location = New Point(23, 61)
         lblKpi2Val.Name = "lblKpi2Val"
-        lblKpi2Val.Size = New Size(28, 32)
-        lblKpi2Val.TabIndex = 1
+        lblKpi2Val.Size = New Size(35, 41)
+        lblKpi2Val.TabIndex = 0
         lblKpi2Val.Text = "0"
         ' 
         ' lblKpi2Jdl
         ' 
         lblKpi2Jdl.AutoSize = True
-        lblKpi2Jdl.Font = New Font("Segoe UI", 8.25F)
+        lblKpi2Jdl.Font = New Font("Segoe UI", 8.5F)
         lblKpi2Jdl.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblKpi2Jdl.Location = New Point(24, 22)
-        lblKpi2Jdl.Margin = New Padding(4, 0, 4, 0)
+        lblKpi2Jdl.Location = New Point(23, 21)
         lblKpi2Jdl.Name = "lblKpi2Jdl"
-        lblKpi2Jdl.Size = New Size(73, 13)
-        lblKpi2Jdl.TabIndex = 0
+        lblKpi2Jdl.Size = New Size(92, 20)
+        lblKpi2Jdl.TabIndex = 1
         lblKpi2Jdl.Text = "Perlu restock"
         ' 
         ' pnlKpi3
@@ -409,49 +434,46 @@ Partial Class StokAdmin
         pnlKpi3.Controls.Add(lblKpi3Val)
         pnlKpi3.Controls.Add(lblKpi3Jdl)
         pnlKpi3.Dock = DockStyle.Fill
-        pnlKpi3.Location = New Point(908, 4)
-        pnlKpi3.Margin = New Padding(10, 4, 0, 14)
+        pnlKpi3.Location = New Point(1009, 8)
+        pnlKpi3.Margin = New Padding(11, 0, 0, 0)
         pnlKpi3.Name = "pnlKpi3"
-        pnlKpi3.Padding = New Padding(21, 16, 21, 16)
-        pnlKpi3.Size = New Size(440, 100)
+        pnlKpi3.Padding = New Padding(23, 21, 23, 21)
+        pnlKpi3.Size = New Size(488, 144)
         pnlKpi3.TabIndex = 2
         ' 
         ' lblKpi3Sub
         ' 
         lblKpi3Sub.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblKpi3Sub.AutoSize = True
-        lblKpi3Sub.Font = New Font("Segoe UI", 7.75F)
+        lblKpi3Sub.Font = New Font("Segoe UI", 8.0F)
         lblKpi3Sub.ForeColor = Color.FromArgb(CByte(148), CByte(163), CByte(184))
-        lblKpi3Sub.Location = New Point(431, 23)
-        lblKpi3Sub.Margin = New Padding(4, 0, 4, 0)
+        lblKpi3Sub.Location = New Point(637, 24)
         lblKpi3Sub.Name = "lblKpi3Sub"
-        lblKpi3Sub.Size = New Size(62, 13)
-        lblKpi3Sub.TabIndex = 2
+        lblKpi3Sub.Size = New Size(75, 19)
+        lblKpi3Sub.TabIndex = 0
         lblKpi3Sub.Text = "0 transaksi"
         ' 
         ' lblKpi3Val
         ' 
         lblKpi3Val.AutoSize = True
-        lblKpi3Val.Font = New Font("Segoe UI", 18F, FontStyle.Bold)
+        lblKpi3Val.Font = New Font("Segoe UI", 18.0F, FontStyle.Bold)
         lblKpi3Val.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblKpi3Val.Location = New Point(24, 55)
-        lblKpi3Val.Margin = New Padding(4, 0, 4, 0)
+        lblKpi3Val.Location = New Point(23, 61)
         lblKpi3Val.Name = "lblKpi3Val"
-        lblKpi3Val.Size = New Size(66, 32)
+        lblKpi3Val.Size = New Size(82, 41)
         lblKpi3Val.TabIndex = 1
         lblKpi3Val.Text = "Rp 0"
         ' 
         ' lblKpi3Jdl
         ' 
         lblKpi3Jdl.AutoSize = True
-        lblKpi3Jdl.Font = New Font("Segoe UI", 8.25F)
+        lblKpi3Jdl.Font = New Font("Segoe UI", 8.5F)
         lblKpi3Jdl.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblKpi3Jdl.Location = New Point(24, 22)
-        lblKpi3Jdl.Margin = New Padding(4, 0, 4, 0)
+        lblKpi3Jdl.Location = New Point(23, 21)
         lblKpi3Jdl.Name = "lblKpi3Jdl"
-        lblKpi3Jdl.Size = New Size(143, 13)
-        lblKpi3Jdl.TabIndex = 0
-        lblKpi3Jdl.Text = "Total pembelian November"
+        lblKpi3Jdl.Size = New Size(178, 20)
+        lblKpi3Jdl.TabIndex = 2
+        lblKpi3Jdl.Text = "Total pembelian bulan ini"
         ' 
         ' pnlBannerMenipis
         ' 
@@ -459,12 +481,13 @@ Partial Class StokAdmin
         pnlBannerMenipis.Controls.Add(btnBannerAksi)
         pnlBannerMenipis.Controls.Add(lblBannerTeks)
         pnlBannerMenipis.Dock = DockStyle.Top
-        pnlBannerMenipis.Location = New Point(28, 109)
-        pnlBannerMenipis.Margin = New Padding(0, 0, 0, 14)
+        pnlBannerMenipis.Location = New Point(32, 166)
+        pnlBannerMenipis.Margin = New Padding(3, 4, 3, 4)
         pnlBannerMenipis.Name = "pnlBannerMenipis"
-        pnlBannerMenipis.Padding = New Padding(18, 11, 18, 11)
-        pnlBannerMenipis.Size = New Size(1348, 56)
+        pnlBannerMenipis.Padding = New Padding(21, 13, 21, 13)
+        pnlBannerMenipis.Size = New Size(1497, 72)
         pnlBannerMenipis.TabIndex = 1
+        pnlBannerMenipis.Visible = False
         ' 
         ' btnBannerAksi
         ' 
@@ -473,13 +496,13 @@ Partial Class StokAdmin
         btnBannerAksi.Cursor = Cursors.Hand
         btnBannerAksi.FlatAppearance.BorderColor = Color.FromArgb(CByte(252), CByte(211), CByte(77))
         btnBannerAksi.FlatStyle = FlatStyle.Flat
-        btnBannerAksi.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
+        btnBannerAksi.Font = New Font("Segoe UI", 8.0F, FontStyle.Bold)
         btnBannerAksi.ForeColor = Color.FromArgb(CByte(120), CByte(53), CByte(15))
-        btnBannerAksi.Location = New Point(1389, 14)
-        btnBannerAksi.Margin = New Padding(4, 5, 4, 5)
+        btnBannerAksi.Location = New Point(1259, 13)
+        btnBannerAksi.Margin = New Padding(3, 4, 3, 4)
         btnBannerAksi.Name = "btnBannerAksi"
-        btnBannerAksi.Size = New Size(200, 32)
-        btnBannerAksi.TabIndex = 1
+        btnBannerAksi.Size = New Size(217, 45)
+        btnBannerAksi.TabIndex = 0
         btnBannerAksi.Text = "Tampilkan yang menipis"
         btnBannerAksi.UseVisualStyleBackColor = False
         ' 
@@ -488,141 +511,149 @@ Partial Class StokAdmin
         lblBannerTeks.AutoSize = True
         lblBannerTeks.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         lblBannerTeks.ForeColor = Color.FromArgb(CByte(120), CByte(53), CByte(15))
-        lblBannerTeks.Location = New Point(24, 23)
-        lblBannerTeks.Margin = New Padding(4, 0, 4, 0)
+        lblBannerTeks.Location = New Point(21, 23)
         lblBannerTeks.Name = "lblBannerTeks"
-        lblBannerTeks.Size = New Size(265, 15)
-        lblBannerTeks.TabIndex = 0
+        lblBannerTeks.Size = New Size(341, 20)
+        lblBannerTeks.TabIndex = 1
         lblBannerTeks.Text = "Bahan di bawah batas minimum sedang dicek..."
         ' 
         ' pnlHeader
         ' 
         pnlHeader.BackColor = Color.Transparent
-        pnlHeader.Controls.Add(btnCatatPembelian)
-        pnlHeader.Controls.Add(btnKoreksiStok)
-        pnlHeader.Controls.Add(btnRiwayatStok)
-        pnlHeader.Controls.Add(btnMasterBahan)
+        pnlHeader.Controls.Add(flpAksiHeader)
         pnlHeader.Controls.Add(lblSubjudul)
         pnlHeader.Controls.Add(lblJudul)
         pnlHeader.Controls.Add(lblBreadcrumb)
         pnlHeader.Dock = DockStyle.Top
-        pnlHeader.Location = New Point(28, 19)
-        pnlHeader.Margin = New Padding(4, 4, 4, 4)
+        pnlHeader.Location = New Point(32, 27)
+        pnlHeader.Margin = New Padding(3, 4, 3, 4)
         pnlHeader.Name = "pnlHeader"
-        pnlHeader.Size = New Size(1348, 90)
+        pnlHeader.Padding = New Padding(0, 0, 0, 16)
+        pnlHeader.Size = New Size(1497, 139)
         pnlHeader.TabIndex = 0
         ' 
-        ' btnCatatPembelian
+        ' flpAksiHeader
         ' 
-        btnCatatPembelian.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        btnCatatPembelian.BackColor = Color.FromArgb(CByte(14), CByte(107), CByte(134))
-        btnCatatPembelian.Cursor = Cursors.Hand
-        btnCatatPembelian.FlatAppearance.BorderSize = 0
-        btnCatatPembelian.FlatStyle = FlatStyle.Flat
-        btnCatatPembelian.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
-        btnCatatPembelian.ForeColor = Color.White
-        btnCatatPembelian.Location = New Point(1226, 30)
-        btnCatatPembelian.Margin = New Padding(4, 4, 4, 4)
-        btnCatatPembelian.Name = "btnCatatPembelian"
-        btnCatatPembelian.Size = New Size(122, 41)
-        btnCatatPembelian.TabIndex = 6
-        btnCatatPembelian.Text = "+ Beli stok"
-        btnCatatPembelian.UseVisualStyleBackColor = False
-        ' 
-        ' btnKoreksiStok
-        ' 
-        btnKoreksiStok.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        btnKoreksiStok.BackColor = Color.White
-        btnKoreksiStok.Cursor = Cursors.Hand
-        btnKoreksiStok.FlatAppearance.BorderColor = Color.FromArgb(CByte(203), CByte(213), CByte(225))
-        btnKoreksiStok.FlatStyle = FlatStyle.Flat
-        btnKoreksiStok.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
-        btnKoreksiStok.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
-        btnKoreksiStok.Location = New Point(1344, 40)
-        btnKoreksiStok.Margin = New Padding(4, 5, 4, 5)
-        btnKoreksiStok.Name = "btnKoreksiStok"
-        btnKoreksiStok.Size = New Size(130, 41)
-        btnKoreksiStok.TabIndex = 5
-        btnKoreksiStok.Text = "Koreksi stok"
-        btnKoreksiStok.UseVisualStyleBackColor = False
-        ' 
-        ' btnRiwayatStok
-        ' 
-        btnRiwayatStok.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        btnRiwayatStok.BackColor = Color.White
-        btnRiwayatStok.Cursor = Cursors.Hand
-        btnRiwayatStok.FlatAppearance.BorderColor = Color.FromArgb(CByte(203), CByte(213), CByte(225))
-        btnRiwayatStok.FlatStyle = FlatStyle.Flat
-        btnRiwayatStok.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
-        btnRiwayatStok.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
-        btnRiwayatStok.Location = New Point(1179, 40)
-        btnRiwayatStok.Margin = New Padding(4, 5, 4, 5)
-        btnRiwayatStok.Name = "btnRiwayatStok"
-        btnRiwayatStok.Size = New Size(136, 41)
-        btnRiwayatStok.TabIndex = 4
-        btnRiwayatStok.Text = "Riwayat stok"
-        btnRiwayatStok.UseVisualStyleBackColor = False
+        flpAksiHeader.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        flpAksiHeader.AutoSize = True
+        flpAksiHeader.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        flpAksiHeader.BackColor = Color.Transparent
+        flpAksiHeader.Controls.Add(btnMasterBahan)
+        flpAksiHeader.Controls.Add(btnRiwayatStok)
+        flpAksiHeader.Controls.Add(btnKoreksiStok)
+        flpAksiHeader.Controls.Add(btnCatatPembelian)
+        flpAksiHeader.Location = New Point(903, 32)
+        flpAksiHeader.Margin = New Padding(3, 4, 3, 4)
+        flpAksiHeader.Name = "flpAksiHeader"
+        flpAksiHeader.Size = New Size(594, 56)
+        flpAksiHeader.TabIndex = 0
+        flpAksiHeader.WrapContents = False
         ' 
         ' btnMasterBahan
         ' 
-        btnMasterBahan.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         btnMasterBahan.BackColor = Color.White
         btnMasterBahan.Cursor = Cursors.Hand
         btnMasterBahan.FlatAppearance.BorderColor = Color.FromArgb(CByte(203), CByte(213), CByte(225))
         btnMasterBahan.FlatStyle = FlatStyle.Flat
         btnMasterBahan.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         btnMasterBahan.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
-        btnMasterBahan.Location = New Point(1003, 40)
-        btnMasterBahan.Margin = New Padding(4, 5, 4, 5)
+        btnMasterBahan.Location = New Point(0, 0)
+        btnMasterBahan.Margin = New Padding(0, 0, 9, 0)
         btnMasterBahan.Name = "btnMasterBahan"
-        btnMasterBahan.Size = New Size(144, 41)
-        btnMasterBahan.TabIndex = 3
+        btnMasterBahan.Size = New Size(151, 56)
+        btnMasterBahan.TabIndex = 0
         btnMasterBahan.Text = "+ Master bahan"
         btnMasterBahan.UseVisualStyleBackColor = False
+        ' 
+        ' btnRiwayatStok
+        ' 
+        btnRiwayatStok.BackColor = Color.White
+        btnRiwayatStok.Cursor = Cursors.Hand
+        btnRiwayatStok.FlatAppearance.BorderColor = Color.FromArgb(CByte(203), CByte(213), CByte(225))
+        btnRiwayatStok.FlatStyle = FlatStyle.Flat
+        btnRiwayatStok.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
+        btnRiwayatStok.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
+        btnRiwayatStok.Location = New Point(160, 0)
+        btnRiwayatStok.Margin = New Padding(0, 0, 9, 0)
+        btnRiwayatStok.Name = "btnRiwayatStok"
+        btnRiwayatStok.Size = New Size(139, 56)
+        btnRiwayatStok.TabIndex = 1
+        btnRiwayatStok.Text = "Riwayat stok"
+        btnRiwayatStok.UseVisualStyleBackColor = False
+        ' 
+        ' btnKoreksiStok
+        ' 
+        btnKoreksiStok.BackColor = Color.White
+        btnKoreksiStok.Cursor = Cursors.Hand
+        btnKoreksiStok.FlatAppearance.BorderColor = Color.FromArgb(CByte(203), CByte(213), CByte(225))
+        btnKoreksiStok.FlatStyle = FlatStyle.Flat
+        btnKoreksiStok.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
+        btnKoreksiStok.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
+        btnKoreksiStok.Location = New Point(308, 0)
+        btnKoreksiStok.Margin = New Padding(0, 0, 9, 0)
+        btnKoreksiStok.Name = "btnKoreksiStok"
+        btnKoreksiStok.Size = New Size(135, 56)
+        btnKoreksiStok.TabIndex = 2
+        btnKoreksiStok.Text = "Koreksi stok"
+        btnKoreksiStok.UseVisualStyleBackColor = False
+        ' 
+        ' btnCatatPembelian
+        ' 
+        btnCatatPembelian.BackColor = Color.FromArgb(CByte(14), CByte(107), CByte(134))
+        btnCatatPembelian.Cursor = Cursors.Hand
+        btnCatatPembelian.FlatAppearance.BorderSize = 0
+        btnCatatPembelian.FlatStyle = FlatStyle.Flat
+        btnCatatPembelian.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
+        btnCatatPembelian.ForeColor = Color.White
+        btnCatatPembelian.Location = New Point(452, 0)
+        btnCatatPembelian.Margin = New Padding(0)
+        btnCatatPembelian.Name = "btnCatatPembelian"
+        btnCatatPembelian.Size = New Size(142, 56)
+        btnCatatPembelian.TabIndex = 3
+        btnCatatPembelian.Text = "+ Beli stok"
+        btnCatatPembelian.UseVisualStyleBackColor = False
         ' 
         ' lblSubjudul
         ' 
         lblSubjudul.AutoSize = True
-        lblSubjudul.Font = New Font("Segoe UI", 9F)
+        lblSubjudul.Font = New Font("Segoe UI", 9.0F)
         lblSubjudul.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblSubjudul.Location = New Point(1, 80)
-        lblSubjudul.Margin = New Padding(4, 0, 4, 0)
+        lblSubjudul.Location = New Point(0, 83)
         lblSubjudul.Name = "lblSubjudul"
-        lblSubjudul.Size = New Size(331, 15)
-        lblSubjudul.TabIndex = 2
+        lblSubjudul.Size = New Size(413, 20)
+        lblSubjudul.TabIndex = 1
         lblSubjudul.Text = "Pantau saldo bahan, catat pembelian, dan koreksi selisih stok."
         ' 
         ' lblJudul
         ' 
         lblJudul.AutoSize = True
-        lblJudul.Font = New Font("Segoe UI", 16.5F, FontStyle.Bold)
+        lblJudul.Font = New Font("Segoe UI", 16.0F, FontStyle.Bold)
         lblJudul.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblJudul.Location = New Point(0, 31)
-        lblJudul.Margin = New Padding(4, 0, 4, 0)
+        lblJudul.Location = New Point(0, 32)
         lblJudul.Name = "lblJudul"
-        lblJudul.Size = New Size(128, 30)
-        lblJudul.TabIndex = 1
+        lblJudul.Size = New Size(160, 37)
+        lblJudul.TabIndex = 2
         lblJudul.Text = "Stok Bahan"
         ' 
         ' lblBreadcrumb
         ' 
         lblBreadcrumb.AutoSize = True
-        lblBreadcrumb.Font = New Font("Segoe UI", 8.25F)
+        lblBreadcrumb.Font = New Font("Segoe UI", 8.5F)
         lblBreadcrumb.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
         lblBreadcrumb.Location = New Point(0, 0)
-        lblBreadcrumb.Margin = New Padding(4, 0, 4, 0)
         lblBreadcrumb.Name = "lblBreadcrumb"
-        lblBreadcrumb.Size = New Size(89, 13)
-        lblBreadcrumb.TabIndex = 0
+        lblBreadcrumb.Size = New Size(115, 20)
+        lblBreadcrumb.TabIndex = 3
         lblBreadcrumb.Text = "Beranda  /  Stok"
         ' 
         ' StokAdmin
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1404, 661)
+        ClientSize = New Size(1561, 1024)
         Controls.Add(pnlUtama)
-        Margin = New Padding(4, 4, 4, 4)
+        Margin = New Padding(3, 4, 3, 4)
+        MinimumSize = New Size(1255, 851)
         Name = "StokAdmin"
         Text = "Stok Bahan — Laundry Admin"
         pnlUtama.ResumeLayout(False)
@@ -631,6 +662,7 @@ Partial Class StokAdmin
         CType(dgvStok, ComponentModel.ISupportInitialize).EndInit()
         pnlToolbarTabel.ResumeLayout(False)
         pnlToolbarTabel.PerformLayout()
+        flpFilter.ResumeLayout(False)
         pnlCariWrap.ResumeLayout(False)
         pnlCariWrap.PerformLayout()
         pnlDetailCard.ResumeLayout(False)
@@ -645,8 +677,8 @@ Partial Class StokAdmin
         pnlBannerMenipis.PerformLayout()
         pnlHeader.ResumeLayout(False)
         pnlHeader.PerformLayout()
+        flpAksiHeader.ResumeLayout(False)
         ResumeLayout(False)
-
     End Sub
 
     Friend WithEvents pnlUtama As Panel
@@ -654,6 +686,7 @@ Partial Class StokAdmin
     Friend WithEvents lblBreadcrumb As Label
     Friend WithEvents lblJudul As Label
     Friend WithEvents lblSubjudul As Label
+    Friend WithEvents flpAksiHeader As FlowLayoutPanel
     Friend WithEvents btnMasterBahan As Button
     Friend WithEvents btnRiwayatStok As Button
     Friend WithEvents btnKoreksiStok As Button
@@ -677,6 +710,7 @@ Partial Class StokAdmin
     Friend WithEvents pnlToolbarTabel As Panel
     Friend WithEvents pnlCariWrap As Panel
     Friend WithEvents txtCariBahan As TextBox
+    Friend WithEvents flpFilter As FlowLayoutPanel
     Friend WithEvents btnFilterSemua As Button
     Friend WithEvents btnFilterMenipis As Button
     Friend WithEvents btnFilterAman As Button
