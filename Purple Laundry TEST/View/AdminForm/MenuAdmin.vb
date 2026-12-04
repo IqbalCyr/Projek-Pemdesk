@@ -23,6 +23,16 @@ Public Class MenuAdmin
 
     ' --- Helper Muat Form Anak ke Panel Utama ---
     Private Sub TampilkanForm(frm As Form)
+        If pnlMainContent99.Controls.Contains(PelangganAdmin) Then
+            PelangganAdmin.TutupDetailInPage()
+        End If
+
+        For Each ctrl As Control In pnlMainContent99.Controls
+            If TypeOf ctrl Is PelangganDetailForm Then
+                ctrl.Dispose()
+            End If
+        Next
+
         pnlMainContent99.Controls.Clear()
         With frm
             .TopLevel = False
@@ -186,10 +196,7 @@ Public Class MenuAdmin
         TampilkanForm(PelangganAdmin)
     End Sub
 
-    Private Sub btnNavPengeluaran99_Click(sender As Object, e As EventArgs) Handles btnNavPengeluaran99.Click
-        SetMenuAktif(btnNavPengeluaran99)
-        TampilkanForm(Pengeluaran)
-    End Sub
+
 
     Private Sub btnNavLaporan99_Click(sender As Object, e As EventArgs) Handles btnNavLaporan99.Click
         SetMenuAktif(btnNavLaporan99)
@@ -205,18 +212,12 @@ Public Class MenuAdmin
 
     Private Sub btnSubKelolaUser99_Click(sender As Object, e As EventArgs) Handles btnSubKelolaUser99.Click
         SetMenuAktif(btnSubKelolaUser99)
-        ' TampilkanForm(KelolaUser)
+        TampilkanForm(KelolaUser)
     End Sub
 
-    Private Sub btnSubPengaturanToko99_Click(sender As Object, e As EventArgs) Handles btnSubPengaturanToko99.Click
-        SetMenuAktif(btnSubPengaturanToko99)
-        ' TampilkanForm(PengaturanToko)
-    End Sub
 
-    Private Sub btnSubLogAktivitas99_Click(sender As Object, e As EventArgs) Handles btnSubLogAktivitas99.Click
-        SetMenuAktif(btnSubLogAktivitas99)
-        ' TampilkanForm(LogAktivitas)
-    End Sub
+
+
 
     Private Sub btnNavKeluar99_Click(sender As Object, e As EventArgs) Handles btnNavKeluar99.Click
         If MessageBox.Show("Yakin ingin keluar dari akun?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then

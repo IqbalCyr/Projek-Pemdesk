@@ -91,7 +91,9 @@
     End Sub
 
     Private Sub btnKeluar_Click(sender As Object, e As EventArgs) Handles btnKeluar.Click
-
+        Me.Hide()
+        KasirAktif = Nothing
+        formlogin.Show()
     End Sub
 
     Private Sub Panel5_Paint(sender As Object, e As PaintEventArgs) Handles Panel5.Paint

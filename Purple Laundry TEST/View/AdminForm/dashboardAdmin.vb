@@ -553,4 +553,7 @@ Public Class DashboardAdmin
         posX += g.MeasureString(item.Teks, fontTeks).Width
     End Sub
 
+    Private Sub btnTambahStokDash99_Click(sender As Object, e As EventArgs) Handles btnTambahStokDash99.Click
+
+    End Sub
 End Class

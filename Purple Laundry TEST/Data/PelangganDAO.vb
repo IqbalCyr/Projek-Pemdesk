@@ -180,6 +180,66 @@ Public Class PelangganDAO
                                 MessageBoxButtons.OK, MessageBoxIcon.Error)
             End Try
         End Using
+        Return Nothing
+    End Function
+    Public Shared Function UbahStatusAktif(idPelanggan As Integer, aktif As Boolean) As Boolean
+        Dim sql As String = "UPDATE customers SET is_active = @aktif WHERE id_cust = @id;"
+        Using conn As New MySqlConnection(ConnectionString)
+            Using cmd As New MySqlCommand(sql, conn)
+                cmd.Parameters.AddWithValue("@aktif", If(aktif, 1, 0))
+                cmd.Parameters.AddWithValue("@id", idPelanggan)
+                conn.Open()
+                Return cmd.ExecuteNonQuery() > 0
+            End Using
+        End Using
+    End Function
+
+    Public Shared Function UpdatePelanggan(idPelanggan As Integer, nama As String, hp As String, alamat As String, catatan As String) As Boolean
+        Dim sql As String = "
+            UPDATE customers
+            SET nama = @nama,
+                hp = @hp,
+                alamat = @alamat
+            WHERE id_cust = @id;"
+        Using conn As New MySqlConnection(ConnectionString)
+            Using cmd As New MySqlCommand(sql, conn)
+                cmd.Parameters.AddWithValue("@nama", nama.Trim())
+                cmd.Parameters.AddWithValue("@hp", hp.Trim())
+                cmd.Parameters.AddWithValue("@alamat", If(String.IsNullOrWhiteSpace(alamat), CType(DBNull.Value, Object), alamat.Trim()))
+                cmd.Parameters.AddWithValue("@id", idPelanggan)
+                conn.Open()
+                Return cmd.ExecuteNonQuery() > 0
+            End Using
+        End Using
+    End Function
+
+    Public Shared Function AmbilRiwayatTransaksiPelanggan(idPelanggan As Integer) As DataTable
+        Dim dt As New DataTable()
+        Dim sql As String = "
+            SELECT
+                t.id_transaksi,
+                t.no_nota,
+                t.tanggal_trx,
+                COALESCE(l.nama_layanan, '-') AS layanan,
+                CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(t.qty AS CHAR))), ' ', COALESCE(l.unit, '')) AS jumlah_ket,
+                COALESCE(t.total_harga, 0) AS total_harga,
+                COALESCE(t.status_pembayaran, 'belum_lunas') AS status_bayar,
+                COALESCE(t.status, 'proses') AS status_order
+            FROM transaksi t
+            LEFT JOIN layanan l ON t.id_layanan = l.id_layanan
+            WHERE t.id_cust = @id
+            ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC;"
+
+        Using conn As New MySqlConnection(ConnectionString)
+            Using cmd As New MySqlCommand(sql, conn)
+                cmd.Parameters.AddWithValue("@id", idPelanggan)
+                conn.Open()
+                Using adapter As New MySqlDataAdapter(cmd)
+                    adapter.Fill(dt)
+                End Using
+            End Using
+        End Using
+        Return dt
     End Function
 
 End Class

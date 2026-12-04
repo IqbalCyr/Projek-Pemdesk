@@ -12,15 +12,16 @@
             KasirAktif = loggin(TextBox1.Text, TextBox2.Text)
 
         End If
-        Dim sesiKasir As Kasir = loggin(TextBox1.Text, TextBox2.Text)
-        If sesiKasir IsNot Nothing Then
-            KasirAktif = sesiKasir
-            MsgBox($"Selamat Datang kasir : {sesiKasir.Nama}")
-            Me.Hide()
-            'MenuUtama.Show()
-            MenuAdmin.Show()
-        End If
+        If KasirAktif IsNot Nothing Then
 
+            MsgBox($"Selamat Datang kasir : {KasirAktif.Nama}, {KasirAktif.Role}")
+            Me.Hide()
+            If KasirAktif.Role = "admin" Then
+                MenuAdmin.Show()
+            ElseIf KasirAktif.Role = "kasir" Then
+                MenuUtama.Show()
+            End If
+        End If
     End Sub
 
 
