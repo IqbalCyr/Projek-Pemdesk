@@ -21,6 +21,7 @@ Public Class PelangganAdmin
 
     Private Const TINGGI_BARIS_TARGET As Integer = 48
     Private Const MIN_BARIS_PER_HALAMAN As Integer = 6
+    Private _detailAktif As PelangganDetailForm
 
     Private Shared ReadOnly CultureID As New CultureInfo("id-ID")
     Private Shared ReadOnly UrutanFilterStatus As String() = {
@@ -278,14 +279,51 @@ Public Class PelangganAdmin
     Private Sub dgvPelanggan99_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvPelanggan99.CellClick
         If e.RowIndex < 0 OrElse e.ColumnIndex <> KOLOM_AKSI Then Return
 
-        Dim item As PelangganModel.PelangganItemModel = TryCast(dgvPelanggan99.Rows(e.RowIndex).Tag, PelangganModel.PelangganItemModel)
+        Dim item As PelangganModel.PelangganItemModel =
+            TryCast(dgvPelanggan99.Rows(e.RowIndex).Tag, PelangganModel.PelangganItemModel)
         If item Is Nothing Then Return
 
-        MessageBox.Show($"Pelanggan: {item.Nama}" & Environment.NewLine &
-                        $"Telepon: {item.Telepon}" & Environment.NewLine &
-                        $"Alamat: {item.Alamat}" & Environment.NewLine &
-                        $"Total Pesanan: {item.TotalPesanan}",
-                        "Detail Pelanggan", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        TampilkanDetailInPage(item)
+    End Sub
+    Private Sub TampilkanDetailInPage(item As PelangganModel.PelangganItemModel)
+        Dim host As Control = If(Me.Parent, CType(Me, Control))
+
+        TutupDetailInPage()
+
+        _detailAktif = New PelangganDetailForm(item) With {
+            .TopLevel = False,
+            .FormBorderStyle = FormBorderStyle.None,
+            .Dock = DockStyle.Fill
+        }
+
+        AddHandler _detailAktif.KembaliDiminta,
+            Sub()
+                TutupDetailInPage()
+                Me.Visible = True
+                MuatRingkasanKpi()
+                MuatDaftarPelanggan()
+            End Sub
+
+        AddHandler _detailAktif.DataPelangganBerubah,
+            Sub()
+                MuatRingkasanKpi()
+                MuatDaftarPelanggan()
+            End Sub
+
+        Me.Visible = False
+        host.Controls.Add(_detailAktif)
+        _detailAktif.BringToFront()
+        _detailAktif.Show()
+    End Sub
+    Public Sub TutupDetailInPage()
+        If _detailAktif Is Nothing Then Return
+        Dim host As Control = _detailAktif.Parent
+        If host IsNot Nothing Then
+            host.Controls.Remove(_detailAktif)
+        End If
+        _detailAktif.Dispose()
+        _detailAktif = Nothing
+        Me.Visible = True
     End Sub
 
     Private Sub dgvPelanggan99_Resize(sender As Object, e As EventArgs) Handles dgvPelanggan99.Resize
