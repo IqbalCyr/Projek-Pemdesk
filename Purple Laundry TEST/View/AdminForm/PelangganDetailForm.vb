@@ -36,6 +36,7 @@ Public Class PelangganDetailForm
 
     Private _pelanggan As PelangganModel.PelangganItemModel
     Private _semuaRiwayat As DataTable
+    Private _totalTagihan As Decimal
     Private _filterAktif As String = "Semua"
     Private _tombolFilterMap As New Dictionary(Of String, Button)()
 
@@ -161,6 +162,7 @@ Public Class PelangganDetailForm
             lblValTrxDet99.Text = $"{jumlahValid} Nota"
             lblKetTrxDet99.Text = If(jumlahValid > 0, "Akumulasi order masuk", "Belum ada order masuk")
             lblValBelanjaDet99.Text = Rupiah(totalBelanja)
+            _totalTagihan = totalTagihan
             lblValTagihanDet99.Text = Rupiah(totalTagihan)
             lblKetTagihanDet99.Text = If(totalTagihan > 0D, "Ada sisa tagihan belum lunas", "Tidak ada sisa tagihan")
 
@@ -284,7 +286,7 @@ Public Class PelangganDetailForm
 
     Private Sub btnWaDet99_Click(sender As Object, e As EventArgs) Handles btnWaDet99.Click
         If _pelanggan Is Nothing Then Return
-        Using dlg As New DialogKirimWhatsApp(_pelanggan)
+        Using dlg As New DialogKirimWhatsApp(_pelanggan, _totalTagihan)
             dlg.ShowDialog(Me.FindForm())
         End Using
     End Sub
@@ -381,4 +383,6 @@ Public Class PelangganDetailForm
             Case Else : Return stBayar
         End Select
     End Function
+
+
 End Class

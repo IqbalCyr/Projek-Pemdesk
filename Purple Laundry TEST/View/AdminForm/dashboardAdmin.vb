@@ -553,7 +553,29 @@ Public Class DashboardAdmin
         posX += g.MeasureString(item.Teks, fontTeks).Width
     End Sub
 
-    Private Sub btnTambahStokDash99_Click(sender As Object, e As EventArgs) Handles btnTambahStokDash99.Click
 
+    Private Sub btnLihatSemuaTrx99_Click(sender As Object, e As EventArgs) _
+        Handles btnLihatSemuaTrx99.Click, lblLinkLihatSemua99.Click
+
+        Try
+            Dim daftarTrx As List(Of transaksimodel.transaksimdl) = DashboardDAO.AmbilSemuaTransaksi()
+            Using frmTrx As New FormSemuaTransaksi(daftarTrx)
+                frmTrx.ShowDialog(Me.FindForm())
+            End Using
+        Catch ex As Exception
+            TampilkanErrorDb("daftar semua transaksi", ex)
+        End Try
+    End Sub
+
+    Private Sub btnTambahStokDash99_Click(sender As Object, e As EventArgs) Handles btnTambahStokDash99.Click
+        Dim menuAdmin As MenuAdmin = Nothing
+
+        If Parent IsNot Nothing Then
+            menuAdmin = TryCast(Parent.FindForm(), MenuAdmin)
+        End If
+
+        If menuAdmin IsNot Nothing Then
+            menuAdmin.BukaMenuStok()
+        End If
     End Sub
 End Class

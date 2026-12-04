@@ -6,6 +6,7 @@
     <RootNamespace>Purple_Laundry_TEST</RootNamespace>
     <StartupObject>Purple_Laundry_TEST.My.MyApplication</StartupObject>
     <UseWindowsForms>true</UseWindowsForms>
+	<ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <MyType>WindowsForms</MyType>
   </PropertyGroup>
 
