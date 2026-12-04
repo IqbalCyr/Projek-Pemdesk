@@ -103,7 +103,7 @@ Partial Class DashboardAdmin
         ' 
         tlpRootDash99.BackColor = Color.FromArgb(CByte(244), CByte(245), CByte(248))
         tlpRootDash99.ColumnCount = 1
-        tlpRootDash99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        tlpRootDash99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
         tlpRootDash99.Controls.Add(pnlHeaderDash99, 0, 0)
         tlpRootDash99.Controls.Add(tlpKpiRow99, 0, 1)
         tlpRootDash99.Controls.Add(tlpMidRow99, 0, 2)
@@ -114,10 +114,10 @@ Partial Class DashboardAdmin
         tlpRootDash99.Name = "tlpRootDash99"
         tlpRootDash99.Padding = New Padding(27, 24, 27, 32)
         tlpRootDash99.RowCount = 4
-        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 96.0F))
-        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 173.0F))
-        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 367.0F))
-        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 340.0F))
+        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 96F))
+        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 173F))
+        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 367F))
+        tlpRootDash99.RowStyles.Add(New RowStyle(SizeType.Absolute, 340F))
         tlpRootDash99.Size = New Size(1326, 1032)
         tlpRootDash99.TabIndex = 0
         ' 
@@ -204,7 +204,7 @@ Partial Class DashboardAdmin
         ' lblJudulDash99
         ' 
         lblJudulDash99.AutoSize = True
-        lblJudulDash99.Font = New Font("Segoe UI", 17.0F, FontStyle.Bold)
+        lblJudulDash99.Font = New Font("Segoe UI", 17F, FontStyle.Bold)
         lblJudulDash99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
         lblJudulDash99.Location = New Point(0, 5)
         lblJudulDash99.Name = "lblJudulDash99"
@@ -215,10 +215,10 @@ Partial Class DashboardAdmin
         ' tlpKpiRow99
         ' 
         tlpKpiRow99.ColumnCount = 4
-        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
+        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
         tlpKpiRow99.Controls.Add(pnlKpiPemasukan99, 0, 0)
         tlpKpiRow99.Controls.Add(pnlKpiPengeluaran99, 1, 0)
         tlpKpiRow99.Controls.Add(pnlKpiLaba99, 2, 0)
@@ -228,7 +228,7 @@ Partial Class DashboardAdmin
         tlpKpiRow99.Margin = New Padding(0, 0, 0, 19)
         tlpKpiRow99.Name = "tlpKpiRow99"
         tlpKpiRow99.RowCount = 1
-        tlpKpiRow99.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpKpiRow99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
         tlpKpiRow99.Size = New Size(1272, 154)
         tlpKpiRow99.TabIndex = 1
         ' 
@@ -249,7 +249,7 @@ Partial Class DashboardAdmin
         ' lblKetPemasukan99
         ' 
         lblKetPemasukan99.AutoSize = True
-        lblKetPemasukan99.Font = New Font("Segoe UI", 8.0F)
+        lblKetPemasukan99.Font = New Font("Segoe UI", 8F)
         lblKetPemasukan99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetPemasukan99.Location = New Point(18, 104)
         lblKetPemasukan99.Name = "lblKetPemasukan99"
@@ -296,7 +296,7 @@ Partial Class DashboardAdmin
         ' lblKetPengeluaran99
         ' 
         lblKetPengeluaran99.AutoSize = True
-        lblKetPengeluaran99.Font = New Font("Segoe UI", 8.0F)
+        lblKetPengeluaran99.Font = New Font("Segoe UI", 8F)
         lblKetPengeluaran99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetPengeluaran99.Location = New Point(18, 104)
         lblKetPengeluaran99.Name = "lblKetPengeluaran99"
@@ -343,7 +343,7 @@ Partial Class DashboardAdmin
         ' lblKetLaba99
         ' 
         lblKetLaba99.AutoSize = True
-        lblKetLaba99.Font = New Font("Segoe UI", 8.0F)
+        lblKetLaba99.Font = New Font("Segoe UI", 8F)
         lblKetLaba99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetLaba99.Location = New Point(18, 104)
         lblKetLaba99.Name = "lblKetLaba99"
@@ -390,7 +390,7 @@ Partial Class DashboardAdmin
         ' lblKetPesanan99
         ' 
         lblKetPesanan99.AutoSize = True
-        lblKetPesanan99.Font = New Font("Segoe UI", 8.0F)
+        lblKetPesanan99.Font = New Font("Segoe UI", 8F)
         lblKetPesanan99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblKetPesanan99.Location = New Point(18, 104)
         lblKetPesanan99.Name = "lblKetPesanan99"
@@ -423,8 +423,8 @@ Partial Class DashboardAdmin
         ' tlpMidRow99
         ' 
         tlpMidRow99.ColumnCount = 2
-        tlpMidRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 66.0F))
-        tlpMidRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 34.0F))
+        tlpMidRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 66F))
+        tlpMidRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 34F))
         tlpMidRow99.Controls.Add(pnlChartCard99, 0, 0)
         tlpMidRow99.Controls.Add(pnlStatusCard99, 1, 0)
         tlpMidRow99.Dock = DockStyle.Fill
@@ -432,7 +432,7 @@ Partial Class DashboardAdmin
         tlpMidRow99.Margin = New Padding(0, 0, 0, 19)
         tlpMidRow99.Name = "tlpMidRow99"
         tlpMidRow99.RowCount = 1
-        tlpMidRow99.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpMidRow99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
         tlpMidRow99.Size = New Size(1272, 348)
         tlpMidRow99.TabIndex = 2
         ' 
@@ -477,7 +477,7 @@ Partial Class DashboardAdmin
         ' lblSubChart99
         ' 
         lblSubChart99.AutoSize = True
-        lblSubChart99.Font = New Font("Segoe UI", 8.0F)
+        lblSubChart99.Font = New Font("Segoe UI", 8F)
         lblSubChart99.ForeColor = Color.FromArgb(CByte(145), CByte(150), CByte(165))
         lblSubChart99.Location = New Point(21, 47)
         lblSubChart99.Name = "lblSubChart99"
@@ -521,7 +521,7 @@ Partial Class DashboardAdmin
         btnLihatSemuaTrx99.BackColor = Color.White
         btnLihatSemuaTrx99.FlatAppearance.BorderColor = Color.FromArgb(CByte(220), CByte(224), CByte(232))
         btnLihatSemuaTrx99.FlatStyle = FlatStyle.Flat
-        btnLihatSemuaTrx99.Font = New Font("Segoe UI", 9.0F)
+        btnLihatSemuaTrx99.Font = New Font("Segoe UI", 9F)
         btnLihatSemuaTrx99.ForeColor = Color.FromArgb(CByte(45), CByte(50), CByte(65))
         btnLihatSemuaTrx99.Location = New Point(21, 275)
         btnLihatSemuaTrx99.Margin = New Padding(3, 4, 3, 4)
@@ -556,7 +556,7 @@ Partial Class DashboardAdmin
         ' 
         lblValDiambil99.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblValDiambil99.AutoSize = True
-        lblValDiambil99.Font = New Font("Segoe UI", 17.0F, FontStyle.Bold)
+        lblValDiambil99.Font = New Font("Segoe UI", 17F, FontStyle.Bold)
         lblValDiambil99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
         lblValDiambil99.Location = New Point(360, 87)
         lblValDiambil99.Name = "lblValDiambil99"
@@ -579,7 +579,7 @@ Partial Class DashboardAdmin
         ' lblValProses99
         ' 
         lblValProses99.AutoSize = True
-        lblValProses99.Font = New Font("Segoe UI", 17.0F, FontStyle.Bold)
+        lblValProses99.Font = New Font("Segoe UI", 17F, FontStyle.Bold)
         lblValProses99.ForeColor = Color.FromArgb(CByte(30), CByte(34), CByte(48))
         lblValProses99.Location = New Point(19, 87)
         lblValProses99.Name = "lblValProses99"
@@ -612,8 +612,8 @@ Partial Class DashboardAdmin
         ' tlpBotRow99
         ' 
         tlpBotRow99.ColumnCount = 2
-        tlpBotRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 66.0F))
-        tlpBotRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 34.0F))
+        tlpBotRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 66F))
+        tlpBotRow99.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 34F))
         tlpBotRow99.Controls.Add(pnlTabelCard99, 0, 0)
         tlpBotRow99.Controls.Add(pnlStokCard99, 1, 0)
         tlpBotRow99.Dock = DockStyle.Fill
@@ -621,7 +621,7 @@ Partial Class DashboardAdmin
         tlpBotRow99.Margin = New Padding(0)
         tlpBotRow99.Name = "tlpBotRow99"
         tlpBotRow99.RowCount = 1
-        tlpBotRow99.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        tlpBotRow99.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
         tlpBotRow99.Size = New Size(1272, 340)
         tlpBotRow99.TabIndex = 3
         ' 
@@ -654,42 +654,42 @@ Partial Class DashboardAdmin
         ' 
         ' colIdTrx99
         ' 
-        colIdTrx99.FillWeight = 75.0F
+        colIdTrx99.FillWeight = 75F
         colIdTrx99.HeaderText = "ID"
         colIdTrx99.MinimumWidth = 6
         colIdTrx99.Name = "colIdTrx99"
         ' 
         ' colPelanggan99
         ' 
-        colPelanggan99.FillWeight = 105.0F
+        colPelanggan99.FillWeight = 105F
         colPelanggan99.HeaderText = "Pelanggan"
         colPelanggan99.MinimumWidth = 6
         colPelanggan99.Name = "colPelanggan99"
         ' 
         ' colLayanan99
         ' 
-        colLayanan99.FillWeight = 135.0F
+        colLayanan99.FillWeight = 135F
         colLayanan99.HeaderText = "Layanan"
         colLayanan99.MinimumWidth = 6
         colLayanan99.Name = "colLayanan99"
         ' 
         ' colEstimasi99
         ' 
-        colEstimasi99.FillWeight = 95.0F
+        colEstimasi99.FillWeight = 95F
         colEstimasi99.HeaderText = "Estimasi selesai"
         colEstimasi99.MinimumWidth = 6
         colEstimasi99.Name = "colEstimasi99"
         ' 
         ' colTotal99
         ' 
-        colTotal99.FillWeight = 85.0F
+        colTotal99.FillWeight = 85F
         colTotal99.HeaderText = "Total"
         colTotal99.MinimumWidth = 6
         colTotal99.Name = "colTotal99"
         ' 
         ' colStatus99
         ' 
-        colStatus99.FillWeight = 95.0F
+        colStatus99.FillWeight = 95F
         colStatus99.HeaderText = "Status"
         colStatus99.MinimumWidth = 6
         colStatus99.Name = "colStatus99"
@@ -747,7 +747,7 @@ Partial Class DashboardAdmin
         btnTambahStokDash99.BackColor = Color.FromArgb(CByte(108), CByte(60), CByte(233))
         btnTambahStokDash99.FlatAppearance.BorderSize = 0
         btnTambahStokDash99.FlatStyle = FlatStyle.Flat
-        btnTambahStokDash99.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnTambahStokDash99.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnTambahStokDash99.ForeColor = Color.White
         btnTambahStokDash99.Location = New Point(21, 267)
         btnTambahStokDash99.Margin = New Padding(3, 4, 3, 4)
@@ -771,7 +771,7 @@ Partial Class DashboardAdmin
         ' 
         lblValStok399.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblValStok399.AutoSize = True
-        lblValStok399.Font = New Font("Segoe UI", 8.0F)
+        lblValStok399.Font = New Font("Segoe UI", 8F)
         lblValStok399.ForeColor = Color.FromArgb(CByte(140), CByte(145), CByte(160))
         lblValStok399.Location = New Point(310, 177)
         lblValStok399.Name = "lblValStok399"
@@ -804,7 +804,7 @@ Partial Class DashboardAdmin
         ' 
         lblValStok299.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblValStok299.AutoSize = True
-        lblValStok299.Font = New Font("Segoe UI", 8.0F)
+        lblValStok299.Font = New Font("Segoe UI", 8F)
         lblValStok299.ForeColor = Color.FromArgb(CByte(140), CByte(145), CByte(160))
         lblValStok299.Location = New Point(330, 121)
         lblValStok299.Name = "lblValStok299"
@@ -837,7 +837,7 @@ Partial Class DashboardAdmin
         ' 
         lblValStok199.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblValStok199.AutoSize = True
-        lblValStok199.Font = New Font("Segoe UI", 8.0F)
+        lblValStok199.Font = New Font("Segoe UI", 8F)
         lblValStok199.ForeColor = Color.FromArgb(CByte(140), CByte(145), CByte(160))
         lblValStok199.Location = New Point(332, 65)
         lblValStok199.Name = "lblValStok199"
@@ -860,7 +860,7 @@ Partial Class DashboardAdmin
         ' 
         lblBadgeStokCount99.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblBadgeStokCount99.BackColor = Color.FromArgb(CByte(254), CByte(243), CByte(199))
-        lblBadgeStokCount99.Font = New Font("Segoe UI", 8.0F, FontStyle.Bold)
+        lblBadgeStokCount99.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
         lblBadgeStokCount99.ForeColor = Color.FromArgb(CByte(180), CByte(115), CByte(20))
         lblBadgeStokCount99.Location = New Point(339, 20)
         lblBadgeStokCount99.Name = "lblBadgeStokCount99"
@@ -882,7 +882,7 @@ Partial Class DashboardAdmin
         ' 
         ' DashboardAdmin
         ' 
-        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
+        AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         AutoScroll = True
         BackColor = Color.FromArgb(CByte(244), CByte(245), CByte(248))

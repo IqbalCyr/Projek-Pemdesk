@@ -187,6 +187,10 @@ Public Class MenuAdmin
     End Sub
 
     Private Sub btnNavStok99_Click(sender As Object, e As EventArgs) Handles btnNavStok99.Click
+        BukaMenuStok()
+    End Sub
+
+    Public Sub BukaMenuStok()
         SetMenuAktif(btnNavStok99)
         TampilkanForm(StokAdmin)
     End Sub
