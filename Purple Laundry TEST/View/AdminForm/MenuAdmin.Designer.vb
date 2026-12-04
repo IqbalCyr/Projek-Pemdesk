@@ -36,6 +36,8 @@ Partial Class MenuAdmin
         lblUserRole99 = New Label()
         lblAppTitle99 = New Label()
         picAppLogo99 = New PictureBox()
+        btnSubPengaturanToko99 = New Button()
+        btnSubLogAktivitas99 = New Button()
         pnlTopBar99 = New Panel()
         lblCurrentDate99 = New Label()
         lblUserName99 = New Label()
@@ -92,7 +94,7 @@ Partial Class MenuAdmin
         btnNavDashboard99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
         btnNavDashboard99.FlatAppearance.BorderSize = 0
         btnNavDashboard99.FlatStyle = FlatStyle.Flat
-        btnNavDashboard99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavDashboard99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavDashboard99.ForeColor = Color.White
         btnNavDashboard99.Image = CType(resources.GetObject("btnNavDashboard99.Image"), Image)
         btnNavDashboard99.Location = New Point(0, 2)
@@ -123,7 +125,7 @@ Partial Class MenuAdmin
         btnNavLayanan99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
         btnNavLayanan99.FlatAppearance.BorderSize = 0
         btnNavLayanan99.FlatStyle = FlatStyle.Flat
-        btnNavLayanan99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavLayanan99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavLayanan99.ForeColor = Color.White
         btnNavLayanan99.Image = CType(resources.GetObject("btnNavLayanan99.Image"), Image)
         btnNavLayanan99.ImageAlign = ContentAlignment.MiddleLeft
@@ -143,7 +145,7 @@ Partial Class MenuAdmin
         btnNavStok99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
         btnNavStok99.FlatAppearance.BorderSize = 0
         btnNavStok99.FlatStyle = FlatStyle.Flat
-        btnNavStok99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavStok99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavStok99.ForeColor = Color.White
         btnNavStok99.Image = CType(resources.GetObject("btnNavStok99.Image"), Image)
         btnNavStok99.Location = New Point(0, 107)
@@ -162,7 +164,7 @@ Partial Class MenuAdmin
         btnNavPelanggan99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
         btnNavPelanggan99.FlatAppearance.BorderSize = 0
         btnNavPelanggan99.FlatStyle = FlatStyle.Flat
-        btnNavPelanggan99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavPelanggan99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavPelanggan99.ForeColor = Color.White
         btnNavPelanggan99.Image = CType(resources.GetObject("btnNavPelanggan99.Image"), Image)
         btnNavPelanggan99.Location = New Point(0, 145)
@@ -193,10 +195,10 @@ Partial Class MenuAdmin
         btnNavLaporan99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
         btnNavLaporan99.FlatAppearance.BorderSize = 0
         btnNavLaporan99.FlatStyle = FlatStyle.Flat
-        btnNavLaporan99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavLaporan99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavLaporan99.ForeColor = Color.White
         btnNavLaporan99.Image = CType(resources.GetObject("btnNavLaporan99.Image"), Image)
-        btnNavLaporan99.Location = New Point(0, 276)
+        btnNavLaporan99.Location = New Point(0, 281)
         btnNavLaporan99.Margin = New Padding(0, 2, 0, 2)
         btnNavLaporan99.Name = "btnNavLaporan99"
         btnNavLaporan99.Padding = New Padding(12, 0, 7, 0)
@@ -211,7 +213,7 @@ Partial Class MenuAdmin
         ' 
         lblCatPengaturan99.Font = New Font("Calibri", 8.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblCatPengaturan99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
-        lblCatPengaturan99.Location = New Point(14, 338)
+        lblCatPengaturan99.Location = New Point(14, 342)
         lblCatPengaturan99.Margin = New Padding(14, 14, 0, 4)
         lblCatPengaturan99.Name = "lblCatPengaturan99"
         lblCatPengaturan99.Size = New Size(186, 14)
@@ -224,9 +226,9 @@ Partial Class MenuAdmin
         btnNavPengaturan99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
         btnNavPengaturan99.FlatAppearance.BorderSize = 0
         btnNavPengaturan99.FlatStyle = FlatStyle.Flat
-        btnNavPengaturan99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavPengaturan99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavPengaturan99.ForeColor = Color.White
-        btnNavPengaturan99.Location = New Point(0, 362)
+        btnNavPengaturan99.Location = New Point(0, 367)
         btnNavPengaturan99.Margin = New Padding(0, 2, 0, 2)
         btnNavPengaturan99.Name = "btnNavPengaturan99"
         btnNavPengaturan99.Padding = New Padding(12, 0, 7, 0)
@@ -241,7 +243,7 @@ Partial Class MenuAdmin
         ' 
         pnlSubPengaturan99.BackColor = Color.FromArgb(CByte(10), CByte(92), CByte(96))
         pnlSubPengaturan99.Controls.Add(btnSubKelolaUser99)
-        pnlSubPengaturan99.Location = New Point(0, 410)
+        pnlSubPengaturan99.Location = New Point(0, 414)
         pnlSubPengaturan99.Margin = New Padding(0, 0, 0, 8)
         pnlSubPengaturan99.Name = "pnlSubPengaturan99"
         pnlSubPengaturan99.Size = New Size(198, 81)
@@ -270,7 +272,7 @@ Partial Class MenuAdmin
         btnNavKeluar99.Dock = DockStyle.Bottom
         btnNavKeluar99.FlatAppearance.BorderSize = 0
         btnNavKeluar99.FlatStyle = FlatStyle.Flat
-        btnNavKeluar99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavKeluar99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavKeluar99.ForeColor = Color.White
         btnNavKeluar99.Image = CType(resources.GetObject("btnNavKeluar99.Image"), Image)
         btnNavKeluar99.Location = New Point(10, 598)
@@ -299,7 +301,7 @@ Partial Class MenuAdmin
         ' lblUserRole99
         ' 
         lblUserRole99.AutoSize = True
-        lblUserRole99.Font = New Font("Georgia", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblUserRole99.Font = New Font("Georgia", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         lblUserRole99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
         lblUserRole99.Location = New Point(98, 64)
         lblUserRole99.Name = "lblUserRole99"
@@ -329,6 +331,40 @@ Partial Class MenuAdmin
         picAppLogo99.TabIndex = 1
         picAppLogo99.TabStop = False
         ' 
+        ' btnSubPengaturanToko99
+        ' 
+        btnSubPengaturanToko99.BackColor = Color.FromArgb(CByte(10), CByte(92), CByte(96))
+        btnSubPengaturanToko99.FlatAppearance.BorderSize = 0
+        btnSubPengaturanToko99.FlatStyle = FlatStyle.Flat
+        btnSubPengaturanToko99.Font = New Font("Calibri", 10.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnSubPengaturanToko99.ForeColor = Color.FromArgb(CByte(235), CByte(248), CByte(248))
+        btnSubPengaturanToko99.Location = New Point(0, 27)
+        btnSubPengaturanToko99.Margin = New Padding(3, 2, 3, 2)
+        btnSubPengaturanToko99.Name = "btnSubPengaturanToko99"
+        btnSubPengaturanToko99.Padding = New Padding(28, 0, 7, 0)
+        btnSubPengaturanToko99.Size = New Size(198, 27)
+        btnSubPengaturanToko99.TabIndex = 1
+        btnSubPengaturanToko99.Text = "•  Pengaturan Toko"
+        btnSubPengaturanToko99.TextAlign = ContentAlignment.MiddleLeft
+        btnSubPengaturanToko99.UseVisualStyleBackColor = False
+        ' 
+        ' btnSubLogAktivitas99
+        ' 
+        btnSubLogAktivitas99.BackColor = Color.FromArgb(CByte(10), CByte(92), CByte(96))
+        btnSubLogAktivitas99.FlatAppearance.BorderSize = 0
+        btnSubLogAktivitas99.FlatStyle = FlatStyle.Flat
+        btnSubLogAktivitas99.Font = New Font("Calibri", 10.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnSubLogAktivitas99.ForeColor = Color.FromArgb(CByte(235), CByte(248), CByte(248))
+        btnSubLogAktivitas99.Location = New Point(0, 54)
+        btnSubLogAktivitas99.Margin = New Padding(3, 2, 3, 2)
+        btnSubLogAktivitas99.Name = "btnSubLogAktivitas99"
+        btnSubLogAktivitas99.Padding = New Padding(28, 0, 7, 0)
+        btnSubLogAktivitas99.Size = New Size(198, 27)
+        btnSubLogAktivitas99.TabIndex = 2
+        btnSubLogAktivitas99.Text = "•  Log Aktivitas"
+        btnSubLogAktivitas99.TextAlign = ContentAlignment.MiddleLeft
+        btnSubLogAktivitas99.UseVisualStyleBackColor = False
+        ' 
         ' pnlTopBar99
         ' 
         pnlTopBar99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
@@ -347,7 +383,7 @@ Partial Class MenuAdmin
         ' 
         lblCurrentDate99.AutoSize = True
         lblCurrentDate99.Dock = DockStyle.Bottom
-        lblCurrentDate99.Font = New Font("Calibri", 15F)
+        lblCurrentDate99.Font = New Font("Calibri", 15.0F)
         lblCurrentDate99.ForeColor = Color.White
         lblCurrentDate99.Location = New Point(0, 13)
         lblCurrentDate99.Name = "lblCurrentDate99"
@@ -360,7 +396,7 @@ Partial Class MenuAdmin
         ' 
         lblUserName99.AutoSize = True
         lblUserName99.Dock = DockStyle.Right
-        lblUserName99.Font = New Font("Calibri", 20F, FontStyle.Bold)
+        lblUserName99.Font = New Font("Calibri", 20.0F, FontStyle.Bold)
         lblUserName99.ForeColor = Color.White
         lblUserName99.Location = New Point(1032, 0)
         lblUserName99.Name = "lblUserName99"
@@ -395,7 +431,7 @@ Partial Class MenuAdmin
         ' 
         ' MenuAdmin
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(245), CByte(247), CByte(250))
         ClientSize = New Size(1404, 661)
@@ -436,6 +472,8 @@ Partial Class MenuAdmin
     Friend WithEvents btnNavPengaturan99 As Button
     Friend WithEvents pnlSubPengaturan99 As Panel
     Friend WithEvents btnSubKelolaUser99 As Button
+    Friend WithEvents btnSubPengaturanToko99 As Button
+    Friend WithEvents btnSubLogAktivitas99 As Button
     Friend WithEvents btnNavKeluar99 As Button
     Friend WithEvents pnlTopBar99 As Panel
     Friend WithEvents lblUserName99 As Label
