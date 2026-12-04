@@ -309,7 +309,7 @@ Partial Class MenuAdmin
         lblAppTitle99.AutoSize = True
         lblAppTitle99.Font = New Font("Georgia", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblAppTitle99.ForeColor = Color.White
-        lblAppTitle99.Location = New Point(112, 55)
+        lblAppTitle99.Location = New Point(90, 55)
         lblAppTitle99.Name = "lblAppTitle99"
         lblAppTitle99.Size = New Size(166, 18)
         lblAppTitle99.TabIndex = 1
@@ -318,9 +318,9 @@ Partial Class MenuAdmin
         ' picAppLogo99
         ' 
         picAppLogo99.Image = CType(resources.GetObject("picAppLogo99.Image"), Image)
-        picAppLogo99.Location = New Point(8, 43)
+        picAppLogo99.Location = New Point(3, 43)
         picAppLogo99.Name = "picAppLogo99"
-        picAppLogo99.Size = New Size(94, 84)
+        picAppLogo99.Size = New Size(84, 85)
         picAppLogo99.SizeMode = PictureBoxSizeMode.StretchImage
         picAppLogo99.TabIndex = 1
         picAppLogo99.TabStop = False

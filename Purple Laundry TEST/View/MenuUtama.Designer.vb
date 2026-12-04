@@ -1,9 +1,8 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class MenuUtama
     Inherits System.Windows.Forms.Form
 
-    'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -14,348 +13,383 @@ Partial Class MenuUtama
         End Try
     End Sub
 
-    'Required by the Windows Form Designer
     Private components As System.ComponentModel.IContainer
 
-    'NOTE: The following procedure is required by the Windows Form Designer
-    'It can be modified using the Windows Form Designer.  
-    'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(MenuUtama))
-        Panel1 = New Panel()
-        Btn_Stok = New Button()
-        btnKeluar = New Button()
-        btnPengeluaran = New Button()
-        btnLaporan = New Button()
-        btnTransaksi = New Button()
-        btnCustomer = New Button()
-        btnDashboard = New Button()
-        Panel4 = New Panel()
-        Panel3 = New Panel()
-        Panel2 = New Panel()
-        Label2 = New Label()
-        Label1 = New Label()
-        PictureBox1 = New PictureBox()
-        Panel5 = New Panel()
-        Label4 = New Label()
-        Label3 = New Label()
-        PictureBox2 = New PictureBox()
-        Panel6 = New Panel()
-        Panel1.SuspendLayout()
-        Panel2.SuspendLayout()
-        CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
-        Panel5.SuspendLayout()
-        CType(PictureBox2, ComponentModel.ISupportInitialize).BeginInit()
+        pnlSidebar99 = New Panel()
+        pnlNavContainer99 = New FlowLayoutPanel()
+        btnNavDashboard99 = New Button()
+        lblCatMaster99 = New Label()
+        btnNavTransaksi = New Button()
+        btnNavStok99 = New Button()
+        btnNavPelanggan99 = New Button()
+        lblCatKeuangan99 = New Label()
+        btnNavLaporan99 = New Button()
+        btnNavKeluar99 = New Button()
+        pnlBrand99 = New Panel()
+        lblUserRole99 = New Label()
+        lblAppTitle99 = New Label()
+        picAppLogo99 = New PictureBox()
+        btnSubPengaturanToko99 = New Button()
+        btnSubLogAktivitas99 = New Button()
+        pnlTopBar99 = New Panel()
+        lblCurrentDate99 = New Label()
+        lblUserName99 = New Label()
+        picUserProfile99 = New PictureBox()
+        pnlMainContent99 = New Panel()
+        pnlSidebar99.SuspendLayout()
+        pnlNavContainer99.SuspendLayout()
+        pnlBrand99.SuspendLayout()
+        CType(picAppLogo99, ComponentModel.ISupportInitialize).BeginInit()
+        pnlTopBar99.SuspendLayout()
+        CType(picUserProfile99, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
-        ' Panel1
+        ' pnlSidebar99
         ' 
-        Panel1.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
-        Panel1.Controls.Add(Btn_Stok)
-        Panel1.Controls.Add(btnKeluar)
-        Panel1.Controls.Add(btnPengeluaran)
-        Panel1.Controls.Add(btnLaporan)
-        Panel1.Controls.Add(btnTransaksi)
-        Panel1.Controls.Add(btnCustomer)
-        Panel1.Controls.Add(btnDashboard)
-        Panel1.Controls.Add(Panel4)
-        Panel1.Controls.Add(Panel3)
-        Panel1.Controls.Add(Panel2)
-        Panel1.Dock = DockStyle.Left
-        Panel1.Location = New Point(0, 0)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(240, 661)
-        Panel1.TabIndex = 0
+        pnlSidebar99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        pnlSidebar99.Controls.Add(pnlNavContainer99)
+        pnlSidebar99.Controls.Add(btnNavKeluar99)
+        pnlSidebar99.Controls.Add(pnlBrand99)
+        pnlSidebar99.Dock = DockStyle.Left
+        pnlSidebar99.Location = New Point(0, 0)
+        pnlSidebar99.Name = "pnlSidebar99"
+        pnlSidebar99.Padding = New Padding(11, 0, 11, 12)
+        pnlSidebar99.Size = New Size(274, 881)
+        pnlSidebar99.TabIndex = 0
         ' 
-        ' Btn_Stok
+        ' pnlNavContainer99
         ' 
-        Btn_Stok.Dock = DockStyle.Top
-        Btn_Stok.FlatAppearance.BorderSize = 0
-        Btn_Stok.FlatStyle = FlatStyle.Flat
-        Btn_Stok.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Btn_Stok.ForeColor = Color.White
-        Btn_Stok.Image = CType(resources.GetObject("Btn_Stok.Image"), Image)
-        Btn_Stok.Location = New Point(24, 461)
-        Btn_Stok.Margin = New Padding(3, 2, 3, 2)
-        Btn_Stok.Name = "Btn_Stok"
-        Btn_Stok.Padding = New Padding(18, 0, 0, 0)
-        Btn_Stok.Size = New Size(189, 49)
-        Btn_Stok.TabIndex = 7
-        Btn_Stok.Text = " Stok"
-        Btn_Stok.TextAlign = ContentAlignment.MiddleLeft
-        Btn_Stok.TextImageRelation = TextImageRelation.ImageBeforeText
-        Btn_Stok.UseVisualStyleBackColor = True
+        pnlNavContainer99.AutoScroll = True
+        pnlNavContainer99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        pnlNavContainer99.Controls.Add(btnNavDashboard99)
+        pnlNavContainer99.Controls.Add(lblCatMaster99)
+        pnlNavContainer99.Controls.Add(btnNavTransaksi)
+        pnlNavContainer99.Controls.Add(btnNavStok99)
+        pnlNavContainer99.Controls.Add(btnNavPelanggan99)
+        pnlNavContainer99.Controls.Add(lblCatKeuangan99)
+        pnlNavContainer99.Controls.Add(btnNavLaporan99)
+        pnlNavContainer99.Dock = DockStyle.Fill
+        pnlNavContainer99.FlowDirection = FlowDirection.TopDown
+        pnlNavContainer99.Location = New Point(11, 181)
+        pnlNavContainer99.Name = "pnlNavContainer99"
+        pnlNavContainer99.Size = New Size(252, 616)
+        pnlNavContainer99.TabIndex = 2
+        pnlNavContainer99.WrapContents = False
         ' 
-        ' btnKeluar
+        ' btnNavDashboard99
         ' 
-        btnKeluar.Dock = DockStyle.Bottom
-        btnKeluar.FlatAppearance.BorderSize = 0
-        btnKeluar.FlatStyle = FlatStyle.Flat
-        btnKeluar.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnKeluar.ForeColor = Color.White
-        btnKeluar.Image = CType(resources.GetObject("btnKeluar.Image"), Image)
-        btnKeluar.Location = New Point(24, 587)
-        btnKeluar.Name = "btnKeluar"
-        btnKeluar.Padding = New Padding(20, 0, 0, 0)
-        btnKeluar.Size = New Size(189, 74)
-        btnKeluar.TabIndex = 6
-        btnKeluar.Text = "  Keluar"
-        btnKeluar.TextAlign = ContentAlignment.MiddleLeft
-        btnKeluar.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnKeluar.UseVisualStyleBackColor = True
+        btnNavDashboard99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        btnNavDashboard99.FlatAppearance.BorderSize = 0
+        btnNavDashboard99.FlatStyle = FlatStyle.Flat
+        btnNavDashboard99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavDashboard99.ForeColor = Color.White
+        btnNavDashboard99.Location = New Point(0, 3)
+        btnNavDashboard99.Margin = New Padding(0, 3, 0, 3)
+        btnNavDashboard99.Name = "btnNavDashboard99"
+        btnNavDashboard99.Padding = New Padding(14, 0, 8, 0)
+        btnNavDashboard99.Size = New Size(226, 48)
+        btnNavDashboard99.TabIndex = 1
+        btnNavDashboard99.Text = "  Dashboard"
+        btnNavDashboard99.TextAlign = ContentAlignment.MiddleLeft
+        btnNavDashboard99.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnNavDashboard99.UseVisualStyleBackColor = False
         ' 
-        ' btnPengeluaran
+        ' lblCatMaster99
         ' 
-        btnPengeluaran.Dock = DockStyle.Top
-        btnPengeluaran.FlatAppearance.BorderSize = 0
-        btnPengeluaran.FlatStyle = FlatStyle.Flat
-        btnPengeluaran.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnPengeluaran.ForeColor = Color.White
-        btnPengeluaran.Image = CType(resources.GetObject("btnPengeluaran.Image"), Image)
-        btnPengeluaran.Location = New Point(24, 396)
-        btnPengeluaran.Name = "btnPengeluaran"
-        btnPengeluaran.Padding = New Padding(20, 0, 0, 0)
-        btnPengeluaran.Size = New Size(189, 65)
-        btnPengeluaran.TabIndex = 5
-        btnPengeluaran.Text = " Pengeluaran"
-        btnPengeluaran.TextAlign = ContentAlignment.MiddleLeft
-        btnPengeluaran.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnPengeluaran.UseVisualStyleBackColor = True
+        lblCatMaster99.Font = New Font("Calibri", 8.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblCatMaster99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
+        lblCatMaster99.Location = New Point(14, 67)
+        lblCatMaster99.Margin = New Padding(14, 13, 0, 4)
+        lblCatMaster99.Name = "lblCatMaster99"
+        lblCatMaster99.Size = New Size(213, 19)
+        lblCatMaster99.TabIndex = 101
+        lblCatMaster99.Text = "OPERASIONAL"
+        lblCatMaster99.TextAlign = ContentAlignment.MiddleLeft
         ' 
-        ' btnLaporan
+        ' btnNavTransaksi
         ' 
-        btnLaporan.Dock = DockStyle.Top
-        btnLaporan.FlatAppearance.BorderSize = 0
-        btnLaporan.FlatStyle = FlatStyle.Flat
-        btnLaporan.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnLaporan.ForeColor = Color.White
-        btnLaporan.Image = CType(resources.GetObject("btnLaporan.Image"), Image)
-        btnLaporan.Location = New Point(24, 331)
-        btnLaporan.Name = "btnLaporan"
-        btnLaporan.Padding = New Padding(20, 0, 0, 0)
-        btnLaporan.Size = New Size(189, 65)
-        btnLaporan.TabIndex = 4
-        btnLaporan.Text = "  Laporan"
-        btnLaporan.TextAlign = ContentAlignment.MiddleLeft
-        btnLaporan.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnLaporan.UseVisualStyleBackColor = True
+        btnNavTransaksi.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        btnNavTransaksi.FlatAppearance.BorderSize = 0
+        btnNavTransaksi.FlatStyle = FlatStyle.Flat
+        btnNavTransaksi.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavTransaksi.ForeColor = Color.White
+        btnNavTransaksi.ImageAlign = ContentAlignment.MiddleLeft
+        btnNavTransaksi.Location = New Point(0, 93)
+        btnNavTransaksi.Margin = New Padding(0, 3, 0, 3)
+        btnNavTransaksi.Name = "btnNavTransaksi"
+        btnNavTransaksi.Padding = New Padding(14, 0, 8, 0)
+        btnNavTransaksi.Size = New Size(226, 45)
+        btnNavTransaksi.TabIndex = 2
+        btnNavTransaksi.Text = "Transaksi"
+        btnNavTransaksi.TextAlign = ContentAlignment.MiddleLeft
+        btnNavTransaksi.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnNavTransaksi.UseVisualStyleBackColor = False
         ' 
-        ' btnTransaksi
+        ' btnNavStok99
         ' 
-        btnTransaksi.Dock = DockStyle.Top
-        btnTransaksi.FlatAppearance.BorderSize = 0
-        btnTransaksi.FlatStyle = FlatStyle.Flat
-        btnTransaksi.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnTransaksi.ForeColor = Color.White
-        btnTransaksi.Image = CType(resources.GetObject("btnTransaksi.Image"), Image)
-        btnTransaksi.Location = New Point(24, 266)
-        btnTransaksi.Name = "btnTransaksi"
-        btnTransaksi.Padding = New Padding(20, 0, 0, 0)
-        btnTransaksi.Size = New Size(189, 65)
-        btnTransaksi.TabIndex = 3
-        btnTransaksi.Text = "  Transaksi"
-        btnTransaksi.TextAlign = ContentAlignment.MiddleLeft
-        btnTransaksi.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnTransaksi.UseVisualStyleBackColor = True
+        btnNavStok99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        btnNavStok99.FlatAppearance.BorderSize = 0
+        btnNavStok99.FlatStyle = FlatStyle.Flat
+        btnNavStok99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavStok99.ForeColor = Color.White
+        btnNavStok99.Location = New Point(0, 144)
+        btnNavStok99.Margin = New Padding(0, 3, 0, 3)
+        btnNavStok99.Name = "btnNavStok99"
+        btnNavStok99.Padding = New Padding(14, 0, 8, 0)
+        btnNavStok99.Size = New Size(226, 45)
+        btnNavStok99.TabIndex = 3
+        btnNavStok99.Text = "  Stok  Bahan"
+        btnNavStok99.TextAlign = ContentAlignment.MiddleLeft
+        btnNavStok99.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnNavStok99.UseVisualStyleBackColor = False
         ' 
-        ' btnCustomer
+        ' btnNavPelanggan99
         ' 
-        btnCustomer.Dock = DockStyle.Top
-        btnCustomer.FlatAppearance.BorderSize = 0
-        btnCustomer.FlatStyle = FlatStyle.Flat
-        btnCustomer.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnCustomer.ForeColor = Color.White
-        btnCustomer.Image = CType(resources.GetObject("btnCustomer.Image"), Image)
-        btnCustomer.Location = New Point(24, 201)
-        btnCustomer.Name = "btnCustomer"
-        btnCustomer.Padding = New Padding(20, 0, 0, 0)
-        btnCustomer.Size = New Size(189, 65)
-        btnCustomer.TabIndex = 2
-        btnCustomer.Text = "  Pelanggan"
-        btnCustomer.TextAlign = ContentAlignment.MiddleLeft
-        btnCustomer.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnCustomer.UseVisualStyleBackColor = True
+        btnNavPelanggan99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        btnNavPelanggan99.FlatAppearance.BorderSize = 0
+        btnNavPelanggan99.FlatStyle = FlatStyle.Flat
+        btnNavPelanggan99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavPelanggan99.ForeColor = Color.White
+        btnNavPelanggan99.Location = New Point(0, 195)
+        btnNavPelanggan99.Margin = New Padding(0, 3, 0, 3)
+        btnNavPelanggan99.Name = "btnNavPelanggan99"
+        btnNavPelanggan99.Padding = New Padding(14, 0, 8, 0)
+        btnNavPelanggan99.Size = New Size(226, 45)
+        btnNavPelanggan99.TabIndex = 4
+        btnNavPelanggan99.Text = "  Pelanggan"
+        btnNavPelanggan99.TextAlign = ContentAlignment.MiddleLeft
+        btnNavPelanggan99.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnNavPelanggan99.UseVisualStyleBackColor = False
         ' 
-        ' btnDashboard
+        ' lblCatKeuangan99
         ' 
-        btnDashboard.Dock = DockStyle.Top
-        btnDashboard.FlatAppearance.BorderSize = 0
-        btnDashboard.FlatStyle = FlatStyle.Flat
-        btnDashboard.Font = New Font("Calibri", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnDashboard.ForeColor = Color.White
-        btnDashboard.Image = CType(resources.GetObject("btnDashboard.Image"), Image)
-        btnDashboard.Location = New Point(24, 136)
-        btnDashboard.Name = "btnDashboard"
-        btnDashboard.Padding = New Padding(20, 0, 0, 0)
-        btnDashboard.Size = New Size(189, 65)
-        btnDashboard.TabIndex = 1
-        btnDashboard.Text = "  Dashboard"
-        btnDashboard.TextAlign = ContentAlignment.MiddleLeft
-        btnDashboard.TextImageRelation = TextImageRelation.ImageBeforeText
-        btnDashboard.UseVisualStyleBackColor = True
+        lblCatKeuangan99.Font = New Font("Calibri", 8.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblCatKeuangan99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
+        lblCatKeuangan99.Location = New Point(14, 256)
+        lblCatKeuangan99.Margin = New Padding(14, 13, 0, 4)
+        lblCatKeuangan99.Name = "lblCatKeuangan99"
+        lblCatKeuangan99.Size = New Size(213, 19)
+        lblCatKeuangan99.TabIndex = 102
+        lblCatKeuangan99.Text = "REKAP"
+        lblCatKeuangan99.TextAlign = ContentAlignment.MiddleLeft
         ' 
-        ' Panel4
+        ' btnNavLaporan99
         ' 
-        Panel4.Dock = DockStyle.Right
-        Panel4.Location = New Point(213, 136)
-        Panel4.Name = "Panel4"
-        Panel4.Size = New Size(27, 525)
-        Panel4.TabIndex = 1
+        btnNavLaporan99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        btnNavLaporan99.FlatAppearance.BorderSize = 0
+        btnNavLaporan99.FlatStyle = FlatStyle.Flat
+        btnNavLaporan99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavLaporan99.ForeColor = Color.White
+        btnNavLaporan99.Location = New Point(0, 282)
+        btnNavLaporan99.Margin = New Padding(0, 3, 0, 3)
+        btnNavLaporan99.Name = "btnNavLaporan99"
+        btnNavLaporan99.Padding = New Padding(14, 0, 8, 0)
+        btnNavLaporan99.Size = New Size(226, 45)
+        btnNavLaporan99.TabIndex = 6
+        btnNavLaporan99.Text = "  Laporan"
+        btnNavLaporan99.TextAlign = ContentAlignment.MiddleLeft
+        btnNavLaporan99.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnNavLaporan99.UseVisualStyleBackColor = False
         ' 
-        ' Panel3
+        ' btnNavKeluar99
         ' 
-        Panel3.Dock = DockStyle.Left
-        Panel3.Location = New Point(0, 136)
-        Panel3.Name = "Panel3"
-        Panel3.Size = New Size(24, 525)
-        Panel3.TabIndex = 1
+        btnNavKeluar99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        btnNavKeluar99.Dock = DockStyle.Bottom
+        btnNavKeluar99.FlatAppearance.BorderSize = 0
+        btnNavKeluar99.FlatStyle = FlatStyle.Flat
+        btnNavKeluar99.Font = New Font("Calibri", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnNavKeluar99.ForeColor = Color.White
+        btnNavKeluar99.Location = New Point(11, 797)
+        btnNavKeluar99.Name = "btnNavKeluar99"
+        btnNavKeluar99.Padding = New Padding(14, 0, 0, 0)
+        btnNavKeluar99.Size = New Size(252, 72)
+        btnNavKeluar99.TabIndex = 9
+        btnNavKeluar99.Text = "  Keluar"
+        btnNavKeluar99.TextAlign = ContentAlignment.MiddleLeft
+        btnNavKeluar99.TextImageRelation = TextImageRelation.ImageBeforeText
+        btnNavKeluar99.UseVisualStyleBackColor = False
         ' 
-        ' Panel2
+        ' pnlBrand99
         ' 
-        Panel2.Controls.Add(Label2)
-        Panel2.Controls.Add(Label1)
-        Panel2.Controls.Add(PictureBox1)
-        Panel2.Dock = DockStyle.Top
-        Panel2.Location = New Point(0, 0)
-        Panel2.Name = "Panel2"
-        Panel2.Size = New Size(240, 136)
-        Panel2.TabIndex = 1
+        pnlBrand99.Controls.Add(lblUserRole99)
+        pnlBrand99.Controls.Add(lblAppTitle99)
+        pnlBrand99.Controls.Add(picAppLogo99)
+        pnlBrand99.Dock = DockStyle.Top
+        pnlBrand99.Location = New Point(11, 0)
+        pnlBrand99.Name = "pnlBrand99"
+        pnlBrand99.Size = New Size(252, 181)
+        pnlBrand99.TabIndex = 1
         ' 
-        ' Label2
+        ' lblUserRole99
         ' 
-        Label2.AutoSize = True
-        Label2.Font = New Font("Georgia", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label2.ForeColor = Color.White
-        Label2.Location = New Point(106, 64)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(39, 15)
-        Label2.TabIndex = 2
-        Label2.Text = "ROLE"
+        lblUserRole99.AutoSize = True
+        lblUserRole99.Font = New Font("Georgia", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblUserRole99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
+        lblUserRole99.Location = New Point(94, 85)
+        lblUserRole99.Name = "lblUserRole99"
+        lblUserRole99.Size = New Size(50, 18)
+        lblUserRole99.TabIndex = 2
+        lblUserRole99.Text = "ROLE"
         ' 
-        ' Label1
+        ' lblAppTitle99
         ' 
-        Label1.AutoSize = True
-        Label1.Font = New Font("Georgia", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label1.ForeColor = Color.White
-        Label1.Location = New Point(106, 39)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(131, 15)
-        Label1.TabIndex = 1
-        Label1.Text = "PURPLE LAUNDRY"
+        lblAppTitle99.AutoSize = True
+        lblAppTitle99.Font = New Font("Georgia", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblAppTitle99.ForeColor = Color.White
+        lblAppTitle99.Location = New Point(89, 55)
+        lblAppTitle99.Name = "lblAppTitle99"
+        lblAppTitle99.Size = New Size(166, 18)
+        lblAppTitle99.TabIndex = 1
+        lblAppTitle99.Text = "PURPLE LAUNDRY"
         ' 
-        ' PictureBox1
+        ' picAppLogo99
         ' 
-        PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), Image)
-        PictureBox1.Location = New Point(3, 26)
-        PictureBox1.Name = "PictureBox1"
-        PictureBox1.Size = New Size(100, 70)
-        PictureBox1.SizeMode = PictureBoxSizeMode.StretchImage
-        PictureBox1.TabIndex = 1
-        PictureBox1.TabStop = False
+        picAppLogo99.Location = New Point(8, 43)
+        picAppLogo99.Name = "picAppLogo99"
+        picAppLogo99.Size = New Size(78, 76)
+        picAppLogo99.SizeMode = PictureBoxSizeMode.StretchImage
+        picAppLogo99.TabIndex = 1
+        picAppLogo99.TabStop = False
         ' 
-        ' Panel5
+        ' btnSubPengaturanToko99
         ' 
-        Panel5.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
-        Panel5.Controls.Add(Label4)
-        Panel5.Controls.Add(Label3)
-        Panel5.Controls.Add(PictureBox2)
-        Panel5.Dock = DockStyle.Top
-        Panel5.Location = New Point(240, 0)
-        Panel5.Name = "Panel5"
-        Panel5.Size = New Size(1164, 39)
-        Panel5.TabIndex = 2
+        btnSubPengaturanToko99.BackColor = Color.FromArgb(CByte(10), CByte(92), CByte(96))
+        btnSubPengaturanToko99.FlatAppearance.BorderSize = 0
+        btnSubPengaturanToko99.FlatStyle = FlatStyle.Flat
+        btnSubPengaturanToko99.Font = New Font("Calibri", 10.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnSubPengaturanToko99.ForeColor = Color.FromArgb(CByte(235), CByte(248), CByte(248))
+        btnSubPengaturanToko99.Location = New Point(0, 27)
+        btnSubPengaturanToko99.Margin = New Padding(3, 2, 3, 2)
+        btnSubPengaturanToko99.Name = "btnSubPengaturanToko99"
+        btnSubPengaturanToko99.Padding = New Padding(28, 0, 7, 0)
+        btnSubPengaturanToko99.Size = New Size(198, 27)
+        btnSubPengaturanToko99.TabIndex = 1
+        btnSubPengaturanToko99.Text = "•  Pengaturan Toko"
+        btnSubPengaturanToko99.TextAlign = ContentAlignment.MiddleLeft
+        btnSubPengaturanToko99.UseVisualStyleBackColor = False
         ' 
-        ' Label4
+        ' btnSubLogAktivitas99
         ' 
-        Label4.AutoSize = True
-        Label4.Dock = DockStyle.Bottom
-        Label4.Font = New Font("Calibri", 15F)
-        Label4.ForeColor = Color.White
-        Label4.ImageAlign = ContentAlignment.MiddleLeft
-        Label4.Location = New Point(0, 10)
-        Label4.Name = "Label4"
-        Label4.Padding = New Padding(10, 0, 0, 5)
-        Label4.Size = New Size(134, 29)
-        Label4.TabIndex = 4
-        Label4.Text = "DD/MM/YYYY"
-        Label4.TextAlign = ContentAlignment.BottomCenter
+        btnSubLogAktivitas99.BackColor = Color.FromArgb(CByte(10), CByte(92), CByte(96))
+        btnSubLogAktivitas99.FlatAppearance.BorderSize = 0
+        btnSubLogAktivitas99.FlatStyle = FlatStyle.Flat
+        btnSubLogAktivitas99.Font = New Font("Calibri", 10.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        btnSubLogAktivitas99.ForeColor = Color.FromArgb(CByte(235), CByte(248), CByte(248))
+        btnSubLogAktivitas99.Location = New Point(0, 54)
+        btnSubLogAktivitas99.Margin = New Padding(3, 2, 3, 2)
+        btnSubLogAktivitas99.Name = "btnSubLogAktivitas99"
+        btnSubLogAktivitas99.Padding = New Padding(28, 0, 7, 0)
+        btnSubLogAktivitas99.Size = New Size(198, 27)
+        btnSubLogAktivitas99.TabIndex = 2
+        btnSubLogAktivitas99.Text = "•  Log Aktivitas"
+        btnSubLogAktivitas99.TextAlign = ContentAlignment.MiddleLeft
+        btnSubLogAktivitas99.UseVisualStyleBackColor = False
         ' 
-        ' Label3
+        ' pnlTopBar99
         ' 
-        Label3.AutoSize = True
-        Label3.Dock = DockStyle.Right
-        Label3.Font = New Font("Calibri", 20F, FontStyle.Bold)
-        Label3.ForeColor = Color.White
-        Label3.ImageAlign = ContentAlignment.MiddleRight
-        Label3.Location = New Point(1044, 0)
-        Label3.Name = "Label3"
-        Label3.Padding = New Padding(0, 2, 0, 0)
-        Label3.Size = New Size(88, 35)
-        Label3.TabIndex = 0
-        Label3.Text = "AKUN "
-        Label3.TextAlign = ContentAlignment.MiddleRight
+        pnlTopBar99.BackColor = Color.FromArgb(CByte(13), CByte(115), CByte(119))
+        pnlTopBar99.Controls.Add(lblCurrentDate99)
+        pnlTopBar99.Controls.Add(lblUserName99)
+        pnlTopBar99.Controls.Add(picUserProfile99)
+        pnlTopBar99.Dock = DockStyle.Top
+        pnlTopBar99.Location = New Point(274, 0)
+        pnlTopBar99.Name = "pnlTopBar99"
+        pnlTopBar99.Padding = New Padding(0, 0, 14, 0)
+        pnlTopBar99.Size = New Size(1331, 56)
+        pnlTopBar99.TabIndex = 2
         ' 
-        ' PictureBox2
+        ' lblCurrentDate99
         ' 
-        PictureBox2.Dock = DockStyle.Right
-        PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), Image)
-        PictureBox2.Location = New Point(1132, 0)
-        PictureBox2.Name = "PictureBox2"
-        PictureBox2.Padding = New Padding(0, 2, 0, 0)
-        PictureBox2.Size = New Size(32, 39)
-        PictureBox2.SizeMode = PictureBoxSizeMode.AutoSize
-        PictureBox2.TabIndex = 3
-        PictureBox2.TabStop = False
+        lblCurrentDate99.AutoSize = True
+        lblCurrentDate99.Dock = DockStyle.Bottom
+        lblCurrentDate99.Font = New Font("Calibri", 15.0F)
+        lblCurrentDate99.ForeColor = Color.White
+        lblCurrentDate99.Location = New Point(0, 18)
+        lblCurrentDate99.Name = "lblCurrentDate99"
+        lblCurrentDate99.Padding = New Padding(11, 0, 0, 7)
+        lblCurrentDate99.Size = New Size(165, 38)
+        lblCurrentDate99.TabIndex = 4
+        lblCurrentDate99.Text = "DD/MM/YYYY"
         ' 
-        ' Panel6
+        ' lblUserName99
         ' 
-        Panel6.Dock = DockStyle.Fill
-        Panel6.Location = New Point(240, 39)
-        Panel6.Name = "Panel6"
-        Panel6.Size = New Size(1164, 622)
-        Panel6.TabIndex = 3
+        lblUserName99.AutoSize = True
+        lblUserName99.Dock = DockStyle.Right
+        lblUserName99.Font = New Font("Calibri", 20.0F, FontStyle.Bold)
+        lblUserName99.ForeColor = Color.White
+        lblUserName99.Location = New Point(1175, 0)
+        lblUserName99.Name = "lblUserName99"
+        lblUserName99.Padding = New Padding(0, 3, 0, 0)
+        lblUserName99.Size = New Size(110, 44)
+        lblUserName99.TabIndex = 0
+        lblUserName99.Text = "AKUN "
+        lblUserName99.TextAlign = ContentAlignment.MiddleRight
+        ' 
+        ' picUserProfile99
+        ' 
+        picUserProfile99.Dock = DockStyle.Right
+        picUserProfile99.Location = New Point(1285, 0)
+        picUserProfile99.Name = "picUserProfile99"
+        picUserProfile99.Padding = New Padding(0, 3, 0, 0)
+        picUserProfile99.Size = New Size(32, 56)
+        picUserProfile99.SizeMode = PictureBoxSizeMode.AutoSize
+        picUserProfile99.TabIndex = 3
+        picUserProfile99.TabStop = False
+        ' 
+        ' pnlMainContent99
+        ' 
+        pnlMainContent99.AutoScroll = True
+        pnlMainContent99.Dock = DockStyle.Fill
+        pnlMainContent99.Location = New Point(274, 56)
+        pnlMainContent99.Name = "pnlMainContent99"
+        pnlMainContent99.Size = New Size(1331, 825)
+        pnlMainContent99.TabIndex = 3
         ' 
         ' MenuUtama
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(245), CByte(247), CByte(250))
-        ClientSize = New Size(1404, 661)
-        Controls.Add(Panel6)
-        Controls.Add(Panel5)
-        Controls.Add(Panel1)
+        ClientSize = New Size(1605, 881)
+        Controls.Add(pnlMainContent99)
+        Controls.Add(pnlTopBar99)
+        Controls.Add(pnlSidebar99)
         Name = "MenuUtama"
         StartPosition = FormStartPosition.CenterScreen
-        Text = "Menu"
+        Text = "Menu Admin - Purple Laundry"
         WindowState = FormWindowState.Maximized
-        Panel1.ResumeLayout(False)
-        Panel2.ResumeLayout(False)
-        Panel2.PerformLayout()
-        CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
-        Panel5.ResumeLayout(False)
-        Panel5.PerformLayout()
-        CType(PictureBox2, ComponentModel.ISupportInitialize).EndInit()
+        pnlSidebar99.ResumeLayout(False)
+        pnlNavContainer99.ResumeLayout(False)
+        pnlBrand99.ResumeLayout(False)
+        pnlBrand99.PerformLayout()
+        CType(picAppLogo99, ComponentModel.ISupportInitialize).EndInit()
+        pnlTopBar99.ResumeLayout(False)
+        pnlTopBar99.PerformLayout()
+        CType(picUserProfile99, ComponentModel.ISupportInitialize).EndInit()
         ResumeLayout(False)
     End Sub
 
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents PictureBox1 As PictureBox
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Label2 As Label
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents Panel3 As Panel
-    Friend WithEvents Panel4 As Panel
-    Friend WithEvents btnDashboard As Button
-    Friend WithEvents btnCustomer As Button
-    Friend WithEvents btnTransaksi As Button
-    Friend WithEvents btnLaporan As Button
-    Friend WithEvents btnPengeluaran As Button
-    Friend WithEvents btnKeluar As Button
-    Friend WithEvents Panel5 As Panel
-    Friend WithEvents Label3 As Label
-    Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Panel6 As Panel
-    Friend WithEvents Btn_Stok As Button
+    Friend WithEvents pnlSidebar99 As Panel
+    Friend WithEvents pnlNavContainer99 As FlowLayoutPanel
+    Friend WithEvents picAppLogo99 As PictureBox
+    Friend WithEvents lblAppTitle99 As Label
+    Friend WithEvents lblUserRole99 As Label
+    Friend WithEvents pnlBrand99 As Panel
+    Friend WithEvents btnNavDashboard99 As Button
+    Friend WithEvents btnNavStok99 As Button
+    Friend WithEvents btnNavPelanggan99 As Button
+    Friend WithEvents lblCatKeuangan99 As Label
+    Friend WithEvents btnNavLaporan99 As Button
+    Friend WithEvents btnSubPengaturanToko99 As Button
+    Friend WithEvents btnSubLogAktivitas99 As Button
+    Friend WithEvents btnNavKeluar99 As Button
+    Friend WithEvents pnlTopBar99 As Panel
+    Friend WithEvents lblUserName99 As Label
+    Friend WithEvents picUserProfile99 As PictureBox
+    Friend WithEvents lblCurrentDate99 As Label
+    Friend WithEvents pnlMainContent99 As Panel
+    Friend WithEvents lblCatMaster99 As Label
+    Friend WithEvents btnNavTransaksi As Button
 End Class
