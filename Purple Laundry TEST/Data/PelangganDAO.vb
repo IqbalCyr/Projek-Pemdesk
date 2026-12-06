@@ -3,7 +3,6 @@ Imports MySql.Data.MySqlClient
 
 Public Class PelangganDAO
 
-    ' Sesuaikan connection string dengan konfigurasi project Anda (App.config atau helper koneksi)
     Private Shared ReadOnly ConnectionString As String =
         If(ConfigurationManager.ConnectionStrings("LaundryConn") IsNot Nothing,
            ConfigurationManager.ConnectionStrings("LaundryConn").ConnectionString,
@@ -55,7 +54,7 @@ Public Class PelangganDAO
                 c.id_cust,
                 c.nama,
                 c.hp,
-                COALESCE(c.alamat, '-') AS alamat,
+                COALESCE(NULLIF(TRIM(c.alamat), ''), '-') AS alamat,
                 c.is_active,
                 c.created_at,
                 COUNT(t.id_transaksi) AS total_pesanan,
@@ -114,10 +113,10 @@ Public Class PelangganDAO
         Return daftar
     End Function
 
-    Public Shared Function TambahPelanggan(nama As String, hp As String, alamat As String) As Boolean
+    Public Shared Function TambahPelanggan(nama As String, hp As String, alamat As String, Optional catatan As String = Nothing) As Boolean
         Dim sql As String = "
-            INSERT INTO customers (nama, hp, alamat, is_active)
-            VALUES (@nama, @hp, @alamat, 1);"
+            INSERT INTO customers (nama, hp, alamat, is_active, created_at)
+            VALUES (@nama, @hp, @alamat, 1, NOW());"
 
         Using conn As New MySqlConnection(ConnectionString)
             Using cmd As New MySqlCommand(sql, conn)
@@ -155,35 +154,10 @@ Public Class PelangganDAO
 
         Return "Tidak aktif"
     End Function
-    Public Shared Function TambahPelanggan(nama As String, telepon As String, alamat As String, catatan As String) As Boolean
-        Using conn As New MySqlConnection(ConnectionString)
-            conn.Open()
-            Try
 
-
-                Dim query As String =
-                "INSERT INTO customers (nama, hp, alamat, is_active, created_at) " &
-                "VALUES (@nama, @telepon, @alamat, 1, NOW())"
-
-                Using cmd As New MySqlCommand(query, conn)
-                    cmd.Parameters.AddWithValue("@nama", nama.Trim())
-                    cmd.Parameters.AddWithValue("@telepon", telepon.Trim())
-                    cmd.Parameters.AddWithValue("@alamat", alamat.Trim())
-                    Return cmd.ExecuteNonQuery() > 0
-                End Using
-            Catch ex As Exception
-                Dim detailPesan As String = ex.Message
-                If ex.InnerException IsNot Nothing Then
-                    detailPesan &= Environment.NewLine & ex.InnerException.Message
-                End If
-                MessageBox.Show($"Gagal menyimpan pelanggan: {detailPesan}", "Database Error",
-                                MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End Try
-        End Using
-        Return Nothing
-    End Function
     Public Shared Function UbahStatusAktif(idPelanggan As Integer, aktif As Boolean) As Boolean
         Dim sql As String = "UPDATE customers SET is_active = @aktif WHERE id_cust = @id;"
+
         Using conn As New MySqlConnection(ConnectionString)
             Using cmd As New MySqlCommand(sql, conn)
                 cmd.Parameters.AddWithValue("@aktif", If(aktif, 1, 0))
@@ -194,13 +168,14 @@ Public Class PelangganDAO
         End Using
     End Function
 
-    Public Shared Function UpdatePelanggan(idPelanggan As Integer, nama As String, hp As String, alamat As String, catatan As String) As Boolean
+    Public Shared Function UpdatePelanggan(idPelanggan As Integer, nama As String, hp As String, alamat As String, Optional catatan As String = Nothing) As Boolean
         Dim sql As String = "
             UPDATE customers
             SET nama = @nama,
                 hp = @hp,
                 alamat = @alamat
             WHERE id_cust = @id;"
+
         Using conn As New MySqlConnection(ConnectionString)
             Using cmd As New MySqlCommand(sql, conn)
                 cmd.Parameters.AddWithValue("@nama", nama.Trim())
@@ -215,6 +190,7 @@ Public Class PelangganDAO
 
     Public Shared Function AmbilRiwayatTransaksiPelanggan(idPelanggan As Integer) As DataTable
         Dim dt As New DataTable()
+
         Dim sql As String = "
             SELECT
                 t.id_transaksi,
@@ -223,10 +199,19 @@ Public Class PelangganDAO
                 COALESCE(l.nama_layanan, '-') AS layanan,
                 CONCAT(TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(t.qty AS CHAR))), ' ', COALESCE(l.unit, '')) AS jumlah_ket,
                 COALESCE(t.total_harga, 0) AS total_harga,
-                COALESCE(t.status_pembayaran, 'belum_lunas') AS status_bayar,
+                COALESCE(v.total_bayar, 0) AS total_bayar,
+                COALESCE(v.sisa_bayar, t.total_harga) AS sisa_bayar,
+                CASE
+                    WHEN COALESCE(v.sisa_bayar, t.total_harga) <= 0 AND COALESCE(t.total_harga, 0) > 0 THEN 'lunas'
+                    WHEN COALESCE(v.total_bayar, 0) > 0 THEN 'cicilan'
+                    ELSE 'belum_lunas'
+                END AS status_bayar,
                 COALESCE(t.status, 'proses') AS status_order
             FROM transaksi t
-            LEFT JOIN layanan l ON t.id_layanan = l.id_layanan
+            LEFT JOIN layanan l
+                ON t.id_layanan = l.id_layanan
+            LEFT JOIN v_transaksi_pembayaran v
+                ON v.id_transaksi = t.id_transaksi
             WHERE t.id_cust = @id
             ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC;"
 
@@ -239,6 +224,7 @@ Public Class PelangganDAO
                 End Using
             End Using
         End Using
+
         Return dt
     End Function
 

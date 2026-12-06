@@ -8,6 +8,7 @@
     <UseWindowsForms>true</UseWindowsForms>
 	<ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <MyType>WindowsForms</MyType>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -44,6 +45,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Remove="Controller\Transaksi.Input.resx" />
     <EmbeddedResource Update="My Project\Resources.resx">
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
