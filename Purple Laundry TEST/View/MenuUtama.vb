@@ -198,7 +198,7 @@ Public Class MenuUtama
 
 
 
-    
+
 
 
 
@@ -211,4 +211,8 @@ Public Class MenuUtama
         End If
     End Sub
 
+    Private Sub btnNavTransaksi_Click(sender As Object, e As EventArgs) Handles btnNavTransaksi.Click
+        SetMenuAktif(btnNavTransaksi)
+        TampilkanForm(Transaksi)
+    End Sub
 End Class

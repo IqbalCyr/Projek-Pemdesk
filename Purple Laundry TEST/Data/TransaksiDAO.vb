@@ -5,28 +5,38 @@ Module TransaksiDAO
     Public Function getAlltransaksi() As List(Of transaksimdl)
 
         Dim daftarTransaksi As New List(Of transaksimdl)()
-        ' Gunakan JOIN agar id_cust, id_layanan, dan id_user langsung tampil namanya
+
         Dim query As String = "SELECT t.id_transaksi, t.no_nota, c.nama AS nama_cust, " &
                               "l.nama_layanan, u.nama_lengkap AS nama_user, t.qty, t.harga_satuan, " &
                               "t.is_express, t.diskon, t.total_harga, t.tanggal_trx, " &
-                              "t.tanggal_estimasi_selesai, t.status, t.status_pembayaran " &
+                              "COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) AS tanggal_estimasi_selesai, " &
+                              "t.status, COALESCE(pb_latest.status_pembayaran, 'belum_lunas') AS status_pembayaran " &
                               "FROM transaksi t " &
                               "LEFT JOIN customers c ON t.id_cust = c.id_cust " &
                               "LEFT JOIN layanan l ON t.id_layanan = l.id_layanan " &
                               "LEFT JOIN users u ON t.id_user = u.id_user " &
+                              "LEFT JOIN (" &
+                              "    SELECT p1.id_transaksi, p1.status_pembayaran " &
+                              "    FROM pembayaran p1 " &
+                              "    INNER JOIN (" &
+                              "        SELECT id_transaksi, MAX(id_pembayaran) AS max_id " &
+                              "        FROM pembayaran " &
+                              "        GROUP BY id_transaksi" &
+                              "    ) p2 ON p1.id_transaksi = p2.id_transaksi AND p1.id_pembayaran = p2.max_id" &
+                              ") pb_latest ON t.id_transaksi = pb_latest.id_transaksi " &
                               "ORDER BY t.id_transaksi DESC"
 
-        Dim conn = getconn()
-        conn.Open()
-        Using cmd As New MySqlCommand(query, conn)
-            Using reader As MySqlDataReader = cmd.ExecuteReader()
-                While reader.Read()
-                    Dim trx As New transaksimdl With {
+        Using conn As MySqlConnection = getconn()
+            conn.Open()
+            Using cmd As New MySqlCommand(query, conn)
+                Using reader As MySqlDataReader = cmd.ExecuteReader()
+                    While reader.Read()
+                        Dim trx As New transaksimdl With {
                             .Id_transaksi = Convert.ToInt32(reader("id_transaksi")),
                             .No_Nota = reader("no_nota").ToString(),
-                            .Cust = reader("nama_cust").ToString(),
-                            .Layanan = reader("nama_layanan").ToString(),
-                            .User = reader("nama_user").ToString(),
+                            .Cust = If(IsDBNull(reader("nama_cust")), "-", reader("nama_cust").ToString()),
+                            .Layanan = If(IsDBNull(reader("nama_layanan")), "-", reader("nama_layanan").ToString()),
+                            .User = If(IsDBNull(reader("nama_user")), "-", reader("nama_user").ToString()),
                             .Qty = Convert.ToDecimal(reader("qty")),
                             .Harga_satuan = Convert.ToDecimal(reader("harga_satuan")),
                             .Is_expres = Convert.ToBoolean(reader("is_express")),
@@ -37,11 +47,13 @@ Module TransaksiDAO
                             .Status = reader("status").ToString(),
                             .Status_pembayaran = reader("status_pembayaran").ToString()
                         }
-                    daftarTransaksi.Add(trx)
-                End While
+                        daftarTransaksi.Add(trx)
+                    End While
+                End Using
             End Using
         End Using
-        conn.Close()
+
         Return daftarTransaksi
     End Function
+
 End Module

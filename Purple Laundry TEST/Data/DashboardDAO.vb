@@ -5,7 +5,6 @@ Public Module DashboardDAO
 
     Private ReadOnly _cultureID As New CultureInfo("id-ID")
 
-    ' Nama database disesuaikan menjadi "laundry"
     Private Function GetKoneksi() As MySqlConnection
         Return New MySqlConnection("server=localhost;user id=root;password=;database=laundry;")
     End Function
@@ -67,17 +66,16 @@ Public Module DashboardDAO
         Using conn As MySqlConnection = GetKoneksi()
             conn.Open()
 
-            ' 1. Isi bucket grafik Pemasukan (tabel transaksi) & Pengeluaran (tabel expense)
+            ' 1. Isi bucket grafik Pemasukan (transaksi) & Pengeluaran (expense)
             For i As Integer = 0 To jumlahSlot - 1
                 Dim bAwal As DateTime = rentangBucket(i).Item1
                 Dim bAkhir As DateTime = rentangBucket(i).Item2
                 labels(i) = rentangBucket(i).Item3
 
-                ' Kolom di DB: total_harga, tanggal_trx, status (kecualikan 'batal')
                 Dim sqlMasuk As String = "
-                    SELECT COALESCE(SUM(total_harga), 0) 
-                    FROM transaksi 
-                    WHERE status <> 'batal' 
+                    SELECT COALESCE(SUM(total_harga), 0)
+                    FROM transaksi
+                    WHERE status <> 'batal'
                       AND DATE(tanggal_trx) BETWEEN @awal AND @akhir"
                 Using cmdMasuk As New MySqlCommand(sqlMasuk, conn)
                     cmdMasuk.Parameters.AddWithValue("@awal", bAwal.ToString("yyyy-MM-dd"))
@@ -85,10 +83,9 @@ Public Module DashboardDAO
                     pemasukan(i) = CInt(Math.Round(Convert.ToDecimal(cmdMasuk.ExecuteScalar()) / 1000D))
                 End Using
 
-                ' Tabel di DB: expense (kolom: total, expense_date)
                 Dim sqlKeluar As String = "
-                    SELECT COALESCE(SUM(total), 0) 
-                    FROM expense 
+                    SELECT COALESCE(SUM(total), 0)
+                    FROM expense
                     WHERE expense_date BETWEEN @awal AND @akhir"
                 Using cmdKeluar As New MySqlCommand(sqlKeluar, conn)
                     cmdKeluar.Parameters.AddWithValue("@awal", bAwal.ToString("yyyy-MM-dd"))
@@ -97,13 +94,13 @@ Public Module DashboardDAO
                 End Using
             Next
 
-            ' 2. Hitung Status Pesanan & Pelanggan Unik (kolom: id_cust, status enum)
+            ' 2. Hitung Status Pesanan & Pelanggan Unik
             Dim sqlStatus As String = "
-                SELECT 
+                SELECT
                     COALESCE(SUM(CASE WHEN status IN ('proses', 'selesai') THEN 1 ELSE 0 END), 0) AS jml_proses,
                     COALESCE(SUM(CASE WHEN status = 'diambil' THEN 1 ELSE 0 END), 0) AS jml_diambil,
                     COUNT(DISTINCT CASE WHEN status <> 'batal' THEN id_cust END) AS jml_pelanggan
-                FROM transaksi 
+                FROM transaksi
                 WHERE DATE(tanggal_trx) BETWEEN @awal AND @akhir"
 
             Using cmdStatus As New MySqlCommand(sqlStatus, conn)
@@ -130,16 +127,15 @@ Public Module DashboardDAO
     Public Function AmbilPesananTerdekat() As List(Of PesananTerdekatModel)
         Dim daftar As New List(Of PesananTerdekatModel)()
 
-        ' Join transaksi -> customers -> layanan (sesuai struktur DB)
         Dim sql As String = "
-            SELECT 
+            SELECT
                 t.no_nota,
                 c.nama AS nama_pelanggan,
                 CONCAT(
                     l.nama_layanan,
                     IF(t.is_express = 1, ' (Express)', ''),
                     ', ',
-                    TRIM(TRAILING '.00' FROM CAST(t.qty AS CHAR)),
+                    TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM CAST(t.qty AS CHAR))),
                     ' ',
                     l.unit
                 ) AS ringkasan_layanan,
@@ -150,7 +146,7 @@ Public Module DashboardDAO
             JOIN customers c ON t.id_cust = c.id_cust
             JOIN layanan l ON t.id_layanan = l.id_layanan
             WHERE t.status IN ('proses', 'selesai')
-            ORDER BY t.tanggal_estimasi_selesai DESC
+            ORDER BY COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) ASC
             LIMIT 5"
 
         Using conn As MySqlConnection = GetKoneksi()
@@ -180,19 +176,17 @@ Public Module DashboardDAO
     Public Function AmbilStokMenipis() As List(Of StokMenipisModel)
         Dim daftar As New List(Of StokMenipisModel)()
 
-        ' Tabel di DB: stok (nama_barang, qty, min_stok, satuan, is_active)
-        ' Karena tidak ada kolom max_stok, batas visual progress bar memakai (min_stok * 2)
         Dim sql As String = "
-            SELECT 
-                nama_barang, 
-                qty, 
+            SELECT
+                nama_barang,
+                qty,
                 min_stok,
                 GREATEST(qty, min_stok * 2, 1) AS kapasitas_visual,
-                satuan 
-            FROM stok 
-            WHERE is_active = 1 
-              AND qty <= min_stok 
-            ORDER BY (qty / GREATEST(min_stok, 1)) ASC 
+                satuan
+            FROM stok
+            WHERE is_active = 1
+              AND qty <= min_stok
+            ORDER BY (qty / GREATEST(min_stok, 1)) ASC
             LIMIT 3"
 
         Using conn As MySqlConnection = GetKoneksi()
@@ -213,11 +207,13 @@ Public Module DashboardDAO
 
         Return daftar
     End Function
+
     Public Function AmbilSemuaTransaksi() As List(Of transaksimodel.transaksimdl)
         Dim daftar As New List(Of transaksimodel.transaksimdl)()
 
+        ' status_pembayaran diambil dari tabel pembayaran (bukan kolom tabel transaksi)
         Dim sql As String = "
-            SELECT 
+            SELECT
                 t.id_transaksi,
                 t.no_nota,
                 t.tanggal_trx,
@@ -231,7 +227,7 @@ Public Module DashboardDAO
                 COALESCE(vp.total_bayar, 0) AS total_bayar,
                 COALESCE(vp.sisa_bayar, t.total_harga) AS sisa_bayar,
                 t.status,
-                t.status_pembayaran,
+                COALESCE(pb_latest.status_pembayaran, 'belum_lunas') AS status_pembayaran,
                 COALESCE(u.nama_lengkap, '-') AS nama_kasir,
                 COALESCE(t.catatan, '') AS catatan
             FROM transaksi t
@@ -239,6 +235,15 @@ Public Module DashboardDAO
             JOIN layanan l ON t.id_layanan = l.id_layanan
             LEFT JOIN users u ON t.id_user = u.id_user
             LEFT JOIN v_transaksi_pembayaran vp ON t.id_transaksi = vp.id_transaksi
+            LEFT JOIN (
+                SELECT p1.id_transaksi, p1.status_pembayaran
+                FROM pembayaran p1
+                INNER JOIN (
+                    SELECT id_transaksi, MAX(id_pembayaran) AS max_id
+                    FROM pembayaran
+                    GROUP BY id_transaksi
+                ) p2 ON p1.id_transaksi = p2.id_transaksi AND p1.id_pembayaran = p2.max_id
+            ) pb_latest ON t.id_transaksi = pb_latest.id_transaksi
             ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC"
 
         Using conn As MySqlConnection = GetKoneksi()
@@ -271,4 +276,5 @@ Public Module DashboardDAO
 
         Return daftar
     End Function
+
 End Module
