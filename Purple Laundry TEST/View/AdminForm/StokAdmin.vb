@@ -387,7 +387,7 @@ Public Class StokAdmin
         If item Is Nothing Then Return
 
         _idStokTerpilih = item.IdStok
-        _modePanel = ModePanel.Detail 
+        _modePanel = ModePanel.Detail
         RenderPanelDetail()
         dgvStok.InvalidateRow(e.RowIndex)
 
@@ -546,7 +546,7 @@ Public Class StokAdmin
         _btnDetailBeli = New Button() With {
         .Text = "+ Catat pembelian",
         .Font = TemaStok.FontAksi,
-        .BackColor = TemaStok.BrandTeal,
+        .BackColor = Color.FromArgb(142, 68, 173),
         .ForeColor = Color.White,
         .FlatStyle = FlatStyle.Flat,
         .Size = New Size(lebarBeli, 36),
@@ -1056,7 +1056,7 @@ Public Class StokAdmin
         Dim b As New Button() With {
             .Text = teks,
             .Font = TemaStok.FontAksi,
-            .BackColor = TemaStok.BrandTeal,
+            .BackColor = Color.FromArgb(142, 68, 173),
             .ForeColor = Color.White,
             .FlatStyle = FlatStyle.Flat,
             .Size = New Size(w, 38),
@@ -1533,4 +1533,5 @@ Public Class StokAdmin
                 End Try
             End Sub
     End Sub
+
 End Class

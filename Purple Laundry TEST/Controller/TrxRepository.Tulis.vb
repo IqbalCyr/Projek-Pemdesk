@@ -311,8 +311,14 @@ Public Module TrxRepositoryTulis
 
             ' Saldo tidak dibuat negatif (A5); log mencatat pengurangan yang benar-benar terjadi.
             Dim pengurangan As Decimal = Math.Min(bahan.QtyPerUnit, Math.Max(saldo, 0D))
-            UbahSaldoStok(conn, trans, bahan.IdStok, -pengurangan)
-            TulisLogStok(conn, trans, bahan.IdStok, "keluar", -pengurangan,
+            Dim jumlahPakai As Decimal
+            If String.Equals(bahan.NamaBarang.Trim(), "Plastik Kemasan", StringComparison.OrdinalIgnoreCase) Then
+                jumlahPakai = 1D
+            Else
+                jumlahPakai = Math.Round(bahan.QtyPerUnit * qty, 2, MidpointRounding.AwayFromZero)
+            End If
+            UbahSaldoStok(conn, trans, bahan.IdStok, -Math.Min(jumlahPakai, saldo))
+            TulisLogStok(conn, trans, bahan.IdStok, "keluar", -Math.Min(jumlahPakai, saldo),
                          idTransaksi, idUser, waktu, "Pemakaian nota " & noNota)
         Next
     End Sub
@@ -323,13 +329,21 @@ Public Module TrxRepositoryTulis
                                     idLayanan As Integer, qty As Decimal) As List(Of BahanResep)
         Dim hasil As New List(Of BahanResep)()
         Using cmd As MySqlCommand = Perintah(conn, trans,
-                "SELECT id_stok, qty_per_unit FROM layanan_stok WHERE id_layanan = @id ORDER BY id_stok",
+                "SELECT 
+    ls.id_stok AS id_stok,
+    ls.qty_per_unit AS qty_per_unit,
+    s.nama_barang AS nama_barang
+FROM layanan_stok AS ls
+INNER JOIN stok AS s 
+    ON ls.id_stok = s.id_stok
+WHERE ls.id_layanan = @id
+ORDER BY ls.id_stok;",
                 P("@id", idLayanan))
             Using r As MySqlDataReader = cmd.ExecuteReader()
                 While r.Read()
                     Dim butuh As Decimal = TrxHelper.KebutuhanBahan(Convert.ToDecimal(r("qty_per_unit")), qty)
                     If butuh > 0D Then
-                        hasil.Add(New BahanResep With {.IdStok = Convert.ToInt32(r("id_stok")), .QtyPerUnit = butuh})
+                        hasil.Add(New BahanResep With {.IdStok = Convert.ToInt32(r("id_stok")), .QtyPerUnit = butuh, .NamaBarang = Convert.ToString(r("nama_barang"))})
                     End If
                 End While
             End Using

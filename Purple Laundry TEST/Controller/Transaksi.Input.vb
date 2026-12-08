@@ -208,7 +208,7 @@ Partial Class Transaksi
     Private Sub txtFilterPelanggan_TextChanged(sender As Object, e As EventArgs) Handles txtFilterPelanggan.TextChanged
         If _sedangMengisi Then Return
         If _tmrFilter Is Nothing Then
-            _tmrFilter = New System.Windows.Forms.Timer(components)
+            _tmrFilter = New System.Windows.Forms.Timer()
             _tmrFilter.Interval = 250
             AddHandler _tmrFilter.Tick, AddressOf TmrFilter_Tick
         End If
@@ -649,7 +649,12 @@ Partial Class Transaksi
 
         Dim adaKurang As Boolean = False
         For Each b As BahanResep In _resep
-            Dim butuh As Decimal = TrxHelper.KebutuhanBahan(b.QtyPerUnit, qty)
+            Dim butuh As Decimal
+            If String.Equals(b.NamaBarang.Trim(), "Plastik Kemasan", StringComparison.OrdinalIgnoreCase) Then
+                butuh = 1D
+            Else
+                butuh = Math.Round(b.QtyPerUnit * qty, 2, MidpointRounding.AwayFromZero)
+            End If
             Dim kurang As Boolean = b.StokSaatIni < butuh
             If kurang Then adaKurang = True
             pnlDaftarBahan.Controls.Add(BuatTileBahan(

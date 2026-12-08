@@ -6,8 +6,8 @@ Public Class MenuAdmin
 
     Private _btnAktif As Button = Nothing
     Private _ikonAsli As New Dictionary(Of Button, Image)()
-    Private ReadOnly _warnaToscaGelap As Color = Color.FromArgb(13, 115, 119)
-    Private ReadOnly _warnaSubMenu As Color = Color.FromArgb(10, 92, 96)
+    Private ReadOnly _warnaToscaGelap As Color = Color.FromArgb(142, 68, 173)
+    Private ReadOnly _warnaSubMenu As Color = Color.FromArgb(136, 84, 208)
 
     Private Sub MenuAdmin_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         lblUserName99.Text = KasirAktif.Namalengkap & " "

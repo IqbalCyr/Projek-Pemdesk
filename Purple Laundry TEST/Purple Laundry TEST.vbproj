@@ -46,6 +46,8 @@
 
   <ItemGroup>
     <EmbeddedResource Remove="Controller\Transaksi.Input.resx" />
+    <EmbeddedResource Remove="View\UI-2\Transaksi.Daftar.resx" />
+    <EmbeddedResource Remove="View\UI-2\Transaksi.Pelanggan.resx" />
     <EmbeddedResource Update="My Project\Resources.resx">
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
