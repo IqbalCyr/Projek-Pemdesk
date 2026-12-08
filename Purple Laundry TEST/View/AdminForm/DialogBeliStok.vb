@@ -550,4 +550,7 @@ Public Class DialogBeliStok
         Return "Rp " & Math.Round(nilai).ToString("N0", CultureID)
     End Function
 
+    Private Sub DialogBeliStok_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
 End Class

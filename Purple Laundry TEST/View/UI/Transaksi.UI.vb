@@ -27,7 +27,7 @@ Partial Class Transaksi
     ' (WarnaLatar, WarnaAksen, WarnaTeks*, WarnaSwitch*, WarnaSukses, WarnaGagal, WarnaBadge* ada di Transaksi.vb)
     Friend ReadOnly WarnaTepiKartu As Color = Color.FromArgb(226, 232, 240)
     Friend ReadOnly WarnaInputTepi As Color = Color.FromArgb(203, 213, 225)
-    Friend ReadOnly WarnaAksenLembut As Color = Color.FromArgb(230, 244, 244)
+    Friend ReadOnly WarnaAksenLembut As Color = Color.FromArgb(243, 232, 247)
     Friend ReadOnly WarnaNetralLembut As Color = Color.FromArgb(248, 250, 252)
     Friend ReadOnly WarnaHijau As Color = Color.FromArgb(16, 185, 129)
     Friend ReadOnly WarnaHijauLatar As Color = Color.FromArgb(209, 250, 229)
@@ -427,7 +427,7 @@ Partial Class Transaksi
         lnkPelangganBaru.Font = Fnt(10.0F, True)
         lnkPelangganBaru.TextAlign = ContentAlignment.MiddleRight
         lnkPelangganBaru.LinkColor = WarnaAksen
-        lnkPelangganBaru.ActiveLinkColor = Color.FromArgb(8, 74, 77)
+        lnkPelangganBaru.ActiveLinkColor = Color.FromArgb(108, 52, 131)
         lnkPelangganBaru.VisitedLinkColor = WarnaAksen
         lnkPelangganBaru.LinkBehavior = LinkBehavior.HoverUnderline
         lnkPelangganBaru.BackColor = Color.White
@@ -1052,7 +1052,7 @@ Partial Class Transaksi
         With g.DefaultCellStyle
             .BackColor = Color.White
             .ForeColor = WarnaTeksUtama
-            .SelectionBackColor = Color.FromArgb(224, 242, 242)
+            .SelectionBackColor = Color.FromArgb(243, 232, 247)
             .SelectionForeColor = WarnaTeksUtama
             .Font = Fnt(10.0F)
             .WrapMode = DataGridViewTriState.True

@@ -19,17 +19,16 @@ Partial Class Transaksi
     ' Jangan menambah kontrol lewat toolbox pada form ini.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Me.components = New System.ComponentModel.Container()
-        Me.SuspendLayout()
-        '
+        SuspendLayout()
+        ' 
         ' Transaksi
-        '
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
-        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(247, Byte), Integer), CType(CType(250, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(1100, 700)
-        Me.Name = "Transaksi"
-        Me.Text = "Transaksi"
-        Me.ResumeLayout(False)
+        ' 
+        AutoScaleMode = AutoScaleMode.None
+        BackColor = Color.FromArgb(CByte(245), CByte(247), CByte(250))
+        ClientSize = New Size(1100, 700)
+        Name = "Transaksi"
+        Text = "Transaksi"
+        ResumeLayout(False)
     End Sub
 
 End Class

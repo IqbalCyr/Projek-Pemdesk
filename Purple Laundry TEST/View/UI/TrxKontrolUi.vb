@@ -147,10 +147,10 @@ End Class
 Friend Class TrxTombol
     Inherits Button
 
-    Private Shared ReadOnly Aksen As Color = Color.FromArgb(13, 115, 119)
-    Private Shared ReadOnly AksenHover As Color = Color.FromArgb(10, 92, 96)
-    Private Shared ReadOnly AksenTekan As Color = Color.FromArgb(8, 74, 77)
-    Private Shared ReadOnly AksenLembut As Color = Color.FromArgb(230, 244, 244)
+    Private Shared ReadOnly Aksen As Color = Color.FromArgb(142, 68, 173)
+    Private Shared ReadOnly AksenHover As Color = Color.FromArgb(125, 60, 152)
+    Private Shared ReadOnly AksenTekan As Color = Color.FromArgb(108, 52, 131)
+    Private Shared ReadOnly AksenLembut As Color = Color.FromArgb(243, 232, 247)
     Private Shared ReadOnly TepiNetral As Color = Color.FromArgb(203, 213, 225)
     Private Shared ReadOnly HoverNetral As Color = Color.FromArgb(241, 245, 249)
     Private Shared ReadOnly TekanNetral As Color = Color.FromArgb(226, 232, 240)
@@ -308,7 +308,7 @@ Friend Class TrxTombol
 
         If Not Enabled Then
             If _gaya = GayaTrxTombol.Utama OrElse (_gaya = GayaTrxTombol.Pil AndAlso _terpilih) Then
-                isi = Color.FromArgb(160, 200, 202)
+                isi = Color.FromArgb(205, 175, 220)
                 teks = Color.White
             Else
                 isi = Color.FromArgb(248, 250, 252)
@@ -358,8 +358,8 @@ End Class
 Friend Class TrxKartuLayananUi
     Inherits Control
 
-    Private Shared ReadOnly Aksen As Color = Color.FromArgb(13, 115, 119)
-    Private Shared ReadOnly AksenLembut As Color = Color.FromArgb(230, 244, 244)
+    Private Shared ReadOnly Aksen As Color = Color.FromArgb(142, 68, 173)
+    Private Shared ReadOnly AksenLembut As Color = Color.FromArgb(243, 232, 247)
     Private Shared ReadOnly TeksUtama As Color = Color.FromArgb(15, 23, 42)
     Private Shared ReadOnly TeksRedup As Color = Color.FromArgb(100, 116, 139)
 

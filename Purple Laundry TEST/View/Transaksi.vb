@@ -28,7 +28,7 @@ Public Class Transaksi
 
     ' --- Palet (A1: teal aplikasi; §6.9) ---
     Private ReadOnly WarnaLatar As Color = Color.FromArgb(245, 247, 250)
-    Private ReadOnly WarnaAksen As Color = Color.FromArgb(13, 115, 119)
+    Private ReadOnly WarnaAksen As Color = Color.FromArgb(142, 68, 173)
     Private ReadOnly WarnaTeksUtama As Color = Color.FromArgb(15, 23, 42)
     Private ReadOnly WarnaTeksSekunder As Color = Color.FromArgb(71, 85, 105)
     Private ReadOnly WarnaTeksRedup As Color = Color.FromArgb(100, 116, 139)
@@ -267,7 +267,7 @@ Public Class Transaksi
             .Padding = New Padding(Px(16), Px(10), Px(16), Px(10)),
             .TextAlign = ContentAlignment.MiddleCenter,
             .UseMnemonic = False}
-        tmrToast = New System.Windows.Forms.Timer(components)
+        tmrToast = New System.Windows.Forms.Timer()
 
         ' Urutan Add penting untuk docking: Fill dulu, lalu Top.
         Controls.Add(pnlIsi)
@@ -466,4 +466,7 @@ Public Class Transaksi
     Partial Private Sub SaatTabDaftarDibuka(filter As String)
     End Sub
 
+    Private Sub Transaksi_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
 End Class

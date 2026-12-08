@@ -82,10 +82,10 @@ Partial Class LayananAdmin
         pnlUtamaLyn.Controls.Add(pnlHeaderLyn)
         pnlUtamaLyn.Dock = DockStyle.Fill
         pnlUtamaLyn.Location = New Point(0, 0)
-        pnlUtamaLyn.Margin = New Padding(4, 5, 4, 5)
+        pnlUtamaLyn.Margin = New Padding(4, 4, 4, 4)
         pnlUtamaLyn.Name = "pnlUtamaLyn"
-        pnlUtamaLyn.Padding = New Padding(32, 31, 32, 31)
-        pnlUtamaLyn.Size = New Size(1469, 1035)
+        pnlUtamaLyn.Padding = New Padding(28, 23, 28, 23)
+        pnlUtamaLyn.Size = New Size(1285, 661)
         pnlUtamaLyn.TabIndex = 0
         ' 
         ' pnlTabelCardLyn
@@ -95,11 +95,11 @@ Partial Class LayananAdmin
         pnlTabelCardLyn.Controls.Add(dgvLayananLyn)
         pnlTabelCardLyn.Controls.Add(pnlToolbarLyn)
         pnlTabelCardLyn.Dock = DockStyle.Fill
-        pnlTabelCardLyn.Location = New Point(32, 330)
-        pnlTabelCardLyn.Margin = New Padding(4, 5, 4, 5)
+        pnlTabelCardLyn.Location = New Point(28, 247)
+        pnlTabelCardLyn.Margin = New Padding(4, 4, 4, 4)
         pnlTabelCardLyn.Name = "pnlTabelCardLyn"
         pnlTabelCardLyn.Padding = New Padding(1, 2, 1, 2)
-        pnlTabelCardLyn.Size = New Size(1405, 674)
+        pnlTabelCardLyn.Size = New Size(1229, 391)
         pnlTabelCardLyn.TabIndex = 2
         ' 
         ' lblInfoTampilLyn
@@ -108,11 +108,11 @@ Partial Class LayananAdmin
         lblInfoTampilLyn.Dock = DockStyle.Bottom
         lblInfoTampilLyn.Font = New Font("Segoe UI", 8.25F)
         lblInfoTampilLyn.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblInfoTampilLyn.Location = New Point(1, 620)
+        lblInfoTampilLyn.Location = New Point(1, 350)
         lblInfoTampilLyn.Margin = New Padding(4, 0, 4, 0)
         lblInfoTampilLyn.Name = "lblInfoTampilLyn"
-        lblInfoTampilLyn.Padding = New Padding(24, 0, 24, 0)
-        lblInfoTampilLyn.Size = New Size(1403, 52)
+        lblInfoTampilLyn.Padding = New Padding(21, 0, 21, 0)
+        lblInfoTampilLyn.Size = New Size(1227, 39)
         lblInfoTampilLyn.TabIndex = 2
         lblInfoTampilLyn.Text = "Menampilkan 0 dari 0 layanan"
         lblInfoTampilLyn.TextAlign = ContentAlignment.MiddleLeft
@@ -124,17 +124,17 @@ Partial Class LayananAdmin
         dgvLayananLyn.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvLayananLyn.Columns.AddRange(New DataGridViewColumn() {colLynNama, colLynKategori, colLynSatuan, colLynHarga, colLynEstimasi, colLynExpress, colLynStatus, colLynAksi, colLynToggle})
         dgvLayananLyn.Dock = DockStyle.Fill
-        dgvLayananLyn.Location = New Point(1, 113)
-        dgvLayananLyn.Margin = New Padding(4, 5, 4, 5)
+        dgvLayananLyn.Location = New Point(1, 85)
+        dgvLayananLyn.Margin = New Padding(4, 4, 4, 4)
         dgvLayananLyn.Name = "dgvLayananLyn"
         dgvLayananLyn.RowHeadersWidth = 51
-        dgvLayananLyn.Size = New Size(1403, 559)
+        dgvLayananLyn.Size = New Size(1227, 304)
         dgvLayananLyn.TabIndex = 1
         ' 
         ' colLynNama
         ' 
         colLynNama.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        colLynNama.FillWeight = 22.0F
+        colLynNama.FillWeight = 22F
         colLynNama.HeaderText = "NAMA LAYANAN"
         colLynNama.MinimumWidth = 6
         colLynNama.Name = "colLynNama"
@@ -223,10 +223,10 @@ Partial Class LayananAdmin
         pnlToolbarLyn.Controls.Add(pnlCariWrapLyn)
         pnlToolbarLyn.Dock = DockStyle.Top
         pnlToolbarLyn.Location = New Point(1, 2)
-        pnlToolbarLyn.Margin = New Padding(4, 5, 4, 5)
+        pnlToolbarLyn.Margin = New Padding(4, 4, 4, 4)
         pnlToolbarLyn.Name = "pnlToolbarLyn"
-        pnlToolbarLyn.Padding = New Padding(21, 22, 21, 22)
-        pnlToolbarLyn.Size = New Size(1403, 111)
+        pnlToolbarLyn.Padding = New Padding(18, 16, 18, 16)
+        pnlToolbarLyn.Size = New Size(1227, 83)
         pnlToolbarLyn.TabIndex = 0
         ' 
         ' btnFilterStatusLyn
@@ -236,12 +236,12 @@ Partial Class LayananAdmin
         btnFilterStatusLyn.Dock = DockStyle.Right
         btnFilterStatusLyn.FlatAppearance.BorderSize = 0
         btnFilterStatusLyn.FlatStyle = FlatStyle.Flat
-        btnFilterStatusLyn.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnFilterStatusLyn.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnFilterStatusLyn.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
-        btnFilterStatusLyn.Location = New Point(969, 22)
-        btnFilterStatusLyn.Margin = New Padding(11, 0, 0, 0)
+        btnFilterStatusLyn.Location = New Point(848, 16)
+        btnFilterStatusLyn.Margin = New Padding(10, 0, 0, 0)
         btnFilterStatusLyn.Name = "btnFilterStatusLyn"
-        btnFilterStatusLyn.Size = New Size(200, 67)
+        btnFilterStatusLyn.Size = New Size(175, 51)
         btnFilterStatusLyn.TabIndex = 2
         btnFilterStatusLyn.Text = "Semua Status  ⌄"
         btnFilterStatusLyn.UseVisualStyleBackColor = False
@@ -253,12 +253,12 @@ Partial Class LayananAdmin
         btnFilterKategoriLyn.Dock = DockStyle.Right
         btnFilterKategoriLyn.FlatAppearance.BorderSize = 0
         btnFilterKategoriLyn.FlatStyle = FlatStyle.Flat
-        btnFilterKategoriLyn.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        btnFilterKategoriLyn.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnFilterKategoriLyn.ForeColor = Color.FromArgb(CByte(51), CByte(65), CByte(85))
-        btnFilterKategoriLyn.Location = New Point(1169, 22)
-        btnFilterKategoriLyn.Margin = New Padding(4, 5, 4, 5)
+        btnFilterKategoriLyn.Location = New Point(1023, 16)
+        btnFilterKategoriLyn.Margin = New Padding(4, 4, 4, 4)
         btnFilterKategoriLyn.Name = "btnFilterKategoriLyn"
-        btnFilterKategoriLyn.Size = New Size(213, 67)
+        btnFilterKategoriLyn.Size = New Size(186, 51)
         btnFilterKategoriLyn.TabIndex = 1
         btnFilterKategoriLyn.Text = "Semua Kategori  ⌄"
         btnFilterKategoriLyn.UseVisualStyleBackColor = False
@@ -268,11 +268,11 @@ Partial Class LayananAdmin
         pnlCariWrapLyn.BackColor = Color.White
         pnlCariWrapLyn.Controls.Add(txtCariLayananLyn)
         pnlCariWrapLyn.Dock = DockStyle.Fill
-        pnlCariWrapLyn.Location = New Point(21, 22)
-        pnlCariWrapLyn.Margin = New Padding(4, 5, 4, 5)
+        pnlCariWrapLyn.Location = New Point(18, 16)
+        pnlCariWrapLyn.Margin = New Padding(4, 4, 4, 4)
         pnlCariWrapLyn.Name = "pnlCariWrapLyn"
-        pnlCariWrapLyn.Padding = New Padding(48, 15, 16, 15)
-        pnlCariWrapLyn.Size = New Size(1361, 67)
+        pnlCariWrapLyn.Padding = New Padding(42, 11, 14, 11)
+        pnlCariWrapLyn.Size = New Size(1191, 51)
         pnlCariWrapLyn.TabIndex = 0
         ' 
         ' txtCariLayananLyn
@@ -281,30 +281,30 @@ Partial Class LayananAdmin
         txtCariLayananLyn.Dock = DockStyle.Fill
         txtCariLayananLyn.Font = New Font("Segoe UI", 9.25F)
         txtCariLayananLyn.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        txtCariLayananLyn.Location = New Point(48, 15)
-        txtCariLayananLyn.Margin = New Padding(4, 5, 4, 5)
+        txtCariLayananLyn.Location = New Point(42, 11)
+        txtCariLayananLyn.Margin = New Padding(4, 4, 4, 4)
         txtCariLayananLyn.Name = "txtCariLayananLyn"
-        txtCariLayananLyn.Size = New Size(1297, 21)
+        txtCariLayananLyn.Size = New Size(1135, 17)
         txtCariLayananLyn.TabIndex = 0
         ' 
         ' tlpKpiLyn
         ' 
         tlpKpiLyn.ColumnCount = 4
-        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
-        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25.0F))
+        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
+        tlpKpiLyn.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 25F))
         tlpKpiLyn.Controls.Add(pnlKpiTotalLyn, 0, 0)
         tlpKpiLyn.Controls.Add(pnlKpiAktifLyn, 1, 0)
         tlpKpiLyn.Controls.Add(pnlKpiNonaktifLyn, 2, 0)
         tlpKpiLyn.Controls.Add(pnlKpiExpressLyn, 3, 0)
         tlpKpiLyn.Dock = DockStyle.Top
-        tlpKpiLyn.Location = New Point(32, 148)
-        tlpKpiLyn.Margin = New Padding(0, 0, 0, 22)
+        tlpKpiLyn.Location = New Point(28, 111)
+        tlpKpiLyn.Margin = New Padding(0, 0, 0, 16)
         tlpKpiLyn.Name = "tlpKpiLyn"
         tlpKpiLyn.RowCount = 1
-        tlpKpiLyn.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
-        tlpKpiLyn.Size = New Size(1405, 182)
+        tlpKpiLyn.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
+        tlpKpiLyn.Size = New Size(1229, 136)
         tlpKpiLyn.TabIndex = 1
         ' 
         ' pnlKpiTotalLyn
@@ -315,9 +315,9 @@ Partial Class LayananAdmin
         pnlKpiTotalLyn.Controls.Add(lblJdlLynTotal)
         pnlKpiTotalLyn.Dock = DockStyle.Fill
         pnlKpiTotalLyn.Location = New Point(0, 0)
-        pnlKpiTotalLyn.Margin = New Padding(0, 0, 13, 22)
+        pnlKpiTotalLyn.Margin = New Padding(0, 0, 11, 16)
         pnlKpiTotalLyn.Name = "pnlKpiTotalLyn"
-        pnlKpiTotalLyn.Size = New Size(338, 160)
+        pnlKpiTotalLyn.Size = New Size(296, 120)
         pnlKpiTotalLyn.TabIndex = 0
         ' 
         ' lblSatuanLynTotal
@@ -326,10 +326,10 @@ Partial Class LayananAdmin
         lblSatuanLynTotal.BackColor = Color.White
         lblSatuanLynTotal.Font = New Font("Segoe UI", 8.5F)
         lblSatuanLynTotal.ForeColor = Color.FromArgb(CByte(148), CByte(163), CByte(184))
-        lblSatuanLynTotal.Location = New Point(75, 94)
+        lblSatuanLynTotal.Location = New Point(66, 70)
         lblSatuanLynTotal.Margin = New Padding(4, 0, 4, 0)
         lblSatuanLynTotal.Name = "lblSatuanLynTotal"
-        lblSatuanLynTotal.Size = New Size(39, 20)
+        lblSatuanLynTotal.Size = New Size(31, 15)
         lblSatuanLynTotal.TabIndex = 2
         lblSatuanLynTotal.Text = "jenis"
         ' 
@@ -339,10 +339,10 @@ Partial Class LayananAdmin
         lblValLynTotal.BackColor = Color.White
         lblValLynTotal.Font = New Font("Segoe UI", 16.5F, FontStyle.Bold)
         lblValLynTotal.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblValLynTotal.Location = New Point(24, 74)
+        lblValLynTotal.Location = New Point(21, 56)
         lblValLynTotal.Margin = New Padding(4, 0, 4, 0)
         lblValLynTotal.Name = "lblValLynTotal"
-        lblValLynTotal.Size = New Size(33, 38)
+        lblValLynTotal.Size = New Size(26, 30)
         lblValLynTotal.TabIndex = 1
         lblValLynTotal.Text = "0"
         ' 
@@ -352,10 +352,10 @@ Partial Class LayananAdmin
         lblJdlLynTotal.BackColor = Color.White
         lblJdlLynTotal.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         lblJdlLynTotal.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblJdlLynTotal.Location = New Point(24, 25)
+        lblJdlLynTotal.Location = New Point(21, 19)
         lblJdlLynTotal.Margin = New Padding(4, 0, 4, 0)
         lblJdlLynTotal.Name = "lblJdlLynTotal"
-        lblJdlLynTotal.Size = New Size(106, 20)
+        lblJdlLynTotal.Size = New Size(81, 15)
         lblJdlLynTotal.TabIndex = 0
         lblJdlLynTotal.Text = "Total Layanan"
         ' 
@@ -366,10 +366,10 @@ Partial Class LayananAdmin
         pnlKpiAktifLyn.Controls.Add(lblValLynAktif)
         pnlKpiAktifLyn.Controls.Add(lblTitLynAktif)
         pnlKpiAktifLyn.Dock = DockStyle.Fill
-        pnlKpiAktifLyn.Location = New Point(358, 0)
-        pnlKpiAktifLyn.Margin = New Padding(7, 0, 7, 22)
+        pnlKpiAktifLyn.Location = New Point(313, 0)
+        pnlKpiAktifLyn.Margin = New Padding(6, 0, 6, 16)
         pnlKpiAktifLyn.Name = "pnlKpiAktifLyn"
-        pnlKpiAktifLyn.Size = New Size(337, 160)
+        pnlKpiAktifLyn.Size = New Size(295, 120)
         pnlKpiAktifLyn.TabIndex = 1
         ' 
         ' lblKetLynAktif
@@ -377,12 +377,12 @@ Partial Class LayananAdmin
         lblKetLynAktif.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         lblKetLynAktif.AutoSize = True
         lblKetLynAktif.BackColor = Color.White
-        lblKetLynAktif.Font = New Font("Segoe UI", 8.0F, FontStyle.Bold)
+        lblKetLynAktif.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
         lblKetLynAktif.ForeColor = Color.FromArgb(CByte(4), CByte(120), CByte(87))
-        lblKetLynAktif.Location = New Point(209, 111)
+        lblKetLynAktif.Location = New Point(183, 83)
         lblKetLynAktif.Margin = New Padding(4, 0, 4, 0)
         lblKetLynAktif.Name = "lblKetLynAktif"
-        lblKetLynAktif.Size = New Size(107, 19)
+        lblKetLynAktif.Size = New Size(81, 13)
         lblKetLynAktif.TabIndex = 2
         lblKetLynAktif.Text = "Tampil di kasir"
         ' 
@@ -392,10 +392,10 @@ Partial Class LayananAdmin
         lblValLynAktif.BackColor = Color.White
         lblValLynAktif.Font = New Font("Segoe UI", 16.5F, FontStyle.Bold)
         lblValLynAktif.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblValLynAktif.Location = New Point(24, 74)
+        lblValLynAktif.Location = New Point(21, 56)
         lblValLynAktif.Margin = New Padding(4, 0, 4, 0)
         lblValLynAktif.Name = "lblValLynAktif"
-        lblValLynAktif.Size = New Size(33, 38)
+        lblValLynAktif.Size = New Size(26, 30)
         lblValLynAktif.TabIndex = 1
         lblValLynAktif.Text = "0"
         ' 
@@ -405,10 +405,10 @@ Partial Class LayananAdmin
         lblTitLynAktif.BackColor = Color.White
         lblTitLynAktif.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         lblTitLynAktif.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblTitLynAktif.Location = New Point(24, 25)
+        lblTitLynAktif.Location = New Point(21, 19)
         lblTitLynAktif.Margin = New Padding(4, 0, 4, 0)
         lblTitLynAktif.Name = "lblTitLynAktif"
-        lblTitLynAktif.Size = New Size(106, 20)
+        lblTitLynAktif.Size = New Size(82, 15)
         lblTitLynAktif.TabIndex = 0
         lblTitLynAktif.Text = "Layanan Aktif"
         ' 
@@ -419,10 +419,10 @@ Partial Class LayananAdmin
         pnlKpiNonaktifLyn.Controls.Add(lblValLynNonaktif)
         pnlKpiNonaktifLyn.Controls.Add(lblTitLynNonaktif)
         pnlKpiNonaktifLyn.Dock = DockStyle.Fill
-        pnlKpiNonaktifLyn.Location = New Point(709, 0)
-        pnlKpiNonaktifLyn.Margin = New Padding(7, 0, 7, 22)
+        pnlKpiNonaktifLyn.Location = New Point(620, 0)
+        pnlKpiNonaktifLyn.Margin = New Padding(6, 0, 6, 16)
         pnlKpiNonaktifLyn.Name = "pnlKpiNonaktifLyn"
-        pnlKpiNonaktifLyn.Size = New Size(337, 160)
+        pnlKpiNonaktifLyn.Size = New Size(295, 120)
         pnlKpiNonaktifLyn.TabIndex = 2
         ' 
         ' lblKetLynNonaktif
@@ -430,12 +430,12 @@ Partial Class LayananAdmin
         lblKetLynNonaktif.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         lblKetLynNonaktif.AutoSize = True
         lblKetLynNonaktif.BackColor = Color.White
-        lblKetLynNonaktif.Font = New Font("Segoe UI", 8.0F)
+        lblKetLynNonaktif.Font = New Font("Segoe UI", 8F)
         lblKetLynNonaktif.ForeColor = Color.FromArgb(CByte(148), CByte(163), CByte(184))
-        lblKetLynNonaktif.Location = New Point(217, 111)
+        lblKetLynNonaktif.Location = New Point(190, 83)
         lblKetLynNonaktif.Margin = New Padding(4, 0, 4, 0)
         lblKetLynNonaktif.Name = "lblKetLynNonaktif"
-        lblKetLynNonaktif.Size = New Size(103, 19)
+        lblKetLynNonaktif.Size = New Size(86, 13)
         lblKetLynNonaktif.TabIndex = 2
         lblKetLynNonaktif.Text = "Disembunyikan"
         ' 
@@ -445,10 +445,10 @@ Partial Class LayananAdmin
         lblValLynNonaktif.BackColor = Color.White
         lblValLynNonaktif.Font = New Font("Segoe UI", 16.5F, FontStyle.Bold)
         lblValLynNonaktif.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblValLynNonaktif.Location = New Point(24, 74)
+        lblValLynNonaktif.Location = New Point(21, 56)
         lblValLynNonaktif.Margin = New Padding(4, 0, 4, 0)
         lblValLynNonaktif.Name = "lblValLynNonaktif"
-        lblValLynNonaktif.Size = New Size(33, 38)
+        lblValLynNonaktif.Size = New Size(26, 30)
         lblValLynNonaktif.TabIndex = 1
         lblValLynNonaktif.Text = "0"
         ' 
@@ -458,10 +458,10 @@ Partial Class LayananAdmin
         lblTitLynNonaktif.BackColor = Color.White
         lblTitLynNonaktif.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         lblTitLynNonaktif.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblTitLynNonaktif.Location = New Point(24, 25)
+        lblTitLynNonaktif.Location = New Point(21, 19)
         lblTitLynNonaktif.Margin = New Padding(4, 0, 4, 0)
         lblTitLynNonaktif.Name = "lblTitLynNonaktif"
-        lblTitLynNonaktif.Size = New Size(71, 20)
+        lblTitLynNonaktif.Size = New Size(56, 15)
         lblTitLynNonaktif.TabIndex = 0
         lblTitLynNonaktif.Text = "Nonaktif"
         ' 
@@ -472,10 +472,10 @@ Partial Class LayananAdmin
         pnlKpiExpressLyn.Controls.Add(lblValLynExpress)
         pnlKpiExpressLyn.Controls.Add(lblTitLynExpress)
         pnlKpiExpressLyn.Dock = DockStyle.Fill
-        pnlKpiExpressLyn.Location = New Point(1066, 0)
-        pnlKpiExpressLyn.Margin = New Padding(13, 0, 0, 22)
+        pnlKpiExpressLyn.Location = New Point(932, 0)
+        pnlKpiExpressLyn.Margin = New Padding(11, 0, 0, 16)
         pnlKpiExpressLyn.Name = "pnlKpiExpressLyn"
-        pnlKpiExpressLyn.Size = New Size(339, 160)
+        pnlKpiExpressLyn.Size = New Size(297, 120)
         pnlKpiExpressLyn.TabIndex = 3
         ' 
         ' lblKetLynExpress
@@ -483,12 +483,12 @@ Partial Class LayananAdmin
         lblKetLynExpress.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         lblKetLynExpress.AutoSize = True
         lblKetLynExpress.BackColor = Color.White
-        lblKetLynExpress.Font = New Font("Segoe UI", 8.0F, FontStyle.Bold)
+        lblKetLynExpress.Font = New Font("Segoe UI", 8F, FontStyle.Bold)
         lblKetLynExpress.ForeColor = Color.FromArgb(CByte(146), CByte(64), CByte(14))
-        lblKetLynExpress.Location = New Point(224, 111)
+        lblKetLynExpress.Location = New Point(196, 83)
         lblKetLynExpress.Margin = New Padding(4, 0, 4, 0)
         lblKetLynExpress.Name = "lblKetLynExpress"
-        lblKetLynExpress.Size = New Size(97, 19)
+        lblKetLynExpress.Size = New Size(76, 13)
         lblKetLynExpress.TabIndex = 2
         lblKetLynExpress.Text = "Layanan kilat"
         ' 
@@ -498,10 +498,10 @@ Partial Class LayananAdmin
         lblValLynExpress.BackColor = Color.White
         lblValLynExpress.Font = New Font("Segoe UI", 16.5F, FontStyle.Bold)
         lblValLynExpress.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblValLynExpress.Location = New Point(24, 74)
+        lblValLynExpress.Location = New Point(21, 56)
         lblValLynExpress.Margin = New Padding(4, 0, 4, 0)
         lblValLynExpress.Name = "lblValLynExpress"
-        lblValLynExpress.Size = New Size(33, 38)
+        lblValLynExpress.Size = New Size(26, 30)
         lblValLynExpress.TabIndex = 1
         lblValLynExpress.Text = "0"
         ' 
@@ -511,10 +511,10 @@ Partial Class LayananAdmin
         lblTitLynExpress.BackColor = Color.White
         lblTitLynExpress.Font = New Font("Segoe UI", 8.75F, FontStyle.Bold)
         lblTitLynExpress.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblTitLynExpress.Location = New Point(24, 25)
+        lblTitLynExpress.Location = New Point(21, 19)
         lblTitLynExpress.Margin = New Padding(4, 0, 4, 0)
         lblTitLynExpress.Name = "lblTitLynExpress"
-        lblTitLynExpress.Size = New Size(97, 20)
+        lblTitLynExpress.Size = New Size(76, 15)
         lblTitLynExpress.TabIndex = 0
         lblTitLynExpress.Text = "Opsi Express"
         ' 
@@ -525,10 +525,10 @@ Partial Class LayananAdmin
         pnlHeaderLyn.Controls.Add(lblSubjudulLyn)
         pnlHeaderLyn.Controls.Add(lblJudulLyn)
         pnlHeaderLyn.Dock = DockStyle.Top
-        pnlHeaderLyn.Location = New Point(32, 31)
-        pnlHeaderLyn.Margin = New Padding(4, 5, 4, 5)
+        pnlHeaderLyn.Location = New Point(28, 23)
+        pnlHeaderLyn.Margin = New Padding(4, 4, 4, 4)
         pnlHeaderLyn.Name = "pnlHeaderLyn"
-        pnlHeaderLyn.Size = New Size(1405, 117)
+        pnlHeaderLyn.Size = New Size(1229, 88)
         pnlHeaderLyn.TabIndex = 0
         ' 
         ' btnTambahLayananLyn
@@ -540,10 +540,10 @@ Partial Class LayananAdmin
         btnTambahLayananLyn.FlatStyle = FlatStyle.Flat
         btnTambahLayananLyn.Font = New Font("Segoe UI", 9.25F, FontStyle.Bold)
         btnTambahLayananLyn.ForeColor = Color.White
-        btnTambahLayananLyn.Location = New Point(1200, 9)
-        btnTambahLayananLyn.Margin = New Padding(4, 5, 4, 5)
+        btnTambahLayananLyn.Location = New Point(1050, 7)
+        btnTambahLayananLyn.Margin = New Padding(4, 4, 4, 4)
         btnTambahLayananLyn.Name = "btnTambahLayananLyn"
-        btnTambahLayananLyn.Size = New Size(205, 65)
+        btnTambahLayananLyn.Size = New Size(179, 49)
         btnTambahLayananLyn.TabIndex = 2
         btnTambahLayananLyn.Text = "+ Tambah Layanan"
         btnTambahLayananLyn.UseVisualStyleBackColor = False
@@ -553,32 +553,32 @@ Partial Class LayananAdmin
         lblSubjudulLyn.AutoSize = True
         lblSubjudulLyn.Font = New Font("Segoe UI", 9.25F)
         lblSubjudulLyn.ForeColor = Color.FromArgb(CByte(100), CByte(116), CByte(139))
-        lblSubjudulLyn.Location = New Point(0, 55)
+        lblSubjudulLyn.Location = New Point(0, 41)
         lblSubjudulLyn.Margin = New Padding(4, 0, 4, 0)
         lblSubjudulLyn.Name = "lblSubjudulLyn"
-        lblSubjudulLyn.Size = New Size(553, 21)
+        lblSubjudulLyn.Size = New Size(472, 17)
         lblSubjudulLyn.TabIndex = 1
         lblSubjudulLyn.Text = "Kelola jenis layanan, tarif reguler, opsi express, dan estimasi durasi pengerjaan."
         ' 
         ' lblJudulLyn
         ' 
         lblJudulLyn.AutoSize = True
-        lblJudulLyn.Font = New Font("Segoe UI", 16.0F, FontStyle.Bold)
+        lblJudulLyn.Font = New Font("Segoe UI", 16F, FontStyle.Bold)
         lblJudulLyn.ForeColor = Color.FromArgb(CByte(15), CByte(23), CByte(42))
-        lblJudulLyn.Location = New Point(0, 3)
+        lblJudulLyn.Location = New Point(0, 2)
         lblJudulLyn.Margin = New Padding(4, 0, 4, 0)
         lblJudulLyn.Name = "lblJudulLyn"
-        lblJudulLyn.Size = New Size(216, 37)
+        lblJudulLyn.Size = New Size(174, 30)
         lblJudulLyn.TabIndex = 0
         lblJudulLyn.Text = "Layanan & Harga"
         ' 
         ' LayananAdmin
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1469, 1035)
+        ClientSize = New Size(1285, 661)
         Controls.Add(pnlUtamaLyn)
-        Margin = New Padding(4, 5, 4, 5)
+        Margin = New Padding(4, 4, 4, 4)
         Name = "LayananAdmin"
         pnlUtamaLyn.ResumeLayout(False)
         pnlTabelCardLyn.ResumeLayout(False)
