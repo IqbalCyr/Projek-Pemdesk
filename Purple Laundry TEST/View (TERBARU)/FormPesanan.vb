@@ -30,7 +30,7 @@ Public Class FormPesanan
 
         Combo_Tipe.Items.Clear()
         For Each row As DataRow In ds.Tables("layanan").Rows
-            Combo_Tipe.Items.Add(row("tipe_layanan").ToString())
+            Combo_Tipe.Items.Add(row("nama_layanan").ToString())
         Next
 
         ' Pastikan Combo Layanan (Express / Reguler) juga terisi jika belum diatur di designer
@@ -174,20 +174,18 @@ Public Class FormPesanan
         Dim idLayananSelected As Integer = 1
 
         Try
-            Dim query As String = "INSERT INTO transaksi (id_pelanggan, id_kasir, id_layanan, berat, total_harga, tanggal_transaksi, estimasi_selesai, status) " &
-                                  "VALUES (" & idPelangganSelected & ", " &
-                                  KasirAktif.Id_Kasir & ", " &
-                                  idLayananSelected & ", " &
-                                  CInt(Nmr_Berat.Value) & ", " &
-                                  totalHargaVal & ", '" &
-                                  tglTransaksi & "', '" &
-                                  estimasiSelesai & "', 'Proses')"
+            Dim input As New TransaksiBaruInput With {
+                .IdCust = idPelangganSelected,
+                .IdLayanan = idLayananSelected,
+                .IdUser = KasirAktif.Id_Kasir,
+                .Qty = CDec(Nmr_Berat.Value),
+                .IsExpress = Combo_Layanan.SelectedItem.ToString() = "Express",
+                .NominalDiterima = 0D,
+                .Metode = TrxKonstanta.MetodeTunai
+            }
+            Dim noNota As String = TrxRepositoryTulis.SimpanTransaksi(input)
 
-            da = New MySqlDataAdapter(query, conn)
-            Dim dsInsert As New DataSet
-            da.Fill(dsInsert, "transaksi")
-
-            MsgBox("Transaksi berhasil disimpan!", vbInformation, "Sukses")
+            MsgBox("Transaksi " & noNota & " berhasil disimpan!", vbInformation, "Sukses")
             ClearForm()
 
         Catch ex As Exception

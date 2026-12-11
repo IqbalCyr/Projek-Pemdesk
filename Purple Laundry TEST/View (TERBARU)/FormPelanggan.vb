@@ -50,7 +50,7 @@ Public Class FormPelanggan
             Dim arr(2) As String
             arr(0) = row("id_pelanggan").ToString()
             arr(1) = row("nama").ToString()
-            arr(2) = row("no_hp").ToString()
+            arr(2) = row("hp").ToString()
 
             Dim item As New ListViewItem(arr)
             ListView1.Items.Add(item)
@@ -67,7 +67,7 @@ Public Class FormPelanggan
         End If
 
         Try
-            Dim query As String = "INSERT INTO pelanggan (nama, no_hp) VALUES ('" &
+            Dim query As String = "INSERT INTO pelanggan (nama, hp) VALUES ('" &
                                   Txt_NmPelanggan.Text.Replace("'", "''") & "', '" &
                                   Txt_HpPealnggan.Text.Replace("'", "''") & "')"
 
@@ -96,7 +96,7 @@ Public Class FormPelanggan
 
         Try
             Dim query As String = "UPDATE pelanggan SET nama = '" & Txt_NmPelanggan.Text.Replace("'", "''") &
-                                  "', no_hp = '" & Txt_HpPealnggan.Text.Replace("'", "''") &
+                                  "', hp = '" & Txt_HpPealnggan.Text.Replace("'", "''") &
                                   "' WHERE id_pelanggan = " & idPelangganDipilih
 
             da = New MySqlDataAdapter(query, conn)

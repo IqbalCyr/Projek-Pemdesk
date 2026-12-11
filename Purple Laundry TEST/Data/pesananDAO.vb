@@ -3,7 +3,7 @@
 Module pesananDAO
     Public Function cekpesanandb()
         Dim dtData = Nothing
-        Dim query As String = "SELECT p.id_pesanan, pel.nama AS nama_pelanggan, k.nama AS nama_kasir, p.berat, p.tipe_cucian, p.layanan, p.total_harga, p.tanggal_masuk, p.tanggal_selesai, p.Status FROM pesanan p JOIN pelanggan pel ON p.id_pelanggan = pel.id_pelanggan JOIN kasir k ON p.id_kasir = k.id_kasir"
+        Dim query As String = "SELECT t.id_transaksi AS id_pesanan, pel.nama AS nama_pelanggan, u.nama_lengkap AS nama_kasir, t.qty AS berat, l.nama_layanan AS tipe_cucian, l.nama_layanan AS layanan, t.total_harga, t.tanggal_trx AS tanggal_masuk, t.tanggal_estimasi_selesai AS tanggal_selesai, t.Status FROM transaksi t JOIN pelanggan pel ON t.id_pelanggan = pel.id_pelanggan JOIN pengguna u ON t.id_pengguna = u.id_pengguna JOIN layanan l ON t.id_layanan = l.id_layanan"
         Try
             dtData = New DataTable()
             Using conn As MySqlConnection = getconn()

@@ -85,8 +85,8 @@ Public Module DashboardDAO
 
                 Dim sqlKeluar As String = "
                     SELECT COALESCE(SUM(total), 0)
-                    FROM expense
-                    WHERE expense_date BETWEEN @awal AND @akhir"
+                    FROM pengeluaran
+                    WHERE tanggal_pengeluaran BETWEEN @awal AND @akhir;"
                 Using cmdKeluar As New MySqlCommand(sqlKeluar, conn)
                     cmdKeluar.Parameters.AddWithValue("@awal", bAwal.ToString("yyyy-MM-dd"))
                     cmdKeluar.Parameters.AddWithValue("@akhir", bAkhir.ToString("yyyy-MM-dd"))
@@ -99,7 +99,7 @@ Public Module DashboardDAO
                 SELECT
                     COALESCE(SUM(CASE WHEN status IN ('proses', 'selesai') THEN 1 ELSE 0 END), 0) AS jml_proses,
                     COALESCE(SUM(CASE WHEN status = 'diambil' THEN 1 ELSE 0 END), 0) AS jml_diambil,
-                    COUNT(DISTINCT CASE WHEN status <> 'batal' THEN id_cust END) AS jml_pelanggan
+                    COUNT(DISTINCT CASE WHEN status <> 'batal' THEN id_pelanggan END) AS jml_pelanggan
                 FROM transaksi
                 WHERE DATE(tanggal_trx) BETWEEN @awal AND @akhir"
 
@@ -143,7 +143,7 @@ Public Module DashboardDAO
                 t.total_harga,
                 t.status
             FROM transaksi t
-            JOIN customers c ON t.id_cust = c.id_cust
+            JOIN pelanggan c ON t.id_pelanggan = c.id_pelanggan
             JOIN layanan l ON t.id_layanan = l.id_layanan
             WHERE t.status IN ('proses', 'selesai')
             ORDER BY COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) ASC
@@ -213,38 +213,38 @@ Public Module DashboardDAO
 
         ' status_pembayaran diambil dari tabel pembayaran (bukan kolom tabel transaksi)
         Dim sql As String = "
-            SELECT
-                t.id_transaksi,
-                t.no_nota,
-                t.tanggal_trx,
-                COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) AS estimasi_selesai,
-                c.nama AS nama_pelanggan,
-                l.nama_layanan,
-                t.qty,
-                l.unit,
-                t.is_express,
-                t.total_harga,
-                COALESCE(vp.total_bayar, 0) AS total_bayar,
-                COALESCE(vp.sisa_bayar, t.total_harga) AS sisa_bayar,
-                t.status,
-                COALESCE(pb_latest.status_pembayaran, 'belum_lunas') AS status_pembayaran,
-                COALESCE(u.nama_lengkap, '-') AS nama_kasir,
-                COALESCE(t.catatan, '') AS catatan
-            FROM transaksi t
-            JOIN customers c ON t.id_cust = c.id_cust
-            JOIN layanan l ON t.id_layanan = l.id_layanan
-            LEFT JOIN users u ON t.id_user = u.id_user
-            LEFT JOIN v_transaksi_pembayaran vp ON t.id_transaksi = vp.id_transaksi
-            LEFT JOIN (
-                SELECT p1.id_transaksi, p1.status_pembayaran
-                FROM pembayaran p1
-                INNER JOIN (
-                    SELECT id_transaksi, MAX(id_pembayaran) AS max_id
-                    FROM pembayaran
-                    GROUP BY id_transaksi
-                ) p2 ON p1.id_transaksi = p2.id_transaksi AND p1.id_pembayaran = p2.max_id
-            ) pb_latest ON t.id_transaksi = pb_latest.id_transaksi
-            ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC"
+                    SELECT
+            t.id_transaksi,
+            t.no_nota,
+            t.tanggal_trx,
+            COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) AS estimasi_selesai,
+            p.nama AS nama_pelanggan,
+            l.nama_layanan,
+            t.qty,
+            l.unit,
+            t.is_express,
+            t.total_harga,
+            COALESCE(vp.total_bayar, 0) AS total_bayar,
+            COALESCE(vp.sisa_bayar, t.total_harga) AS sisa_bayar,
+            t.status,
+            COALESCE(pb_latest.status_pembayaran, 'belum_lunas') AS status_pembayaran,
+            COALESCE(pg.nama_lengkap, '-') AS nama_kasir,
+            COALESCE(t.catatan, '') AS catatan
+        FROM transaksi t
+        JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan
+        JOIN layanan l ON t.id_layanan = l.id_layanan
+        LEFT JOIN pengguna pg ON t.id_pengguna = pg.id_pengguna
+        LEFT JOIN v_transaksi_pembayaran vp ON t.id_transaksi = vp.id_transaksi
+        LEFT JOIN (
+            SELECT p1.id_transaksi, p1.status_pembayaran
+            FROM pembayaran p1
+            INNER JOIN (
+                SELECT id_transaksi, MAX(id_pembayaran) AS max_id
+                FROM pembayaran
+                GROUP BY id_transaksi
+            ) p2 ON p1.id_transaksi = p2.id_transaksi AND p1.id_pembayaran = p2.max_id
+        ) pb_latest ON t.id_transaksi = pb_latest.id_transaksi
+        ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC;"
 
         Using conn As MySqlConnection = GetKoneksi()
             conn.Open()

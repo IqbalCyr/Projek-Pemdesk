@@ -29,8 +29,8 @@ Module UsersDAO
                 conn.Open()
 
                 Dim querry As String =
-                    "SELECT id_user, username, nama_lengkap, no_hp, password, alamat, role, is_active " &
-                    "FROM users WHERE username = @nama;"
+                    "SELECT id_pengguna, username, nama_lengkap, no_hp, password, alamat, role, is_active " &
+                    "FROM pengguna WHERE username = @nama;"
 
                 Using cmd As New MySqlCommand(querry, conn)
                     cmd.Parameters.AddWithValue("@nama", nama)
@@ -48,12 +48,12 @@ Module UsersDAO
                                 ' Tandai untuk upgrade hash (dikerjakan setelah reader & koneksi ditutup).
                                 If PasswordHelper.ButuhRehash(passdb) AndAlso
                                    Not passdb.StartsWith("$2", StringComparison.Ordinal) Then
-                                    idUpgrade = Convert.ToInt32(reader("id_user"))
+                                     idUpgrade = Convert.ToInt32(reader("id_pengguna"))
                                 End If
 
                                 ' Hash/sandi sengaja TIDAK disimpan di objek sesi.
                                 kasirAktif = New Kasir(
-                                    Convert.ToInt32(reader("id_user")),
+                                    Convert.ToInt32(reader("id_pengguna")),
                                     reader("username").ToString(),
                                     String.Empty,
                                     reader("role").ToString(),

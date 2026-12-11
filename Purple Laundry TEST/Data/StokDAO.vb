@@ -12,9 +12,9 @@ Public NotInheritable Class StokDAO
             "SELECT s.id_stok, s.nama_barang, s.satuan, s.qty, s.min_stok, s.is_active, " &
             "       COALESCE(( " &
             "           SELECT ed.harga_satuan " &
-            "           FROM expense_detail ed " &
+            "           FROM detail_pengeluaran ed " &
             "           WHERE ed.id_stok = s.id_stok " &
-            "           ORDER BY ed.id_expense_detail DESC " &
+            "           ORDER BY ed.id_detail_pengeluaran DESC " &
             "           LIMIT 1 " &
             "       ), 0) AS harga_beli_terakhir " &
             "FROM stok s " &
@@ -46,8 +46,8 @@ Public NotInheritable Class StokDAO
     Public Shared Function AmbilRingkasanExpenseBulan(tahun As Integer, bulan As Integer) As (Total As Decimal, JumlahTransaksi As Integer)
         Const sql As String =
             "SELECT COALESCE(SUM(total), 0) AS total_bulan, COUNT(*) AS jml_trx " &
-            "FROM expense " &
-            "WHERE YEAR(expense_date) = @tahun AND MONTH(expense_date) = @bulan;"
+            "FROM pengeluaran " &
+            "WHERE YEAR(tanggal_pengeluaran) = @tahun AND MONTH(tanggal_pengeluaran) = @bulan;"
 
         Using conn As MySqlConnection = getconn()
             If conn.State <> ConnectionState.Open Then conn.Open()
@@ -99,11 +99,11 @@ Public NotInheritable Class StokDAO
 
         Dim sql As String =
             "SELECT l.id_log, l.id_stok, s.nama_barang, s.satuan, l.tipe, l.qty, " &
-            "       l.id_transaksi, l.id_expense_detail, l.tanggal, COALESCE(l.keterangan, '') AS keterangan, " &
+            "       l.id_transaksi, l.id_detail_pengeluaran, l.tanggal, COALESCE(l.keterangan, '') AS keterangan, " &
             "       COALESCE(u.nama_lengkap, 'Sistem') AS nama_user " &
             "FROM stok_log l " &
             "INNER JOIN stok s ON l.id_stok = s.id_stok " &
-            "LEFT JOIN users u ON l.id_user = u.id_user " &
+            "LEFT JOIN pengguna u ON l.id_pengguna = u.id_pengguna " &
             If(idStok.HasValue, "WHERE l.id_stok = @id_stok ", "") &
             "ORDER BY l.tanggal DESC, l.id_log DESC " &
             "LIMIT @limit;"
@@ -123,7 +123,7 @@ Public NotInheritable Class StokDAO
                             .Tipe = Convert.ToString(rdr("tipe")),
                             .Qty = Convert.ToDecimal(rdr("qty")),
                             .IdTransaksi = If(IsDBNull(rdr("id_transaksi")), CType(Nothing, Integer?), Convert.ToInt32(rdr("id_transaksi"))),
-                            .IdExpenseDetail = If(IsDBNull(rdr("id_expense_detail")), CType(Nothing, Integer?), Convert.ToInt32(rdr("id_expense_detail"))),
+                             .IdExpenseDetail = If(IsDBNull(rdr("id_detail_pengeluaran")), CType(Nothing, Integer?), Convert.ToInt32(rdr("id_detail_pengeluaran"))),
                             .Tanggal = Convert.ToDateTime(rdr("tanggal")),
                             .Keterangan = Convert.ToString(rdr("keterangan")),
                             .NamaUser = Convert.ToString(rdr("nama_user"))
@@ -182,8 +182,8 @@ Public NotInheritable Class StokDAO
 
                         If saldoAwal > 0D Then
                             Const sqlLogAwal As String =
-                                "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_expense_detail, id_user, tanggal, keterangan) " &
-                                "VALUES (@id_stok, 'masuk', @qty, NULL, NULL, @id_user, NOW(), 'Saldo awal master bahan');"
+                                 "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_detail_pengeluaran, id_pengguna, tanggal, keterangan) " &
+                                 "VALUES (@id_stok, 'masuk', @qty, NULL, NULL, @id_user, NOW(), 'Saldo awal master bahan');"
                             Using cmdLog As New MySqlCommand(sqlLogAwal, conn, trx)
                                 cmdLog.Parameters.AddWithValue("@id_stok", idBaru)
                                 cmdLog.Parameters.AddWithValue("@qty", saldoAwal)
@@ -219,12 +219,12 @@ Public NotInheritable Class StokDAO
                                       tanggalBeli.Date.Add(DateTime.Now.TimeOfDay))
 
         Const sqlInsertExpense As String =
-            "INSERT INTO expense (expense_date, total, catatan, id_user) " &
+            "INSERT INTO pengeluaran (tanggal_pengeluaran, total, catatan, id_pengguna) " &
             "VALUES (@expense_date, @total, @catatan, @id_user); " &
             "SELECT LAST_INSERT_ID();"
 
         Const sqlInsertDetail As String =
-            "INSERT INTO expense_detail (id_expense, id_stok, qty, harga_satuan, subtotal) " &
+            "INSERT INTO detail_pengeluaran (id_pengeluaran, id_stok, qty, harga_satuan, subtotal) " &
             "VALUES (@id_expense, @id_stok, @qty, @harga_satuan, @subtotal); " &
             "SELECT LAST_INSERT_ID();"
 
@@ -232,7 +232,7 @@ Public NotInheritable Class StokDAO
             "UPDATE stok SET qty = qty + @qty WHERE id_stok = @id_stok;"
 
         Const sqlInsertLog As String =
-            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_expense_detail, id_user, tanggal, keterangan) " &
+            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_detail_pengeluaran, id_pengguna, tanggal, keterangan) " &
             "VALUES (@id_stok, 'masuk', @qty, NULL, @id_expense_detail, @id_user, @tanggal, @keterangan);"
 
         Using conn As MySqlConnection = getconn()
@@ -310,7 +310,7 @@ Public NotInheritable Class StokDAO
             "UPDATE stok SET qty = @qty_baru WHERE id_stok = @id_stok;"
 
         Const sqlInsertLog As String =
-            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_expense_detail, id_user, tanggal, keterangan) " &
+            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_detail_pengeluaran, id_pengguna, tanggal, keterangan) " &
             "VALUES (@id_stok, 'koreksi', @selisih, NULL, NULL, @id_user, NOW(), @keterangan);"
 
         Using conn As MySqlConnection = getconn()
@@ -374,12 +374,12 @@ Public NotInheritable Class StokDAO
         Dim ketFinal As String = If(String.IsNullOrWhiteSpace(keterangan), "Pembelian stok bahan", keterangan.Trim())
 
         Const sqlExpense As String =
-            "INSERT INTO expense (expense_date, total, catatan, id_user) " &
+            "INSERT INTO pengeluaran (tanggal_pengeluaran, total, catatan, id_pengguna) " &
             "VALUES (@expense_date, @total, @catatan, @id_user); " &
             "SELECT LAST_INSERT_ID();"
 
         Const sqlDetail As String =
-            "INSERT INTO expense_detail (id_expense, id_stok, qty, harga_satuan, subtotal) " &
+            "INSERT INTO detail_pengeluaran (id_pengeluaran, id_stok, qty, harga_satuan, subtotal) " &
             "VALUES (@id_expense, @id_stok, @qty, @harga_satuan, @subtotal); " &
             "SELECT LAST_INSERT_ID();"
 
@@ -387,7 +387,7 @@ Public NotInheritable Class StokDAO
             "UPDATE stok SET qty = qty + @qty WHERE id_stok = @id_stok AND is_active = 1;"
 
         Const sqlLog As String =
-            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_expense_detail, id_user, tanggal, keterangan) " &
+            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_detail_pengeluaran, id_pengguna, tanggal, keterangan) " &
             "VALUES (@id_stok, 'masuk', @qty, NULL, @id_expense_detail, @id_user, @tanggal, @keterangan);"
 
         Using conn As MySqlConnection = getconn()

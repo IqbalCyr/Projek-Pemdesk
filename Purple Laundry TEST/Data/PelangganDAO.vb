@@ -16,12 +16,12 @@ Public Class PelangganDAO
 
         Dim sql As String = "
             SELECT
-                (SELECT COUNT(*) FROM customers) AS total_pelanggan,
-                (SELECT COUNT(*) FROM customers WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)) AS pelanggan_baru_7_hari,
-                (SELECT COUNT(DISTINCT id_cust) FROM transaksi WHERE status <> 'batal' AND tanggal_trx >= DATE_SUB(NOW(), INTERVAL 30 DAY)) AS pelanggan_aktif_30_hari,
+                (SELECT COUNT(*) FROM pelanggan) AS total_pelanggan,
+                (SELECT COUNT(*) FROM pelanggan WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)) AS pelanggan_baru_7_hari,
+                (SELECT COUNT(DISTINCT id_pelanggan) FROM transaksi WHERE status <> 'batal' AND tanggal_trx >= DATE_SUB(NOW(), INTERVAL 30 DAY)) AS pelanggan_aktif_30_hari,
                 (
                     SELECT COALESCE(
-                        COUNT(*) / NULLIF((SELECT COUNT(*) FROM customers WHERE is_active = 1), 0),
+                        COUNT(*) / NULLIF((SELECT COUNT(*) FROM pelanggan WHERE is_active = 1), 0),
                         0
                     )
                     FROM transaksi
@@ -51,7 +51,7 @@ Public Class PelangganDAO
 
         Dim sql As String = "
             SELECT
-                c.id_cust,
+                c.id_pelanggan,
                 c.nama,
                 c.hp,
                 COALESCE(NULLIF(TRIM(c.alamat), ''), '-') AS alamat,
@@ -59,12 +59,12 @@ Public Class PelangganDAO
                 c.created_at,
                 COUNT(t.id_transaksi) AS total_pesanan,
                 MAX(t.tanggal_trx) AS terakhir_order
-            FROM customers c
+            FROM pelanggan c
             LEFT JOIN transaksi t
-                ON t.id_cust = c.id_cust
+                ON t.id_pelanggan = c.id_pelanggan
                AND t.status <> 'batal'
             GROUP BY
-                c.id_cust,
+                c.id_pelanggan,
                 c.nama,
                 c.hp,
                 c.alamat,
@@ -72,13 +72,13 @@ Public Class PelangganDAO
                 c.created_at
             ORDER BY
                 COALESCE(MAX(t.tanggal_trx), c.created_at) DESC,
-                c.id_cust DESC;"
+                c.id_pelanggan DESC;"
 
         Using conn As New MySqlConnection(ConnectionString)
             Using cmd As New MySqlCommand(sql, conn)
                 conn.Open()
                 Using reader As MySqlDataReader = cmd.ExecuteReader()
-                    Dim idxId As Integer = reader.GetOrdinal("id_cust")
+                    Dim idxId As Integer = reader.GetOrdinal("id_pelanggan")
                     Dim idxNama As Integer = reader.GetOrdinal("nama")
                     Dim idxHp As Integer = reader.GetOrdinal("hp")
                     Dim idxAlamat As Integer = reader.GetOrdinal("alamat")
@@ -115,7 +115,7 @@ Public Class PelangganDAO
 
     Public Shared Function TambahPelanggan(nama As String, hp As String, alamat As String, Optional catatan As String = Nothing) As Boolean
         Dim sql As String = "
-            INSERT INTO customers (nama, hp, alamat, is_active, created_at)
+            INSERT INTO pelanggan (nama, hp, alamat, is_active, created_at)
             VALUES (@nama, @hp, @alamat, 1, NOW());"
 
         Using conn As New MySqlConnection(ConnectionString)
@@ -156,7 +156,7 @@ Public Class PelangganDAO
     End Function
 
     Public Shared Function UbahStatusAktif(idPelanggan As Integer, aktif As Boolean) As Boolean
-        Dim sql As String = "UPDATE customers SET is_active = @aktif WHERE id_cust = @id;"
+        Dim sql As String = "UPDATE pelanggan SET is_active = @aktif WHERE id_pelanggan = @id;"
 
         Using conn As New MySqlConnection(ConnectionString)
             Using cmd As New MySqlCommand(sql, conn)
@@ -170,11 +170,11 @@ Public Class PelangganDAO
 
     Public Shared Function UpdatePelanggan(idPelanggan As Integer, nama As String, hp As String, alamat As String, Optional catatan As String = Nothing) As Boolean
         Dim sql As String = "
-            UPDATE customers
+            UPDATE pelanggan
             SET nama = @nama,
                 hp = @hp,
                 alamat = @alamat
-            WHERE id_cust = @id;"
+            WHERE id_pelanggan = @id;"
 
         Using conn As New MySqlConnection(ConnectionString)
             Using cmd As New MySqlCommand(sql, conn)
@@ -212,7 +212,7 @@ Public Class PelangganDAO
                 ON t.id_layanan = l.id_layanan
             LEFT JOIN v_transaksi_pembayaran v
                 ON v.id_transaksi = t.id_transaksi
-            WHERE t.id_cust = @id
+            WHERE t.id_pelanggan = @id
             ORDER BY t.tanggal_trx DESC, t.id_transaksi DESC;"
 
         Using conn As New MySqlConnection(ConnectionString)
