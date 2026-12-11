@@ -82,13 +82,13 @@ Public NotInheritable Class LaporanDAO
         As List(Of LaporanModel.LaporanBaris)
 
         Const sql As String =
-            "SELECT e.id_expense, e.expense_date, e.catatan, e.total, " &
+            "SELECT e.id_pengeluaran, e.tanggal_pengeluaran, e.catatan, e.total, " &
             "       s.nama_barang, s.satuan, d.qty, d.subtotal " &
-            "FROM expense e " &
-            "LEFT JOIN expense_detail d ON d.id_expense = e.id_expense " &
+            "FROM pengeluaran e " &
+            "LEFT JOIN detail_pengeluaran d ON d.id_pengeluaran = e.id_pengeluaran " &
             "LEFT JOIN stok s ON s.id_stok = d.id_stok " &
-            "WHERE e.expense_date >= @dari AND e.expense_date < @sampai " &
-            "ORDER BY e.expense_date DESC, e.id_expense, d.id_expense_detail"
+            "WHERE e.tanggal_pengeluaran >= @dari AND e.tanggal_pengeluaran < @sampai " &
+            "ORDER BY e.tanggal_pengeluaran DESC, e.id_pengeluaran, d.id_detail_pengeluaran"
 
         Dim daftar As New List(Of LaporanModel.LaporanBaris)()
         Dim idTerakhir As Integer = -1
@@ -99,7 +99,7 @@ Public NotInheritable Class LaporanDAO
             cmd.Parameters.AddWithValue("@sampai", sampai)
             Using rd As MySqlDataReader = cmd.ExecuteReader()
                 While rd.Read()
-                    Dim idExp As Integer = Convert.ToInt32(rd("id_expense"))
+                    Dim idExp As Integer = Convert.ToInt32(rd("id_pengeluaran"))
                     Dim barisPertama As Boolean = (idExp <> idTerakhir)
                     If barisPertama Then
                         idTerakhir = idExp
@@ -123,7 +123,7 @@ Public NotInheritable Class LaporanDAO
 
                     daftar.Add(New LaporanModel.LaporanBaris With {
                         .Transaksi = "BELI-" & idExp.ToString("0000"),
-                        .Tanggal = Convert.ToDateTime(rd("expense_date")),
+                        .Tanggal = Convert.ToDateTime(rd("tanggal_pengeluaran")),
                         .Jenis = "Pengeluaran",
                         .Item = item,
                         .Jumlah = jumlah,

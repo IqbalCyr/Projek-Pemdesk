@@ -71,20 +71,22 @@ Public Class FormDaftarPesanan
     ' ------------------------------------------------------------------
     Private Sub LoadData(Optional keyword As String = "")
         Dim sql As String =
-            "SELECT t.id_transaksi, p.nama AS pelanggan, k.nama AS kasir, " &
-            "       l.tipe_layanan, t.berat, t.total_harga, " &
-            "       t.tanggal_transaksi, t.estimasi_selesai, t.status, t.tanggal_keluar " &
+            "SELECT t.id_transaksi, p.nama AS pelanggan, u.nama_lengkap AS kasir, " &
+            "       l.nama_layanan AS tipe_layanan, t.qty AS berat, t.total_harga, " &
+            "       t.tanggal_trx AS tanggal_transaksi, " &
+            "       t.tanggal_estimasi_selesai AS estimasi_selesai, t.status, " &
+            "       t.tanggal_diambil AS tanggal_keluar " &
             "FROM transaksi t " &
             "JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan " &
-            "JOIN kasir k     ON t.id_kasir     = k.id_kasir " &
+            "JOIN pengguna u  ON t.id_pengguna  = u.id_pengguna " &
             "JOIN layanan l   ON t.id_layanan   = l.id_layanan "
 
         Dim pakaiFilter As Boolean = Not String.IsNullOrWhiteSpace(keyword)
         If pakaiFilter Then
             sql &= "WHERE CAST(t.id_transaksi AS CHAR) LIKE @kw " &
                    "   OR p.nama LIKE @kw " &
-                   "   OR k.nama LIKE @kw " &
-                   "   OR l.tipe_layanan LIKE @kw " &
+                   "   OR u.nama_lengkap LIKE @kw " &
+                   "   OR l.nama_layanan LIKE @kw " &
                    "   OR t.status LIKE @kw "
         End If
         sql &= "ORDER BY t.id_transaksi DESC"

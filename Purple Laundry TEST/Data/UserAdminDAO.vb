@@ -87,11 +87,11 @@ Friend Module UserAdminDAO
                 conn.Open()
 
                 Dim sql As String =
-                    "SELECT u.id_user, u.username, u.nama_lengkap, u.no_hp, u.alamat, u.role, u.is_active, u.created_at, " &
-                    "  (SELECT COUNT(*) FROM transaksi  t WHERE t.id_user = u.id_user) AS jml_nota, " &
-                    "  (SELECT COUNT(*) FROM pembayaran p WHERE p.id_user = u.id_user) AS jml_bayar, " &
-                    "  (SELECT COUNT(*) FROM expense    e WHERE e.id_user = u.id_user) AS jml_expense " &
-                    "FROM users u " &
+                    "SELECT u.id_pengguna AS id_user, u.username, u.nama_lengkap, u.no_hp, u.alamat, u.role, u.is_active, u.created_at, " &
+                    "  (SELECT COUNT(*) FROM transaksi  t WHERE t.id_pengguna = u.id_pengguna) AS jml_nota, " &
+                    "  (SELECT COUNT(*) FROM pembayaran p WHERE p.id_pengguna = u.id_pengguna) AS jml_bayar, " &
+                    "  (SELECT COUNT(*) FROM pengeluaran e WHERE e.id_pengguna = u.id_pengguna) AS jml_expense " &
+                    "FROM pengguna u " &
                     "ORDER BY u.is_active DESC, u.role ASC, u.nama_lengkap ASC;"
 
                 Using cmd As New MySqlCommand(sql, conn)
@@ -169,7 +169,7 @@ Friend Module UserAdminDAO
                 conn.Open()
 
                 Dim sql As String =
-                    "INSERT INTO users (username, nama_lengkap, no_hp, password, alamat, role, is_active) " &
+                    "INSERT INTO pengguna (username, nama_lengkap, no_hp, password, alamat, role, is_active) " &
                     "VALUES (@username, @nama, @hp, @hash, @alamat, @role, 1);"
 
                 Using cmd As New MySqlCommand(sql, conn)
@@ -232,8 +232,8 @@ Friend Module UserAdminDAO
                     End If
 
                     Dim sql As String =
-                        "UPDATE users SET username=@username, nama_lengkap=@nama, no_hp=@hp, " &
-                        "alamat=@alamat, role=@role WHERE id_user=@id;"
+                        "UPDATE pengguna SET username=@username, nama_lengkap=@nama, no_hp=@hp, " &
+                        "alamat=@alamat, role=@role WHERE id_pengguna=@id;"
                     Using cmd As New MySqlCommand(sql, conn, tx)
                         cmd.Parameters.AddWithValue("@username", u.Username.Trim())
                         cmd.Parameters.AddWithValue("@nama", u.NamaLengkap.Trim())
@@ -276,7 +276,7 @@ Friend Module UserAdminDAO
                 End If
                 conn.Open()
 
-                Using cmd As New MySqlCommand("UPDATE users SET password=@hash WHERE id_user=@id;", conn)
+                Using cmd As New MySqlCommand("UPDATE pengguna SET password=@hash WHERE id_pengguna=@id;", conn)
                     cmd.Parameters.AddWithValue("@hash", hash)
                     cmd.Parameters.AddWithValue("@id", idUser)
                     If cmd.ExecuteNonQuery() = 0 Then Return HasilAksi.TidakDitemukan
@@ -319,7 +319,7 @@ Friend Module UserAdminDAO
                         End If
                     End If
 
-                    Using cmd As New MySqlCommand("UPDATE users SET is_active=@aktif WHERE id_user=@id;", conn, tx)
+                    Using cmd As New MySqlCommand("UPDATE pengguna SET is_active=@aktif WHERE id_pengguna=@id;", conn, tx)
                         cmd.Parameters.AddWithValue("@aktif", If(aktif, 1, 0))
                         cmd.Parameters.AddWithValue("@id", idUser)
                         cmd.ExecuteNonQuery()
@@ -347,7 +347,7 @@ Friend Module UserAdminDAO
             Using conn As MySqlConnection = getconn()
                 If conn Is Nothing Then Return
                 conn.Open()
-                Using cmd As New MySqlCommand("UPDATE users SET password=@hash WHERE id_user=@id;", conn)
+                Using cmd As New MySqlCommand("UPDATE pengguna SET password=@hash WHERE id_pengguna=@id;", conn)
                     cmd.Parameters.AddWithValue("@hash", hashBaru)
                     cmd.Parameters.AddWithValue("@id", idUser)
                     cmd.ExecuteNonQuery()
@@ -393,7 +393,7 @@ Friend Module UserAdminDAO
     ''' <summary>Baca role & status satu user dengan kunci baris (FOR UPDATE). False bila tak ada.</summary>
     Private Function BacaRoleStatus(conn As MySqlConnection, tx As MySqlTransaction, idUser As Integer,
                                     ByRef role As String, ByRef aktif As Boolean) As Boolean
-        Using cmd As New MySqlCommand("SELECT role, is_active FROM users WHERE id_user=@id FOR UPDATE;", conn, tx)
+        Using cmd As New MySqlCommand("SELECT role, is_active FROM pengguna WHERE id_pengguna=@id FOR UPDATE;", conn, tx)
             cmd.Parameters.AddWithValue("@id", idUser)
             Using rd As MySqlDataReader = cmd.ExecuteReader()
                 If Not rd.Read() Then Return False
@@ -408,7 +408,7 @@ Friend Module UserAdminDAO
     Private Function HitungAdminAktif(conn As MySqlConnection, tx As MySqlTransaction,
                                       kecualiId As Integer, kunci As Boolean) As Integer
         Dim sql As String =
-            "SELECT COUNT(*) FROM users WHERE role='admin' AND is_active=1 AND id_user <> @kecuali" &
+            "SELECT COUNT(*) FROM pengguna WHERE role='admin' AND is_active=1 AND id_pengguna <> @kecuali" &
             If(kunci, " FOR UPDATE;", ";")
         Using cmd As New MySqlCommand(sql, conn, tx)
             cmd.Parameters.AddWithValue("@kecuali", kecualiId)

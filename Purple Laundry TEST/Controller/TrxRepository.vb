@@ -22,9 +22,9 @@ Public Module TrxRepository
 
     Private Const SqlSumberNota As String =
         " FROM transaksi t " &
-        "LEFT JOIN customers c ON c.id_cust = t.id_cust " &
+        "LEFT JOIN pelanggan c ON c.id_pelanggan = t.id_pelanggan " &
         "LEFT JOIN layanan l ON l.id_layanan = t.id_layanan " &
-        "LEFT JOIN users u ON u.id_user = t.id_user " &
+        "LEFT JOIN pengguna u ON u.id_pengguna = t.id_pengguna " &
         "LEFT JOIN v_transaksi_pembayaran v ON v.id_transaksi = t.id_transaksi " &
         "LEFT JOIN (" &
         "SELECT id_transaksi, " &
@@ -36,7 +36,7 @@ Public Module TrxRepository
         "LEFT JOIN transaksi_wa wa ON wa.id_wa = w.id_wa_akhir "
 
     Private Const SqlKolomNota As String =
-        "SELECT t.id_transaksi, t.no_nota, t.id_cust, t.id_layanan, t.id_user, t.qty, t.harga_satuan, " &
+        "SELECT t.id_transaksi, t.no_nota, t.id_pelanggan AS id_cust, t.id_layanan, t.id_pengguna AS id_user, t.qty, t.harga_satuan, " &
         "t.is_express, t.diskon, t.total_harga, t.tanggal_trx, t.tanggal_estimasi_selesai, " &
         "t.tanggal_selesai, t.tanggal_diambil, t.status, t.catatan, " &
         "c.nama AS nama_cust, c.hp AS hp_cust, l.nama_layanan, l.unit AS unit_layanan, " &
@@ -47,17 +47,17 @@ Public Module TrxRepository
     Private Const SqlKolomBayar As String =
         "SELECT p.id_transaksi, p.tanggal_bayar, p.jumlah, p.metode, u.nama_lengkap AS nama_kasir " &
         "FROM pembayaran p " &
-        "LEFT JOIN users u ON u.id_user = p.id_user "
+        "LEFT JOIN pengguna u ON u.id_pengguna = p.id_pengguna "
 
     ' ------------------------------------------------------------------ Master data
 
     ''' <summary>Pelanggan aktif; nama atau HP mengandung kata kunci (kosong = semua).</summary>
     Public Function GetCustomers(keyword As String) As List(Of CustomerItem)
         Dim sql As String =
-            "SELECT id_cust, nama, hp, alamat, is_active FROM customers " &
+            "SELECT id_pelanggan AS id_cust, nama, hp, alamat, is_active FROM pelanggan " &
             "WHERE is_active = 1 " &
             "AND (@kata = '' OR LOCATE(@kata, nama) > 0 OR LOCATE(@kata, hp) > 0) " &
-            "ORDER BY nama, id_cust"
+            "ORDER BY nama, id_pelanggan"
         Dim hasil As New List(Of CustomerItem)()
 
         Try

@@ -101,7 +101,7 @@ Public Module TrxRepositoryTulis
         Dim idTransaksi As Integer
 
         Dim sql As String =
-            "INSERT INTO transaksi (no_nota, id_cust, id_layanan, id_user, qty, harga_satuan, is_express, " &
+            "INSERT INTO transaksi (no_nota, id_pelanggan, id_layanan, id_pengguna, qty, harga_satuan, is_express, " &
             "diskon, total_harga, tanggal_trx, tanggal_estimasi_selesai, status, catatan) " &
             "VALUES (@noNota, @idCust, @idLayanan, @idUser, @qty, @harga, @express, " &
             "@diskon, @total, @tanggal, @estimasi, @status, @catatan)"
@@ -251,7 +251,7 @@ Public Module TrxRepositoryTulis
 
                 Dim sql As String =
                     "UPDATE transaksi_wa SET status_wa_lama = @terkirim, tanggal_kirim = @waktu, " &
-                    "no_tujuan = @nomor, id_user = @idUser " &
+                    "no_tujuan = @nomor, id_pengguna = @idUser " &
                     "WHERE id_transaksi = @id AND status_wa_lama = @belum AND tanggal_kirim IS NULL"
                 Using cmd As MySqlCommand = Perintah(conn, trans, sql,
                         P("@terkirim", TrxKonstanta.WaTerkirim), P("@waktu", WaktuSekarang()),
@@ -282,7 +282,7 @@ Public Module TrxRepositoryTulis
             DalamTransaksi(
                 Sub(conn, trans)
                     Using cmd As MySqlCommand = Perintah(conn, trans,
-                            "INSERT INTO customers (nama, hp, alamat, is_active) VALUES (@nama, @hp, @alamat, 1)",
+                            "INSERT INTO pelanggan (nama, hp, alamat, is_active) VALUES (@nama, @hp, @alamat, 1)",
                             P("@nama", namaBersih), P("@hp", hpBersih), P("@alamat", alamatBersih))
                         cmd.ExecuteNonQuery()
                         idBaru = Convert.ToInt32(cmd.LastInsertedId)
@@ -364,7 +364,7 @@ ORDER BY ls.id_stok;",
                              tipe As String, qty As Decimal, idTransaksi As Integer,
                              idUser As Integer, waktu As DateTime, keterangan As String)
         Dim sql As String =
-            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_user, tanggal, keterangan) " &
+            "INSERT INTO stok_log (id_stok, tipe, qty, id_transaksi, id_pengguna, tanggal, keterangan) " &
             "VALUES (@idStok, @tipe, @qty, @idTransaksi, @idUser, @tanggal, @keterangan)"
         Using cmd As MySqlCommand = Perintah(conn, trans, sql,
                 P("@idStok", idStok), P("@tipe", tipe), P("@qty", qty), P("@idTransaksi", idTransaksi),
@@ -405,7 +405,7 @@ ORDER BY ls.id_stok;",
     Private Function AmbilHpPelangganAktif(conn As MySqlConnection, trans As MySqlTransaction,
                                            idCust As Integer) As String
         Using cmd As MySqlCommand = Perintah(conn, trans,
-                "SELECT hp FROM customers WHERE id_cust = @id AND is_active = 1", P("@id", idCust))
+                "SELECT hp FROM pelanggan WHERE id_pelanggan = @id AND is_active = 1", P("@id", idCust))
             Dim nilai As Object = cmd.ExecuteScalar()
             If nilai Is Nothing Then Throw New ApplicationException("Pelanggan tidak ditemukan atau sudah nonaktif.")
             Return Convert.ToString(nilai)
@@ -415,14 +415,14 @@ ORDER BY ls.id_stok;",
     ' Untuk nota yang sudah ada: pelanggan nonaktif tetap boleh dibaca nomornya.
     Private Function AmbilHp(conn As MySqlConnection, trans As MySqlTransaction, idCust As Integer) As String
         Using cmd As MySqlCommand = Perintah(conn, trans,
-                "SELECT hp FROM customers WHERE id_cust = @id", P("@id", idCust))
+                "SELECT hp FROM pelanggan WHERE id_pelanggan = @id", P("@id", idCust))
             Return Convert.ToString(cmd.ExecuteScalar())
         End Using
     End Function
 
     Private Function KunciNota(conn As MySqlConnection, trans As MySqlTransaction, noNota As String) As NotaTerkunci
         Dim sql As String =
-            "SELECT id_transaksi, id_cust, id_layanan, qty, total_harga, status " &
+            "SELECT id_transaksi, id_pelanggan AS id_cust, id_layanan, qty, total_harga, status " &
             "FROM transaksi WHERE no_nota = @noNota FOR UPDATE"
         Using cmd As MySqlCommand = Perintah(conn, trans, sql, P("@noNota", noNota))
             Using r As MySqlDataReader = cmd.ExecuteReader()
@@ -450,7 +450,7 @@ ORDER BY ls.id_stok;",
                                 waktu As DateTime, jumlah As Decimal, metode As String,
                                 statusBayar As String, idUser As Integer)
         Dim sql As String =
-            "INSERT INTO pembayaran (id_transaksi, tanggal_bayar, jumlah, metode, status_pembayaran, id_user) " &
+            "INSERT INTO pembayaran (id_transaksi, tanggal_bayar, jumlah, metode, status_pembayaran, id_pengguna) " &
             "VALUES (@idTransaksi, @tanggal, @jumlah, @metode, @status, @idUser)"
         Using cmd As MySqlCommand = Perintah(conn, trans, sql,
                 P("@idTransaksi", idTransaksi), P("@tanggal", waktu), P("@jumlah", jumlah),
@@ -465,7 +465,7 @@ ORDER BY ls.id_stok;",
         Dim nomor As String = NomorWaValid(hp)
         Dim adaNomor As Boolean = nomor.Length > 0
         Dim sql As String =
-            "INSERT INTO transaksi_wa (id_transaksi, id_user, no_tujuan, jenis_pesan, status_wa_lama, pesan_ringkas) " &
+            "INSERT INTO transaksi_wa (id_transaksi, id_pengguna, no_tujuan, jenis_pesan, status_wa_lama, pesan_ringkas) " &
             "VALUES (@idTransaksi, @idUser, @nomor, @jenis, @status, @ringkas)"
         Using cmd As MySqlCommand = Perintah(conn, trans, sql,
                 P("@idTransaksi", idTransaksi), P("@idUser", idUser),

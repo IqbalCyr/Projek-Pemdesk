@@ -12,9 +12,9 @@ Module TransaksiDAO
                               "COALESCE(t.tanggal_estimasi_selesai, t.tanggal_trx) AS tanggal_estimasi_selesai, " &
                               "t.status, COALESCE(pb_latest.status_pembayaran, 'belum_lunas') AS status_pembayaran " &
                               "FROM transaksi t " &
-                              "LEFT JOIN customers c ON t.id_cust = c.id_cust " &
+                              "LEFT JOIN pelanggan c ON t.id_pelanggan = c.id_pelanggan " &
                               "LEFT JOIN layanan l ON t.id_layanan = l.id_layanan " &
-                              "LEFT JOIN users u ON t.id_user = u.id_user " &
+                              "LEFT JOIN pengguna u ON t.id_pengguna = u.id_pengguna " &
                               "LEFT JOIN (" &
                               "    SELECT p1.id_transaksi, p1.status_pembayaran " &
                               "    FROM pembayaran p1 " &
