@@ -54,10 +54,9 @@ Partial Class MenuUtama
         pnlSidebar99.Controls.Add(pnlBrand99)
         pnlSidebar99.Dock = DockStyle.Left
         pnlSidebar99.Location = New Point(0, 0)
-        pnlSidebar99.Margin = New Padding(3, 2, 3, 2)
         pnlSidebar99.Name = "pnlSidebar99"
-        pnlSidebar99.Padding = New Padding(10, 0, 10, 9)
-        pnlSidebar99.Size = New Size(240, 661)
+        pnlSidebar99.Padding = New Padding(11, 0, 11, 12)
+        pnlSidebar99.Size = New Size(274, 881)
         pnlSidebar99.TabIndex = 0
         ' 
         ' pnlNavContainer99
@@ -73,10 +72,9 @@ Partial Class MenuUtama
         pnlNavContainer99.Controls.Add(btnNavLaporan99)
         pnlNavContainer99.Dock = DockStyle.Fill
         pnlNavContainer99.FlowDirection = FlowDirection.TopDown
-        pnlNavContainer99.Location = New Point(10, 136)
-        pnlNavContainer99.Margin = New Padding(3, 2, 3, 2)
+        pnlNavContainer99.Location = New Point(11, 181)
         pnlNavContainer99.Name = "pnlNavContainer99"
-        pnlNavContainer99.Size = New Size(220, 462)
+        pnlNavContainer99.Size = New Size(252, 616)
         pnlNavContainer99.TabIndex = 2
         pnlNavContainer99.WrapContents = False
         ' 
@@ -87,11 +85,11 @@ Partial Class MenuUtama
         btnNavDashboard99.FlatStyle = FlatStyle.Flat
         btnNavDashboard99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavDashboard99.ForeColor = Color.White
-        btnNavDashboard99.Location = New Point(0, 2)
-        btnNavDashboard99.Margin = New Padding(0, 2, 0, 2)
+        btnNavDashboard99.Location = New Point(0, 3)
+        btnNavDashboard99.Margin = New Padding(0, 3, 0, 3)
         btnNavDashboard99.Name = "btnNavDashboard99"
-        btnNavDashboard99.Padding = New Padding(12, 0, 7, 0)
-        btnNavDashboard99.Size = New Size(198, 36)
+        btnNavDashboard99.Padding = New Padding(14, 0, 8, 0)
+        btnNavDashboard99.Size = New Size(226, 48)
         btnNavDashboard99.TabIndex = 1
         btnNavDashboard99.Text = "  Dashboard"
         btnNavDashboard99.TextAlign = ContentAlignment.MiddleLeft
@@ -102,10 +100,10 @@ Partial Class MenuUtama
         ' 
         lblCatMaster99.Font = New Font("Calibri", 8.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblCatMaster99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
-        lblCatMaster99.Location = New Point(12, 50)
-        lblCatMaster99.Margin = New Padding(12, 10, 0, 3)
+        lblCatMaster99.Location = New Point(14, 67)
+        lblCatMaster99.Margin = New Padding(14, 13, 0, 4)
         lblCatMaster99.Name = "lblCatMaster99"
-        lblCatMaster99.Size = New Size(186, 14)
+        lblCatMaster99.Size = New Size(213, 19)
         lblCatMaster99.TabIndex = 101
         lblCatMaster99.Text = "OPERASIONAL"
         lblCatMaster99.TextAlign = ContentAlignment.MiddleLeft
@@ -118,11 +116,11 @@ Partial Class MenuUtama
         btnNavTransaksi.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavTransaksi.ForeColor = Color.White
         btnNavTransaksi.ImageAlign = ContentAlignment.MiddleLeft
-        btnNavTransaksi.Location = New Point(0, 69)
-        btnNavTransaksi.Margin = New Padding(0, 2, 0, 2)
+        btnNavTransaksi.Location = New Point(0, 93)
+        btnNavTransaksi.Margin = New Padding(0, 3, 0, 3)
         btnNavTransaksi.Name = "btnNavTransaksi"
-        btnNavTransaksi.Padding = New Padding(12, 0, 7, 0)
-        btnNavTransaksi.Size = New Size(198, 34)
+        btnNavTransaksi.Padding = New Padding(14, 0, 8, 0)
+        btnNavTransaksi.Size = New Size(226, 45)
         btnNavTransaksi.TabIndex = 2
         btnNavTransaksi.Text = "Transaksi"
         btnNavTransaksi.TextAlign = ContentAlignment.MiddleLeft
@@ -136,11 +134,11 @@ Partial Class MenuUtama
         btnNavStok99.FlatStyle = FlatStyle.Flat
         btnNavStok99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavStok99.ForeColor = Color.White
-        btnNavStok99.Location = New Point(0, 107)
-        btnNavStok99.Margin = New Padding(0, 2, 0, 2)
+        btnNavStok99.Location = New Point(0, 144)
+        btnNavStok99.Margin = New Padding(0, 3, 0, 3)
         btnNavStok99.Name = "btnNavStok99"
-        btnNavStok99.Padding = New Padding(12, 0, 7, 0)
-        btnNavStok99.Size = New Size(198, 34)
+        btnNavStok99.Padding = New Padding(14, 0, 8, 0)
+        btnNavStok99.Size = New Size(226, 45)
         btnNavStok99.TabIndex = 3
         btnNavStok99.Text = "  Stok  Bahan"
         btnNavStok99.TextAlign = ContentAlignment.MiddleLeft
@@ -154,11 +152,11 @@ Partial Class MenuUtama
         btnNavPelanggan99.FlatStyle = FlatStyle.Flat
         btnNavPelanggan99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavPelanggan99.ForeColor = Color.White
-        btnNavPelanggan99.Location = New Point(0, 145)
-        btnNavPelanggan99.Margin = New Padding(0, 2, 0, 2)
+        btnNavPelanggan99.Location = New Point(0, 195)
+        btnNavPelanggan99.Margin = New Padding(0, 3, 0, 3)
         btnNavPelanggan99.Name = "btnNavPelanggan99"
-        btnNavPelanggan99.Padding = New Padding(12, 0, 7, 0)
-        btnNavPelanggan99.Size = New Size(198, 34)
+        btnNavPelanggan99.Padding = New Padding(14, 0, 8, 0)
+        btnNavPelanggan99.Size = New Size(226, 45)
         btnNavPelanggan99.TabIndex = 4
         btnNavPelanggan99.Text = "  Pelanggan"
         btnNavPelanggan99.TextAlign = ContentAlignment.MiddleLeft
@@ -169,10 +167,10 @@ Partial Class MenuUtama
         ' 
         lblCatKeuangan99.Font = New Font("Calibri", 8.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblCatKeuangan99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
-        lblCatKeuangan99.Location = New Point(12, 191)
-        lblCatKeuangan99.Margin = New Padding(12, 10, 0, 3)
+        lblCatKeuangan99.Location = New Point(14, 256)
+        lblCatKeuangan99.Margin = New Padding(14, 13, 0, 4)
         lblCatKeuangan99.Name = "lblCatKeuangan99"
-        lblCatKeuangan99.Size = New Size(186, 14)
+        lblCatKeuangan99.Size = New Size(213, 19)
         lblCatKeuangan99.TabIndex = 102
         lblCatKeuangan99.Text = "REKAP"
         lblCatKeuangan99.TextAlign = ContentAlignment.MiddleLeft
@@ -184,11 +182,11 @@ Partial Class MenuUtama
         btnNavLaporan99.FlatStyle = FlatStyle.Flat
         btnNavLaporan99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavLaporan99.ForeColor = Color.White
-        btnNavLaporan99.Location = New Point(0, 210)
-        btnNavLaporan99.Margin = New Padding(0, 2, 0, 2)
+        btnNavLaporan99.Location = New Point(0, 282)
+        btnNavLaporan99.Margin = New Padding(0, 3, 0, 3)
         btnNavLaporan99.Name = "btnNavLaporan99"
-        btnNavLaporan99.Padding = New Padding(12, 0, 7, 0)
-        btnNavLaporan99.Size = New Size(198, 34)
+        btnNavLaporan99.Padding = New Padding(14, 0, 8, 0)
+        btnNavLaporan99.Size = New Size(226, 45)
         btnNavLaporan99.TabIndex = 6
         btnNavLaporan99.Text = "  Laporan"
         btnNavLaporan99.TextAlign = ContentAlignment.MiddleLeft
@@ -203,11 +201,10 @@ Partial Class MenuUtama
         btnNavKeluar99.FlatStyle = FlatStyle.Flat
         btnNavKeluar99.Font = New Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNavKeluar99.ForeColor = Color.White
-        btnNavKeluar99.Location = New Point(10, 598)
-        btnNavKeluar99.Margin = New Padding(3, 2, 3, 2)
+        btnNavKeluar99.Location = New Point(11, 797)
         btnNavKeluar99.Name = "btnNavKeluar99"
-        btnNavKeluar99.Padding = New Padding(12, 0, 0, 0)
-        btnNavKeluar99.Size = New Size(220, 54)
+        btnNavKeluar99.Padding = New Padding(14, 0, 0, 0)
+        btnNavKeluar99.Size = New Size(252, 72)
         btnNavKeluar99.TabIndex = 9
         btnNavKeluar99.Text = "  Keluar"
         btnNavKeluar99.TextAlign = ContentAlignment.MiddleLeft
@@ -220,10 +217,9 @@ Partial Class MenuUtama
         pnlBrand99.Controls.Add(lblAppTitle99)
         pnlBrand99.Controls.Add(picAppLogo99)
         pnlBrand99.Dock = DockStyle.Top
-        pnlBrand99.Location = New Point(10, 0)
-        pnlBrand99.Margin = New Padding(3, 2, 3, 2)
+        pnlBrand99.Location = New Point(11, 0)
         pnlBrand99.Name = "pnlBrand99"
-        pnlBrand99.Size = New Size(220, 136)
+        pnlBrand99.Size = New Size(252, 181)
         pnlBrand99.TabIndex = 1
         ' 
         ' lblUserRole99
@@ -231,9 +227,9 @@ Partial Class MenuUtama
         lblUserRole99.AutoSize = True
         lblUserRole99.Font = New Font("Georgia", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         lblUserRole99.ForeColor = Color.FromArgb(CByte(175), CByte(225), CByte(227))
-        lblUserRole99.Location = New Point(82, 64)
+        lblUserRole99.Location = New Point(94, 85)
         lblUserRole99.Name = "lblUserRole99"
-        lblUserRole99.Size = New Size(39, 15)
+        lblUserRole99.Size = New Size(50, 18)
         lblUserRole99.TabIndex = 2
         lblUserRole99.Text = "ROLE"
         ' 
@@ -242,18 +238,17 @@ Partial Class MenuUtama
         lblAppTitle99.AutoSize = True
         lblAppTitle99.Font = New Font("Georgia", 9.5F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblAppTitle99.ForeColor = Color.White
-        lblAppTitle99.Location = New Point(78, 41)
+        lblAppTitle99.Location = New Point(89, 55)
         lblAppTitle99.Name = "lblAppTitle99"
-        lblAppTitle99.Size = New Size(144, 16)
+        lblAppTitle99.Size = New Size(166, 18)
         lblAppTitle99.TabIndex = 1
         lblAppTitle99.Text = "PURPLE LAUNDRY"
         ' 
         ' picAppLogo99
         ' 
-        picAppLogo99.Location = New Point(7, 32)
-        picAppLogo99.Margin = New Padding(3, 2, 3, 2)
+        picAppLogo99.Location = New Point(8, 43)
         picAppLogo99.Name = "picAppLogo99"
-        picAppLogo99.Size = New Size(68, 57)
+        picAppLogo99.Size = New Size(78, 76)
         picAppLogo99.SizeMode = PictureBoxSizeMode.StretchImage
         picAppLogo99.TabIndex = 1
         picAppLogo99.TabStop = False
@@ -299,11 +294,10 @@ Partial Class MenuUtama
         pnlTopBar99.Controls.Add(lblUserName99)
         pnlTopBar99.Controls.Add(picUserProfile99)
         pnlTopBar99.Dock = DockStyle.Top
-        pnlTopBar99.Location = New Point(240, 0)
-        pnlTopBar99.Margin = New Padding(3, 2, 3, 2)
+        pnlTopBar99.Location = New Point(274, 0)
         pnlTopBar99.Name = "pnlTopBar99"
-        pnlTopBar99.Padding = New Padding(0, 0, 12, 0)
-        pnlTopBar99.Size = New Size(1164, 42)
+        pnlTopBar99.Padding = New Padding(0, 0, 14, 0)
+        pnlTopBar99.Size = New Size(1331, 56)
         pnlTopBar99.TabIndex = 2
         ' 
         ' lblCurrentDate99
@@ -312,10 +306,10 @@ Partial Class MenuUtama
         lblCurrentDate99.Dock = DockStyle.Bottom
         lblCurrentDate99.Font = New Font("Calibri", 15F)
         lblCurrentDate99.ForeColor = Color.White
-        lblCurrentDate99.Location = New Point(0, 13)
+        lblCurrentDate99.Location = New Point(0, 18)
         lblCurrentDate99.Name = "lblCurrentDate99"
-        lblCurrentDate99.Padding = New Padding(10, 0, 0, 5)
-        lblCurrentDate99.Size = New Size(134, 29)
+        lblCurrentDate99.Padding = New Padding(11, 0, 0, 7)
+        lblCurrentDate99.Size = New Size(165, 38)
         lblCurrentDate99.TabIndex = 4
         lblCurrentDate99.Text = "DD/MM/YYYY"
         ' 
@@ -325,10 +319,10 @@ Partial Class MenuUtama
         lblUserName99.Dock = DockStyle.Right
         lblUserName99.Font = New Font("Calibri", 20F, FontStyle.Bold)
         lblUserName99.ForeColor = Color.White
-        lblUserName99.Location = New Point(1032, 0)
+        lblUserName99.Location = New Point(1175, 0)
         lblUserName99.Name = "lblUserName99"
-        lblUserName99.Padding = New Padding(0, 2, 0, 0)
-        lblUserName99.Size = New Size(88, 35)
+        lblUserName99.Padding = New Padding(0, 3, 0, 0)
+        lblUserName99.Size = New Size(110, 44)
         lblUserName99.TabIndex = 0
         lblUserName99.Text = "AKUN "
         lblUserName99.TextAlign = ContentAlignment.MiddleRight
@@ -336,11 +330,10 @@ Partial Class MenuUtama
         ' picUserProfile99
         ' 
         picUserProfile99.Dock = DockStyle.Right
-        picUserProfile99.Location = New Point(1120, 0)
-        picUserProfile99.Margin = New Padding(3, 2, 3, 2)
+        picUserProfile99.Location = New Point(1285, 0)
         picUserProfile99.Name = "picUserProfile99"
-        picUserProfile99.Padding = New Padding(0, 2, 0, 0)
-        picUserProfile99.Size = New Size(32, 42)
+        picUserProfile99.Padding = New Padding(0, 3, 0, 0)
+        picUserProfile99.Size = New Size(32, 56)
         picUserProfile99.SizeMode = PictureBoxSizeMode.AutoSize
         picUserProfile99.TabIndex = 3
         picUserProfile99.TabStop = False
@@ -349,22 +342,20 @@ Partial Class MenuUtama
         ' 
         pnlMainContent99.AutoScroll = True
         pnlMainContent99.Dock = DockStyle.Fill
-        pnlMainContent99.Location = New Point(240, 42)
-        pnlMainContent99.Margin = New Padding(3, 2, 3, 2)
+        pnlMainContent99.Location = New Point(274, 56)
         pnlMainContent99.Name = "pnlMainContent99"
-        pnlMainContent99.Size = New Size(1164, 619)
+        pnlMainContent99.Size = New Size(1331, 825)
         pnlMainContent99.TabIndex = 3
         ' 
         ' MenuUtama
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(245), CByte(247), CByte(250))
-        ClientSize = New Size(1404, 661)
+        ClientSize = New Size(1605, 881)
         Controls.Add(pnlMainContent99)
         Controls.Add(pnlTopBar99)
         Controls.Add(pnlSidebar99)
-        Margin = New Padding(3, 2, 3, 2)
         Name = "MenuUtama"
         StartPosition = FormStartPosition.CenterScreen
         Text = "Menu Admin - Purple Laundry"
