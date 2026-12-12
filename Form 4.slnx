@@ -1,3 +1,12 @@
 <Solution>
-  <Project Path="Purple Laundry TEST/Purple Laundry TEST.vbproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="LaporanCR/LaporanCR.vbproj" Id="5bdbce43-3aa1-4664-9f2d-8b1bda1500ba">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="Purple Laundry TEST/Purple Laundry TEST.vbproj">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
 </Solution>

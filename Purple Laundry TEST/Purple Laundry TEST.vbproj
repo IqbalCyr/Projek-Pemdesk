@@ -9,6 +9,7 @@
 	<ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
     <MyType>WindowsForms</MyType>
     <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 
   <ItemGroup>
