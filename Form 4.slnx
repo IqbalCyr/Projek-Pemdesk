@@ -4,6 +4,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Project Path="Purple Laundry TEST/Purple Laundry TEST.vbproj">
+    <BuildType Solution="Release|Any CPU" Project="Debug" />
     <Platform Solution="*|x64" Project="x64" />
   </Project>
 </Solution>

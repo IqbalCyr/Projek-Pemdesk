@@ -59,7 +59,7 @@ Public Class Laporan
             .Location = New Point(btnEkspor99.Right + 12, btnEkspor99.Top),
             .Name = "btnCrystalReport",
             .Size = btnEkspor99.Size,
-            .Text = "Laporan Crystal",
+            .Text = "Lihat / Cetak",
             .UseVisualStyleBackColor = False
         }
         btnCrystalReport.FlatAppearance.BorderSize = 0
@@ -76,7 +76,7 @@ Public Class Laporan
             Return
         End If
 
-        Using preview As New CrystalReportPreview(awal, akhir)
+        Using preview As New LaporanPenjualanPreview(awal, akhir)
             preview.ShowDialog(FindForm())
         End Using
     End Sub
