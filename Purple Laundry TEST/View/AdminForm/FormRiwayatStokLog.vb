@@ -138,9 +138,9 @@ Public Class FormRiwayatStokLog
         Dim lblCari As New Label() With {.Text = "Cari Nota / Keterangan:", .Location = New Point(688, 10), .AutoSize = True, .ForeColor = Color.FromArgb(71, 85, 105)}
         txtCari = New TextBox() With {
             .Location = New Point(688, 30),
-            .Width = 225,
-            .PlaceholderText = "Misal: INV-2026 atau Pembelian..."
+            .Width = 225
         }
+        TextBoxPlaceholder.SetCueBanner(txtCari, "Misal: INV-2026 atau Pembelian...")
         AddHandler txtCari.TextChanged, AddressOf FilterChanged
 
         btnResetFilter = New Button() With {

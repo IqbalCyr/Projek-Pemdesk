@@ -114,7 +114,7 @@ Public Class LayananAdmin
         lblJudulLyn.Text = "Layanan & Harga"
 
         ' Placeholder pencarian yang informatif
-        txtCariLayananLyn.PlaceholderText = "Cari nama layanan atau satuan (mis. kg, pcs)..."
+        TextBoxPlaceholder.SetCueBanner(txtCariLayananLyn, "Cari nama layanan atau satuan (mis. kg, pcs)...")
         PusatkanTextBoxCari()
 
         ' [FIX 2] Tombol filter: teks rata kiri + chevron digambar sendiri

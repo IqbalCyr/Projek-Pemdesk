@@ -134,9 +134,9 @@ Public Class FormSemuaTransaksi
         Dim lblCari As New Label() With {.Text = "Cari Nota / Pelanggan / Layanan:", .Location = New Point(682, 10), .AutoSize = True, .ForeColor = Color.FromArgb(71, 85, 105)}
         txtCari = New TextBox() With {
             .Location = New Point(682, 30),
-            .Width = 305,
-            .PlaceholderText = "Misal: INV-2026, Rina, Cuci Kering..."
+            .Width = 305
         }
+        TextBoxPlaceholder.SetCueBanner(txtCari, "Misal: INV-2026, Rina, Cuci Kering...")
         AddHandler txtCari.TextChanged, AddressOf FilterChanged
 
         btnResetFilter = New Button() With {

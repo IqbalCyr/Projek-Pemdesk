@@ -96,7 +96,7 @@ Partial Class TambahPelangganDialog
         Me.txtNama.ForeColor = System.Drawing.Color.FromArgb(30, 35, 48)
         Me.txtNama.Location = New System.Drawing.Point(14, 11)
         Me.txtNama.Name = "txtNama"
-        Me.txtNama.PlaceholderText = "Contoh: Siti Rahma"
+        TextBoxPlaceholder.SetCueBanner(Me.txtNama, "Contoh: Siti Rahma")
         Me.txtNama.Size = New System.Drawing.Size(378, 20)
 
         ' lblTelepon
@@ -120,7 +120,7 @@ Partial Class TambahPelangganDialog
         Me.txtTelepon.ForeColor = System.Drawing.Color.FromArgb(30, 35, 48)
         Me.txtTelepon.Location = New System.Drawing.Point(14, 11)
         Me.txtTelepon.Name = "txtTelepon"
-        Me.txtTelepon.PlaceholderText = "Contoh: 0812-3456-7890"
+        TextBoxPlaceholder.SetCueBanner(Me.txtTelepon, "Contoh: 0812-3456-7890")
         Me.txtTelepon.Size = New System.Drawing.Size(378, 20)
 
         ' lblAlamat
@@ -145,7 +145,7 @@ Partial Class TambahPelangganDialog
         Me.txtAlamat.Location = New System.Drawing.Point(14, 11)
         Me.txtAlamat.Multiline = True
         Me.txtAlamat.Name = "txtAlamat"
-        Me.txtAlamat.PlaceholderText = "Jalan, nomor, kecamatan"
+        TextBoxPlaceholder.SetCueBanner(Me.txtAlamat, "Jalan, nomor, kecamatan")
         Me.txtAlamat.Size = New System.Drawing.Size(378, 64)
 
         ' lblCatatan
@@ -169,7 +169,7 @@ Partial Class TambahPelangganDialog
         Me.txtCatatan.ForeColor = System.Drawing.Color.FromArgb(30, 35, 48)
         Me.txtCatatan.Location = New System.Drawing.Point(14, 11)
         Me.txtCatatan.Name = "txtCatatan"
-        Me.txtCatatan.PlaceholderText = "Contoh: suka pewangi lavender"
+        TextBoxPlaceholder.SetCueBanner(Me.txtCatatan, "Contoh: suka pewangi lavender")
         Me.txtCatatan.Size = New System.Drawing.Size(378, 20)
 
         ' btnBatal

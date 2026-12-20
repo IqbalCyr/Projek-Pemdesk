@@ -26,6 +26,7 @@ Friend Class KolomSandiModern
 
     Private WithEvents _teks As New TextBox()
     Private _pesanError As String = String.Empty
+    Private _petunjuk As String = String.Empty
 
     Public Event Masuk As EventHandler
     Public Event Keluar As EventHandler
@@ -70,10 +71,11 @@ Friend Class KolomSandiModern
     <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
     Public Property Petunjuk As String
         Get
-            Return _teks.PlaceholderText
+            Return _petunjuk
         End Get
         Set(value As String)
-            _teks.PlaceholderText = If(value, String.Empty)
+            _petunjuk = If(value, String.Empty)
+            TextBoxPlaceholder.SetCueBanner(_teks, _petunjuk)
         End Set
     End Property
 

@@ -583,7 +583,7 @@ Partial Class PelangganAdmin
         txtCariPelanggan99.ForeColor = Color.FromArgb(CByte(45), CByte(50), CByte(65))
         txtCariPelanggan99.Location = New Point(11, 7)
         txtCariPelanggan99.Name = "txtCariPelanggan99"
-        txtCariPelanggan99.PlaceholderText = "Cari nama atau nomor telepon"
+        TextBoxPlaceholder.SetCueBanner(txtCariPelanggan99, "Cari nama atau nomor telepon")
         txtCariPelanggan99.Size = New Size(996, 20)
         txtCariPelanggan99.TabIndex = 0
         ' 

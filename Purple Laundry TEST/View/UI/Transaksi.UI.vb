@@ -962,7 +962,7 @@ Partial Class Transaksi
         t.Font = Fnt(11.0F)
         t.ForeColor = WarnaTeksUtama
         t.BackColor = Color.White
-        t.PlaceholderText = petunjuk
+        TextBoxPlaceholder.SetCueBanner(t, petunjuk)
         Return t
     End Function
 

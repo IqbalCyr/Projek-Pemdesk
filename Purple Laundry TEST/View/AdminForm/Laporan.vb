@@ -24,6 +24,7 @@ Public Class Laporan
     Private lblMasuk As Label
     Private lblKeluar As Label
     Private lblLaba As Label
+    Private btnCrystalReport As Button
 
     ' =========================================================================
     ' LOAD
@@ -42,9 +43,42 @@ Public Class Laporan
         SetupTabel()
         BuatPanelRingkasan()
         TerapkanGayaKomponen()
+        TambahkanTombolCrystalReport()
 
         _memuat = False
         MuatLaporan()
+    End Sub
+
+    Private Sub TambahkanTombolCrystalReport()
+        btnCrystalReport = New Button() With {
+            .BackColor = Color.FromArgb(45, 50, 65),
+            .Cursor = Cursors.Hand,
+            .FlatStyle = FlatStyle.Flat,
+            .Font = New Font("Segoe UI", 10.0F, FontStyle.Bold),
+            .ForeColor = Color.White,
+            .Location = New Point(btnEkspor99.Right + 12, btnEkspor99.Top),
+            .Name = "btnCrystalReport",
+            .Size = btnEkspor99.Size,
+            .Text = "Laporan Crystal",
+            .UseVisualStyleBackColor = False
+        }
+        btnCrystalReport.FlatAppearance.BorderSize = 0
+        pnlHeader99.Controls.Add(btnCrystalReport)
+        AddHandler btnCrystalReport.Click, AddressOf btnCrystalReport_Click
+    End Sub
+
+    Private Sub btnCrystalReport_Click(sender As Object, e As EventArgs)
+        Dim awal As Date = dtpAwal99.Value.Date
+        Dim akhir As Date = dtpAkhir99.Value.Date
+        If awal > akhir Then
+            MessageBox.Show("Tanggal Awal tidak boleh lebih besar dari tanggal Akhir.",
+                            "Laporan Crystal", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
+
+        Using preview As New CrystalReportPreview(awal, akhir)
+            preview.ShowDialog(FindForm())
+        End Using
     End Sub
 
     ' =========================================================================

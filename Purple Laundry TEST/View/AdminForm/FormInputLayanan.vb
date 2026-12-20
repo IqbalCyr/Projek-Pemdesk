@@ -480,7 +480,7 @@ Public Class FormInputLayanan
             Return True
         End If
 
-        Dim bersih As String = teks.Replace("Rp", "", StringComparison.OrdinalIgnoreCase).
+        Dim bersih As String = Global.Microsoft.VisualBasic.Strings.Replace(teks, "Rp", "", Compare:=CompareMethod.Text).
                                     Replace(".", "").
                                     Trim()
         Return Decimal.TryParse(bersih, NumberStyles.Number, CultureID, hasil)
